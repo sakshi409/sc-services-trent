@@ -1,0 +1,23 @@
+{
+  "projects": {
+    "dev": "sc-primaryworkspace",
+    "staging": "seatcash-qa",
+    "default": "sc-primaryworkspace"
+  },
+  "targets": {
+    "sc-primaryworkspace": {
+      "hosting": {
+        "developer": [
+          "developer-sc-dev"
+        ]
+      }
+    },
+    "seatcash-qa": {
+      "hosting": {
+        "developer": [
+          "developer-sc-qa"
+        ]
+      }
+    }
+  }
+}

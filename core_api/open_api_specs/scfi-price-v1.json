@@ -1,0 +1,910 @@
+{
+  "openapi": "3.0.2",
+  "x-stoplight": {
+    "id": "tdz7wk7t6zxjj"
+  },
+  "info": {
+    "title": "SC Fare Intelligence Price API",
+    "version": "0.1.0",
+    "x-logo": {
+      "url": ""
+    },
+    "description": "A Fare intelligence consist of observed min, max and median price aggregated at market and/or airline level.",
+    "contact": {
+      "email": "info@seatcash.com",
+      "name": "SeatCash Admin",
+      "url": "https://seatcash.com/contact"
+    },
+    "termsOfService": "https://seatcash.com/terms",
+    "license": {
+      "name": "Proprietary",
+      "url": "https://seatcash.com/terms"
+    }
+  },
+  "paths": {
+    "/api/v1/scfi/price/": {
+      "get": {
+        "tags": [
+          "listFareIntelligencePrices"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "$ref": "#/components/parameters/destination"
+          },
+          {
+            "$ref": "#/components/parameters/departureDate"
+          },
+          {
+            "$ref": "#/components/parameters/returnedDate"
+          },
+          {
+            "$ref": "#/components/parameters/searchClass"
+          },
+          {
+            "$ref": "#/components/parameters/aggregate"
+          },
+          {
+            "$ref": "#/components/parameters/airline"
+          },
+          {
+            "$ref": "#/components/parameters/includeSummary"
+          },
+          {
+            "$ref": "#/components/parameters/minStops"
+          },
+          {
+            "$ref": "#/components/parameters/maxStops"
+          },
+          {
+            "$ref": "#/components/parameters/locale"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/size"
+          },
+          {
+            "$ref": "#/components/parameters/modelVersion"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceResponse"
+                },
+                "examples": {
+                  "Example": {
+                    "value": {
+                      "items": [
+                        {
+                          "airline": "string",
+                          "aggregate": "market",
+                          "currency": "string",
+                          "high": 0,
+                          "low": 0,
+                          "median": 0,
+                          "searchClass": "E",
+                          "updated": "2022-11-17",
+                          "minCarrier": "string",
+                          "maxCarrier": "string",
+                          "mostPriceRangeMin": 0,
+                          "mostPriceRangeMax": 0
+                        }
+                      ],
+                      "pagination": {
+                        "pageSize": 50,
+                        "pageNum": 1,
+                        "total": 0
+                      },
+                      "search": {
+                        "aggregate": "market",
+                        "airline": [
+                          "UA"
+                        ],
+                        "departureDate": "1990-12-31",
+                        "destination": "string",
+                        "includeSummary": false,
+                        "locale": "string",
+                        "maxStops": 0,
+                        "minStops": 0,
+                        "origin": "string",
+                        "returnedDate": "1990-12-31",
+                        "searchClass": [
+                          "E"
+                        ],
+                        "searchId": "string",
+                        "searchDate": "2019-08-24",
+                        "modelVersion": 1.1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPAuthenticationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found. Verify that the request URL is spelled correctly and that the API you are trying to access exists."
+          },
+          "405": {
+            "description": "Method Not Allowed."
+          },
+          "422": {
+            "description": "Unprocessable Entity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error."
+          },
+          "502": {
+            "description": "Bad Gateway."
+          },
+          "503": {
+            "description": "Service Unavailable."
+          },
+          "504": {
+            "description": "Gateway Timeout."
+          }
+        },
+        "operationId": "listFareIntelligencePrices",
+        "summary": "List Fare Intelligence Prices",
+        "description": "Lists Fare Intelligence Prices for searched query parameters.\nFilter the list by passing `airline`, `minStops` and `maxStops`.\nPaginate the list of Prices returned using the `page` and `size` query parameters",
+        "security": [
+          {
+            "apikey": []
+          }
+        ]
+      },
+      "parameters": []
+    },
+    "/api/v1/scfi/price/{id}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "SearchId"
+        }
+      ],
+      "get": {
+        "summary": "List Fare Intelligence Prices by Id",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPAuthenticationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "405": {
+            "description": "Method Not Allowed"
+          },
+          "422": {
+            "description": "Unprocessable Entity (WebDAV)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "description": "Gateway Timeout"
+          }
+        },
+        "operationId": "get-api-v1-scfi-price-search_id",
+        "parameters": [],
+        "tags": [
+          "listFareIntelligencePricesById"
+        ],
+        "description": "Lists Fare Intelligence Prices By Id",
+        "security": [
+          {
+            "apikey": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AggregateLevelEnum": {
+        "title": "AggregateLevelEnum",
+        "x-stoplight": {
+          "id": "etzyp5jvgq1f3"
+        },
+        "description": "Aggregation level enumeration, accepted values are market and airline.",
+        "enum": [
+          "market",
+          "airline"
+        ],
+        "type": "string",
+        "x-examples": {
+          "Example": "market"
+        }
+      },
+      "HTTPValidationError": {
+        "title": "HTTPValidationError",
+        "x-stoplight": {
+          "id": "rn9zl1gl66rki"
+        },
+        "type": "object",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            }
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "detail": [
+              {
+                "loc": [
+                  "string"
+                ],
+                "msg": "string",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "Pagination": {
+        "title": "Pagination",
+        "x-stoplight": {
+          "id": "7o7kuciqur5zg"
+        },
+        "type": "object",
+        "properties": {
+          "pageSize": {
+            "title": "Size",
+            "default": 50,
+            "type": "integer"
+          },
+          "pageNum": {
+            "title": "Page",
+            "default": 1,
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "default": 0,
+            "type": "integer"
+          }
+        },
+        "description": "Pagination object to hold current page size, page number and total objects",
+        "x-examples": {
+          "Example": {
+            "pageSize": 10,
+            "pageNum": 1,
+            "total": 100
+          }
+        }
+      },
+      "Price": {
+        "title": "Price",
+        "x-stoplight": {
+          "id": "cm8or3r1vcjxs"
+        },
+        "type": "object",
+        "x-examples": {
+          "Example": {
+            "airline": "UA",
+            "agg_level": "market",
+            "currency": "USD",
+            "high": 1200,
+            "low": 600,
+            "median": 750,
+            "search_class": "E",
+            "updated_at": "2022-11-17"
+          }
+        },
+        "description": "Price object to hold low, median and high price",
+        "properties": {
+          "airline": {
+            "title": "Airline",
+            "type": "string",
+            "description": "Airline for which prices aggregated for."
+          },
+          "aggregate": {
+            "$ref": "#/components/schemas/AggregateLevelEnum"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency of the prices"
+          },
+          "high": {
+            "title": "High",
+            "type": "number",
+            "description": "High observed price aggregated at airline/market level"
+          },
+          "low": {
+            "title": "Low",
+            "type": "number",
+            "description": "Low observed price aggregated at airline/market level"
+          },
+          "median": {
+            "title": "Median",
+            "type": "number",
+            "description": "Median observed price aggregated at airline/market level"
+          },
+          "searchClass": {
+            "$ref": "#/components/schemas/SearchClassEnum"
+          },
+          "updated": {
+            "format": "date",
+            "title": "Updated At",
+            "default": "2022-11-17",
+            "type": "string"
+          },
+          "minCarrier": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "9dbc20zfbda26"
+            }
+          },
+          "maxCarrier": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "xj2x1i25eaz96"
+            }
+          },
+          "mostPriceRangeMin": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "j19w0ql2joimf"
+            }
+          },
+          "mostPriceRangeMax": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "21avxx01pnooz"
+            }
+          }
+        },
+        "required": [
+          "aggregate",
+          "high",
+          "low",
+          "median",
+          "searchClass",
+          "updated"
+        ]
+      },
+      "PriceResponse": {
+        "title": "PriceResponse",
+        "type": "object",
+        "description": "Response object for Fare Intelligence Price API, includes items, pagination and search obejcts.",
+        "x-examples": {
+          "Example": {
+            "items": [
+              {
+                "airline": "UA",
+                "aggregate": "market",
+                "currency": "USD",
+                "high": 1200,
+                "low": 600,
+                "median": 750,
+                "searchClass": "E",
+                "updated": "2022-11-17"
+              }
+            ],
+            "pagination": {
+              "pageSize": 10,
+              "pageNum": 1,
+              "total": 100
+            },
+            "search": {
+              "aggregate": "market",
+              "airline": [
+                "UA"
+              ],
+              "departureDate": "2022-11-30",
+              "destination": "SYD",
+              "includeSummary": false,
+              "locale": "en-US",
+              "maxStops": 2,
+              "minStops": 0,
+              "origin": "JFK",
+              "returnedDate": "2022-12-31",
+              "searchClass": "E",
+              "searchId": "string",
+              "searchDate": "2019-08-24",
+              "modelVersion": 1.1
+            }
+          }
+        },
+        "x-stoplight": {
+          "id": "icog4jm29askg"
+        },
+        "properties": {
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "search": {
+            "$ref": "#/components/schemas/Search"
+          }
+        },
+        "required": [
+          "items",
+          "pagination"
+        ]
+      },
+      "SearchClassEnum": {
+        "title": "SearchClassEnum",
+        "x-stoplight": {
+          "id": "diiz53wcewxrk"
+        },
+        "description": "Search class enumeration, accepted values are:\n\"E\" - Economy\n\"B\" - Business\n\"F\" - First\n\"P\" - Premium Economy",
+        "enum": [
+          "E",
+          "B",
+          "P",
+          "F"
+        ],
+        "type": "string",
+        "x-examples": {
+          "Example": "E"
+        }
+      },
+      "Search": {
+        "title": "Search",
+        "x-stoplight": {
+          "id": "20i8q59gvx119"
+        },
+        "type": "object",
+        "description": "Search object to hold search parameters.",
+        "x-examples": {
+          "Example": {
+            "aggregate": "market",
+            "airline": [
+              "UA"
+            ],
+            "departureDate": "2022-11-15",
+            "destination": "string",
+            "includeSummary": false,
+            "locale": "string",
+            "maxStops": 0,
+            "minStops": 0,
+            "origin": "string",
+            "returnedDate": "2022-11-17",
+            "searchClass": "E",
+            "searchId": "string",
+            "searchDate": "2022-11-14"
+          }
+        },
+        "properties": {
+          "aggregate": {
+            "$ref": "#/components/schemas/AggregateLevelEnum"
+          },
+          "airline": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "UA"
+            }
+          },
+          "departureDate": {
+            "type": "string",
+            "format": "date",
+            "default": "1990-12-31",
+            "example": "1990-12-31"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "includeSummary": {
+            "type": "boolean",
+            "default": false
+          },
+          "locale": {
+            "type": "string"
+          },
+          "maxStops": {
+            "type": "integer"
+          },
+          "minStops": {
+            "type": "integer"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "returnedDate": {
+            "type": "string",
+            "format": "date",
+            "default": "1990-12-31",
+            "example": "1990-12-31"
+          },
+          "searchClass": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchClassEnum"
+            }
+          },
+          "searchId": {
+            "type": "string"
+          },
+          "searchDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "modelVersion": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "ValidationError": {
+        "title": "ValidationError",
+        "x-stoplight": {
+          "id": "nxflvlicspnid"
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "loc": {
+            "title": "Location",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "loc": [
+              "string"
+            ],
+            "msg": "string",
+            "type": "string"
+          }
+        }
+      },
+      "HTTPAuthenticationError": {
+        "type": "object",
+        "x-stoplight": {
+          "id": "mrf1d8f7d8nd3"
+        },
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "Rate limit quota violation. Quota limit  exceeded. Identifier : _default",
+              "detail": {
+                "errorcode": "policies.ratelimit.QuotaViolation"
+              }
+            }
+          }
+        }
+      },
+      "HTTPTooManyRequestsError": {
+        "type": "object",
+        "x-stoplight": {
+          "id": "5so0w0eibokx4"
+        },
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "Rate limit quota violation. Quota limit  exceeded. Identifier : _default",
+              "detail": {
+                "errorcode": "policies.ratelimit.QuotaViolation"
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "name": "x-apikey",
+        "type": "apiKey",
+        "in": "header"
+      }
+    },
+    "headers": {},
+    "responses": {},
+    "parameters": {
+      "origin": {
+        "name": "origin",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Origin airport short code for which you want to search for."
+      },
+      "destination": {
+        "name": "destination",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Destination airport short code for which you want to search for."
+      },
+      "departureDate": {
+        "name": "departureDate",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of departure"
+      },
+      "returnedDate": {
+        "name": "returnedDate",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of return"
+      },
+      "searchClass": {
+        "name": "searchClass",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "default": [
+            "E"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum for more details."
+      },
+      "airline": {
+        "name": "airline",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": "List of airline(short code) for which you want to filter the results."
+      },
+      "minStops": {
+        "name": "minStops",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "description": "The results will be filtered for the provided minimum number of stops."
+      },
+      "maxStops": {
+        "name": "maxStops",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "maximum": 4,
+          "minimum": 0
+        },
+        "description": "The results will be filtered for the provided maximum number of stops."
+      },
+      "locale": {
+        "name": "locale",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "default": "en-US"
+        },
+        "description": "Set to the locale for which you want to filter the results. e.g. \"en-US\" for USA."
+      },
+      "size": {
+        "name": "size",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 10
+        },
+        "description": "Set to the page size for returned results. e.g. for page Size 10, 10 results will be returned."
+      },
+      "page": {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 1
+        },
+        "description": "Set to the page number for returned results. e.g. for page number 5, 5th page will be returned."
+      },
+      "includeSummary": {
+        "name": "includeSummary",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "boolean",
+          "default": false
+        },
+        "description": "The results will include summary aggregated at market level. Required aggregate is set to \"Airline\"."
+      },
+      "aggregate": {
+        "name": "aggregate",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "market",
+            "airline"
+          ],
+          "default": "market"
+        },
+        "description": "Prices will be aggregated at market and/or airline level. Please refer AggregateEnum for more details.  "
+      },
+      "modelVersion": {
+        "name": "modelVersion",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "float"
+        },
+        "description": "The results will be based on provided model version, if not provided it will based on latest version."
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://34.110.187.157.nip.io"
+    }
+  ],
+  "tags": [
+    {
+      "name": "listFareIntelligencePrices",
+      "description": "Lists Fare Intelligence Prices for searched query parameters."
+    },
+    {
+      "name": "listFareIntelligencePricesById",
+      "description": "Lists Fare Intelligence Prices by SearchId."
+    }
+  ]
+}

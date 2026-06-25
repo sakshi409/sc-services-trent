@@ -1,0 +1,1153 @@
+{
+  "openapi": "3.0.2",
+  "x-stoplight": {
+    "id": "4g8tdwqc3meyu"
+  },
+  "info": {
+    "title": "SC PremiumX Flights API",
+    "version": "0.1.0",
+    "x-logo": {
+      "url": ""
+    },
+    "description": "A PremiumX consist of flights to select the airline from list of airlines.",
+    "contact": {
+      "email": "info@seatcash.com",
+      "name": "SeatCash Admin",
+      "url": "https://seatcash.com/contact"
+    },
+    "termsOfService": "https://seatcash.com/terms",
+    "license": {
+      "name": "Proprietary",
+      "url": "https://seatcash.com/terms"
+    }
+  },
+  "paths": {
+    "/api/v1/scpx/flights/": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {},
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPAuthenticationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found. Verify that the request URL is spelled correctly and that the API you are trying to access exists."
+          },
+          "405": {
+            "description": "Method Not Allowed."
+          },
+          "422": {
+            "description": "Unprocessable Entity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error."
+          },
+          "502": {
+            "description": "Bad Gateway."
+          },
+          "503": {
+            "description": "Service Unavailable."
+          },
+          "504": {
+            "description": "Gateway Timeout."
+          }
+        },
+        "operationId": "PremiumXFlights",
+        "summary": "SC PremiumX Flights",
+        "description": "PremiumX airlines for searched query parameters.",
+        "security": [
+          {
+            "apikey": []
+          }
+        ],
+        "tags": [
+          "premiumXFlights"
+        ]
+      },
+      "parameters": [],
+      "post": {
+        "summary": "",
+        "operationId": "post-api-v1-scpx-flights",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlightsResponse"
+                },
+                "examples": {
+                  "Example": {
+                    "value": {
+                      "origin": "string",
+                      "destination": "string",
+                      "returnedDate": "2019-08-24",
+                      "departureDate": "2019-08-24",
+                      "items": [
+                        {
+                          "amountSaved": 0,
+                          "departure": {
+                            "flightDep": [
+                              {
+                                "name": "string",
+                                "number": "string"
+                              }
+                            ],
+                            "departureTimeDep": "14:15:22Z",
+                            "arrivalTimeDep": "14:15:22Z",
+                            "travelTimeDep": "14:15:22Z",
+                            "noOfStopsDep": 0,
+                            "nameOfStopsDep": [
+                              "string"
+                            ],
+                            "airlineDep": "string",
+                            "logoSymbolUrlDep": "string",
+                            "logoLockupUrlDep": "string"
+                          },
+                          "returned": {
+                            "flightRet": [
+                              {
+                                "name": "string",
+                                "number": "string"
+                              }
+                            ],
+                            "departureTimeRet": "14:15:22Z",
+                            "arrivalTimeRet": "14:15:22Z",
+                            "travelTimeRet": "14:15:22Z",
+                            "airlineRet": "string",
+                            "noOfStopsRet": 0,
+                            "nameOfStopsRet": [
+                              "string"
+                            ],
+                            "logoSymbolUrlRet": "string",
+                            "logoLockupUrlRet": "string"
+                          },
+                          "totalCurrency": "string",
+                          "totalAmount": 0,
+                          "id": "string",
+                          "passengerIdentityDocumentsRequired": false,
+                          "expiresAt": "2023-03-30T09:18:12.199675Z",
+                          "createdAt": "2023-03-30T08:18:13.219841Z",
+                          "conditions": {
+                            "refundBeforeDeparture": {
+                              "penaltyCurrencyRef": "string",
+                              "penaltyAmountRef": "string",
+                              "allowedRef": false
+                            },
+                            "changeBeforeDeparture": {
+                              "penaltyCurrencyCh": "string",
+                              "penaltyAmountCh": "string",
+                              "allowedCh": false
+                            }
+                          }
+                        }
+                      ],
+                      "passengers": [
+                        {
+                          "givenName": "string",
+                          "familyName": "string",
+                          "age": 0,
+                          "type": "string",
+                          "id": "string",
+                          "loyaltyProgrammeAccounts": [
+                            {
+                              "airlineIataCode": "string",
+                              "accountNumber": "string"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "405": {
+            "description": "Method Not Allowed"
+          },
+          "422": {
+            "description": "Unprocessable Entity (WebDAV)"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "description": "Gateway Timeout"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "$ref": "#/components/parameters/destination"
+          },
+          {
+            "$ref": "#/components/parameters/departureDate"
+          },
+          {
+            "$ref": "#/components/parameters/returnedDate"
+          },
+          {
+            "$ref": "#/components/parameters/searchClass"
+          },
+          {
+            "$ref": "#/components/parameters/minStops"
+          },
+          {
+            "$ref": "#/components/parameters/maxStops"
+          },
+          {
+            "$ref": "#/components/parameters/locale"
+          },
+          {
+            "$ref": "#/components/parameters/travellersCount"
+          },
+          {
+            "$ref": "#/components/parameters/offerId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "passengers": {
+                    "x-stoplight": {
+                      "id": "vgqy9ak9crs4z"
+                    },
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/PassengerDetails",
+                      "x-stoplight": {
+                        "id": "389p4hlot0em2"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": ""
+        },
+        "description": "PremiumX airlines for given searched query parameters."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "title": "HTTPValidationError",
+        "type": "object",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            }
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "detail": [
+              {
+                "loc": [
+                  "string"
+                ],
+                "msg": "string",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "x-stoplight": {
+          "id": "9b2dezg9fpeqd"
+        }
+      },
+      "SearchClassEnum": {
+        "title": "SearchClassEnum",
+        "x-stoplight": {
+          "id": "blchhwrtfb6cr"
+        },
+        "description": "Search class enumeration, accepted values are:\n\"E\" - Economy\n\"B\" - Business\n\"F\" - First\n\"P\" - Premium Economy",
+        "enum": [
+          "E",
+          "B",
+          "P",
+          "F"
+        ],
+        "type": "string",
+        "x-examples": {
+          "Example": "E"
+        }
+      },
+      "ValidationError": {
+        "title": "ValidationError",
+        "x-stoplight": {
+          "id": "f684yqyxub6et"
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "loc": {
+            "title": "Location",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "loc": [
+              "string"
+            ],
+            "msg": "string",
+            "type": "string"
+          }
+        }
+      },
+      "HTTPAuthenticationError": {
+        "type": "object",
+        "x-stoplight": {
+          "id": "pt6u3ne5yenwy"
+        },
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "The Token has expired: policy(VerifyJWT-1)",
+              "detail": {
+                "errorcode": "steps.jwt.TokenExpired"
+              }
+            }
+          }
+        }
+      },
+      "HTTPTooManyRequestsError": {
+        "type": "object",
+        "x-stoplight": {
+          "id": "sirefwbqfywf1"
+        },
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "Rate limit quota violation. Quota limit  exceeded. Identifier : _default",
+              "detail": {
+                "errorcode": "policies.ratelimit.QuotaViolation"
+              }
+            }
+          }
+        }
+      },
+      "FlightsResponse": {
+        "title": "FlightsResponse",
+        "x-stoplight": {
+          "id": "0q23ft052915j"
+        },
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "dlxvoj7xbvkvd"
+            }
+          },
+          "destination": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "40ohg09hjyex0"
+            }
+          },
+          "returnedDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "7mlr9vx760ofq"
+            },
+            "format": "date"
+          },
+          "departureDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "zt9sayxr7391r"
+            },
+            "format": "date"
+          },
+          "items": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "f1ebocyd36h0i"
+            },
+            "items": {
+              "$ref": "#/components/schemas/FlightDetails",
+              "x-stoplight": {
+                "id": "y0o287ol7sr4n"
+              }
+            }
+          },
+          "passengers": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "rc8fygl2fa2e8"
+            },
+            "items": {
+              "$ref": "#/components/schemas/PassengerDetailsResp",
+              "x-stoplight": {
+                "id": "yohmt09yzvd2s"
+              }
+            }
+          }
+        }
+      },
+      "FlightDetails": {
+        "title": "FlightDetails",
+        "x-stoplight": {
+          "id": "9mnwgwrb5n4oi"
+        },
+        "type": "object",
+        "properties": {
+          "amountSaved": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "75rn6nx1g2qlh"
+            }
+          },
+          "departure": {
+            "$ref": "#/components/schemas/DepartureDetails",
+            "x-stoplight": {
+              "id": "iwxcwfp3pqlww"
+            }
+          },
+          "returned": {
+            "$ref": "#/components/schemas/ReturnDetails",
+            "x-stoplight": {
+              "id": "jf15ll16yp7n8"
+            }
+          },
+          "totalCurrency": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "3qromkmcvljz3"
+            }
+          },
+          "totalAmount": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "5aj165wdlai9j"
+            }
+          },
+          "id": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "i60yjqddhp3pw"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "2tz4nw0tcz33c"
+            },
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "ucbhdm8ee8sxw"
+            },
+            "format": "date-time"
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/conditionDetails",
+            "x-stoplight": {
+              "id": "9ahyvoq0zvgaf"
+            }
+          },
+          "passengerIdentityDocumentsRequired": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "njlh5dmfigl5g"
+            }
+          }
+        }
+      },
+      "PassengerDetails": {
+        "title": "PassengerDetails",
+        "x-stoplight": {
+          "id": "y51abvjqgp65u"
+        },
+        "type": "object",
+        "properties": {
+          "givenName": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "9loxl2s2hu1fx"
+            }
+          },
+          "familyName": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "qkkslv72yjg8r"
+            }
+          },
+          "age": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "o3dpvftqxmy1g"
+            }
+          }
+        }
+      },
+      "DepartureDetails": {
+        "title": "DepartureDetails",
+        "x-stoplight": {
+          "id": "jpthgkewuluzs"
+        },
+        "type": "object",
+        "properties": {
+          "flightDep": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "7bx6e90ccvwvu"
+            },
+            "items": {
+              "$ref": "#/components/schemas/FlightDep",
+              "x-stoplight": {
+                "id": "nvekzx3ahqmkb"
+              }
+            }
+          },
+          "departureTimeDep": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "axbltf8bbtu98"
+            },
+            "format": "time"
+          },
+          "arrivalTimeDep": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "nsu7iew8tgt6e"
+            },
+            "format": "time"
+          },
+          "travelTimeDep": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "q7om0nfgh6jr1"
+            },
+            "format": "time"
+          },
+          "noOfStopsDep": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "1z5lpyql3lvmw"
+            }
+          },
+          "nameOfStopsDep": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "0tqakyls04luv"
+            },
+            "items": {
+              "x-stoplight": {
+                "id": "ubnatn7sivngf"
+              },
+              "type": "string"
+            }
+          },
+          "airlineDep": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "vdbaqch0l2maw"
+            }
+          },
+          "logoSymbolUrlDep": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "8dshe18m4xufn"
+            }
+          },
+          "logoLockupUrlDep": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "ovtrw3hbq7rck"
+            }
+          }
+        }
+      },
+      "ReturnDetails": {
+        "title": "ReturnDetails",
+        "x-stoplight": {
+          "id": "rs2dfvkyvpqph"
+        },
+        "type": "object",
+        "properties": {
+          "flightRet": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "zi3z0rco7tnom"
+            },
+            "items": {
+              "$ref": "#/components/schemas/FlightRet",
+              "x-stoplight": {
+                "id": "8lutmiq5ayi58"
+              }
+            }
+          },
+          "departureTimeRet": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "r5twjy8068jeq"
+            },
+            "format": "time"
+          },
+          "arrivalTimeRet": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "2tov10q3n1sha"
+            },
+            "format": "time"
+          },
+          "travelTimeRet": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "hb7k00e3gt2in"
+            },
+            "format": "time"
+          },
+          "airlineRet": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "fkc8duw9xvl5l"
+            }
+          },
+          "noOfStopsRet": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "uq0nrpe56yx6o"
+            }
+          },
+          "nameOfStopsRet": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "dz43pzc7nsu1c"
+            },
+            "items": {
+              "x-stoplight": {
+                "id": "u5ebng665wylj"
+              },
+              "type": "string"
+            }
+          },
+          "logoSymbolUrlRet": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "b5hhsptv1o9eo"
+            }
+          },
+          "logoLockupUrlRet": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "4b36xjadtemsz"
+            }
+          }
+        }
+      },
+      "FlightRet": {
+        "title": "Flight",
+        "x-stoplight": {
+          "id": "k01msy7apvyhb"
+        },
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "9g0ktz8ni4zqw"
+            }
+          },
+          "number": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "voy6jmz1uxp2c"
+            }
+          }
+        }
+      },
+      "FlightDep": {
+        "title": "FlightDep",
+        "x-stoplight": {
+          "id": "9s4sp8zolzzbk"
+        },
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "cx62z52jsvglx"
+            }
+          },
+          "number": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "sou1ddywo87ed"
+            }
+          }
+        }
+      },
+      "FlightRequest": {
+        "title": "FlightRequest",
+        "x-stoplight": {
+          "id": "cfy8cpgs6rfsc"
+        },
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "y8w8j5yw8ni6k"
+            }
+          },
+          "destination": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "ghru2w6ycra7x"
+            }
+          },
+          "departureDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "nragke3p8ghpj"
+            },
+            "format": "date"
+          },
+          "returnedDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "k4rmf0aj34shu"
+            },
+            "format": "date"
+          },
+          "searchClass": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "oayf8th9g6so4"
+            },
+            "items": {
+              "$ref": "#/components/schemas/SearchClassEnum",
+              "x-stoplight": {
+                "id": "196l2xjxkmdt9"
+              }
+            }
+          },
+          "travellersCount": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "n0epzhzy04sq9"
+            }
+          },
+          "locale": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "v583rcd2bm2sg"
+            }
+          },
+          "min_stops": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "tlc6sq8ris7v1"
+            }
+          },
+          "max_stops": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "pke6bjvh0preg"
+            }
+          }
+        }
+      },
+      "conditionDetails": {
+        "title": "conditionDetails",
+        "x-stoplight": {
+          "id": "plsgney8bx5wa"
+        },
+        "type": "object",
+        "properties": {
+          "refundBeforeDeparture": {
+            "$ref": "#/components/schemas/refundBeforeDepartureDetails",
+            "x-stoplight": {
+              "id": "2owmh13qsfndy"
+            }
+          },
+          "changeBeforeDeparture": {
+            "$ref": "#/components/schemas/changeBeforeDepartureDetails",
+            "x-stoplight": {
+              "id": "2qdbpbhyhno9c"
+            }
+          }
+        }
+      },
+      "changeBeforeDepartureDetails": {
+        "title": "changeBeforeDepartureDetails",
+        "x-stoplight": {
+          "id": "gbuce1owbsk4c"
+        },
+        "type": "object",
+        "properties": {
+          "penaltyCurrencyCh": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "pm98to4ty4707"
+            }
+          },
+          "penaltyAmountCh": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "adj3krqsltwqq"
+            }
+          },
+          "allowedCh": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "30j7ic2ralpyk"
+            }
+          }
+        }
+      },
+      "refundBeforeDepartureDetails": {
+        "title": "refundBeforeDepartureDetails",
+        "x-stoplight": {
+          "id": "q5vts9ypdqxjr"
+        },
+        "type": "object",
+        "properties": {
+          "penaltyCurrencyRef": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "vaf2m7423c8kg"
+            }
+          },
+          "penaltyAmountRef": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "oi4lbvy2lnbbq"
+            }
+          },
+          "allowedRef": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "q9bn9pjrmn67u"
+            }
+          }
+        }
+      },
+      "loyalityProgrammeAccounts": {
+        "title": "loyalityProgrammeAccounts",
+        "x-stoplight": {
+          "id": "fjvxs7o42wc59"
+        },
+        "type": "object",
+        "properties": {
+          "airlineIataCode": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "2ji8y9qinfa14"
+            }
+          },
+          "accountNumber": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "jjbt78ftpdap8"
+            }
+          }
+        }
+      },
+      "AggregateLevelEnum": {
+        "title": "AggregateLevelEnum",
+        "x-stoplight": {
+          "id": "e581o3j8akatf"
+        },
+        "type": "string",
+        "x-examples": {
+          "Example": "market"
+        }
+      },
+      "PassengerDetailsResp": {
+        "title": "PassengerDetailsResp",
+        "x-stoplight": {
+          "id": "5lgwa140vjy5l"
+        },
+        "type": "object",
+        "properties": {
+          "givenName": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "lwyfb1gq57n8a"
+            }
+          },
+          "familyName": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "nf70v83ljvjr3"
+            }
+          },
+          "age": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "2x4pmbq4eao2l"
+            }
+          },
+          "type": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "7ofkotz5gtjn7"
+            }
+          },
+          "id": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "veyb25oa05h14"
+            }
+          },
+          "loyaltyProgrammeAccounts": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "vcoce1up4cupz"
+            },
+            "items": {
+              "$ref": "#/components/schemas/loyalityProgrammeAccounts",
+              "x-stoplight": {
+                "id": "vtczpo4uajpz7"
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "name": "x-apikey",
+        "type": "apiKey",
+        "in": "header"
+      }
+    },
+    "headers": {},
+    "responses": {},
+    "parameters": {
+      "origin": {
+        "name": "origin",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Origin airport short code for which you want to search for."
+      },
+      "destination": {
+        "name": "destination",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Destination airport short code for which you want to search for."
+      },
+      "departureDate": {
+        "name": "departureDate",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of departure"
+      },
+      "returnedDate": {
+        "name": "returnedDate",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of return"
+      },
+      "searchClass": {
+        "name": "searchClass",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "default": [
+            "E"
+          ],
+          "items": {
+              "type": "string"
+          }
+        },
+        "description": "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum for more details."
+      },
+      "minStops": {
+        "name": "minStops",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 4
+        },
+        "description": "The results will be filtered for the provided minimum number of stops."
+      },
+      "maxStops": {
+        "name": "maxStops",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "maximum": 4,
+          "minimum": 0
+        },
+        "description": "The results will be filtered for the provided maximum number of stops."
+      },
+      "locale": {
+        "name": "locale",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "default": "en-US"
+        },
+        "description": "Set to the locale for which you want to filter the results. e.g. \"en-US\" for USA."
+      },
+      "travellersCount": {
+        "name": "travellersCount",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer"
+        },
+        "description": "Number of travellers"
+      },
+      "offerId": {
+        "name": "offerId",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "document id of a specific offer"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://34.110.187.157.nip.io"
+    }
+  ],
+  "tags": [
+    {
+      "name": "premiumXFlights",
+      "description": "premiumX consists of flights to select airline from different airlines."
+    }
+  ]
+}

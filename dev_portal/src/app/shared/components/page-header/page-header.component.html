@@ -1,0 +1,11 @@
+<div class="mat-display-2 width-100pc text-center" *ngIf="mode === pageHeaderModes.default; else detailMode">{{title}}</div>
+<ng-template #detailMode>
+    <div class="mat-display-2 flex-row items-center">
+        <button mat-icon-button class="back-button">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+        <span>{{title}}</span>
+        <span class="spacer"></span>
+        <button mat-flat-button color='primary' class="btn-lg" expanded>{{buttonTitle}}</button>
+        </div>
+</ng-template>

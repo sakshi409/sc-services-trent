@@ -1,0 +1,180 @@
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: %API_NAME%
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: %API_NAME%
+  minReplicas: %MIN_REPLICAS%
+  maxReplicas: %MAX_REPLICAS%
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "%API_NAME%"
+  namespace: default 
+  labels:
+    app.kubernetes.io/instance: %API_NAME%
+    app.kubernetes.io/component: coreapi
+    app.kubernetes.io/part-of: seatcash
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "%API_NAME%"
+  template:
+    metadata:
+      labels:
+        app: "%API_NAME%"
+    spec:
+      serviceAccountName: amadeus-token-refresher-sa   
+      containers:
+      - name: "%API_NAME%"
+        image: gcr.io/%PROJECT%/sc_core_%IMAGE_NAME%:%BUILD%
+        imagePullPolicy: Always
+        resources:
+          # You must specify requests for CPU to autoscale
+          # based on CPU utilization
+          requests:
+            cpu: "%CPU%"
+        ports:
+        - containerPort: 8000
+        env:
+        - name: GKE_APPLICATION
+          value: "True"
+        - name: DEBUG
+          value: "False"
+        - name: PROJECT
+          value: "%PROJECT%"
+        - name: API_NAME
+          value: "%API_NAME%"
+        # - name: ALLOWED_HOSTS
+        #   value: "%ALLOWED_HOSTS%"
+        - name: SQL_DATABASE
+          value: "sc-services"
+        - name: SQL_HOST
+          value: "%SQL_HOST%"
+        - name: SQL_PORT
+          value: "5432"
+        - name: SQL_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: cloudsql
+        - name: SQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: cloudsql
+        - name: PREMIUMX_MARKUP_FEE
+          valueFrom:
+            secretKeyRef:
+              key: PREMIUMX_MARKUP_FEE
+              name: premiumx-markup-fee
+        - name: CACHE_TIME
+          valueFrom:
+            configMapKeyRef:
+              name: sc-api-config
+              key: CACHE_TIME
+        - name: ORIGIN_TO_REGION
+          value: /app/config/ORIGIN_TO_REGION.json
+        - name: REGION_TO_ORIGINS
+          value: /app/config/REGION_TO_ORIGINS.json
+        - name: TWAI_URL
+          valueFrom:
+            configMapKeyRef:
+              name: sc-api-config
+              key: TWAI_URL
+        - name: RESULT_COUNT
+          valueFrom:
+            configMapKeyRef:
+              name: sc-api-config
+              key: RESULT_COUNT
+        - name: TWAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: TWAI_API_KEY
+              name: twai-api-key-secrets
+        - name: Duffel_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: Duffel_API_KEY
+              name: duffel-apikey
+        - name: KONG_ADMIN_URL
+          value: "http://quickstart-kong-admin.kong.svc.cluster.local:8111"
+        volumeMounts:
+          - name: service-acc
+            mountPath: /app/service_account
+          - name: origin-to-region-config
+            mountPath: /app/config/ORIGIN_TO_REGION.json
+            subPath: ORIGIN_TO_REGION.json
+          - name: region-to-origins-config
+            mountPath: /app/config/REGION_TO_ORIGINS.json
+            subPath: REGION_TO_ORIGINS.json
+        livenessProbe:
+          httpGet:
+            path: %API_MATCH_ROUTE%_healthz
+            port: 8000
+          initialDelaySeconds: 60
+          periodSeconds: 15
+          failureThreshold: 10
+          timeoutSeconds: 10
+      volumes:
+      - name: service-acc
+        secret: 
+          secretName: service-acc
+      - name: origin-to-region-config
+        configMap:
+          name: origin-to-region-config
+      - name: region-to-origins-config
+        configMap:
+          name: region-to-origins-config
+      
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "%API_NAME%"
+  namespace: default
+  labels:
+    app.kubernetes.io/instance: %API_NAME%
+    app.kubernetes.io/component: coreapi
+    app.kubernetes.io/part-of: seatcash
+spec:
+  ports:
+  - port: 8000
+    name: http
+# spec:
+#   ports:
+#   - name: my-http-port
+#     port: 80
+#     targetPort: 8000
+  selector:
+    app: "%API_NAME%"
+  type: "ClusterIP"
+  sessionAffinity: None
+
+
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: %API_NAME%
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - core-api-gateway
+  http:
+  - match:
+    - uri:
+        exact: %API_MATCH_ROUTE%_healthz
+    - uri:
+        prefix: %API_MATCH_ROUTE%
+    route:
+    - destination:
+        host: %API_NAME%
+        port:
+          number: 8000

@@ -1,0 +1,565 @@
+{
+  "openapi": "3.0.2",
+  "x-stoplight": {
+    "id": "sl3p6629ad02e"
+  },
+  "info": {
+    "title": "SC PremiumX Offers API",
+    "version": "0.1.0",
+    "x-logo": {
+      "url": ""
+    },
+    "description": "A PremiumX consist of offers to showcase trip details and payment plan.",
+    "contact": {
+      "email": "info@seatcash.com",
+      "name": "SeatCash Admin",
+      "url": "https://seatcash.com/contact"
+    },
+    "termsOfService": "https://seatcash.com/terms",
+    "license": {
+      "name": "Proprietary",
+      "url": "https://seatcash.com/terms"
+    }
+  },
+  "paths": {
+    "/api/v1/scpx/offers/": {
+      "get": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "$ref": "#/components/parameters/destination"
+          },
+          {
+            "$ref": "#/components/parameters/departureDate"
+          },
+          {
+            "$ref": "#/components/parameters/returnedDate"
+          },
+          {
+            "$ref": "#/components/parameters/searchClass"
+          },
+          {
+            "$ref": "#/components/parameters/minStops"
+          },
+          {
+            "$ref": "#/components/parameters/maxStops"
+          },
+          {
+            "$ref": "#/components/parameters/locale"
+          },
+          {
+            "$ref": "#/components/parameters/travellersCount"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffersResponse"
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "instalmentOptions": [
+                        {
+                          "duration": 3,
+                          "amount": 1000,
+                          "buyDate": "1990-12-31",
+                          "buyDateRange": {
+                            "minDate": "1990-12-31",
+                            "maxDate": "1990-12-31"
+                          },
+                          "daysFromBuyToDep": 40,
+                          "reminderDate": "1990-12-31",
+                          "quoteBase": 620.01,
+                          "quotePrice": 640.2,
+                          "additional": 0.21
+                        }
+                      ],
+                      "departureDate": "1990-12-31",
+                      "returnedDate": "1990-12-31",
+                      "currency": "string",
+                      "surchargeFee": 0.4,
+                      "platformFee": 0.03,
+                      "dateOfRequest": "1990-12-31"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPAuthenticationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found. Verify that the request URL is spelled correctly and that the API you are trying to access exists."
+          },
+          "405": {
+            "description": "Method Not Allowed."
+          },
+          "422": {
+            "description": "Unprocessable Entity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error."
+          },
+          "502": {
+            "description": "Bad Gateway."
+          },
+          "503": {
+            "description": "Service Unavailable."
+          },
+          "504": {
+            "description": "Gateway Timeout."
+          }
+        },
+        "operationId": "PremiumXOffers",
+        "summary": "SC PremiumX Offers",
+        "description": "PremiumX Trip details and payment plans for searched query parameters.",
+        "security": [
+          {
+            "apikey": []
+          }
+        ],
+        "tags": [
+          "PremiumXOffers"
+        ]
+      },
+      "parameters": []
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "title": "HTTPValidationError",
+        "type": "object",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            }
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "detail": [
+              {
+                "loc": [
+                  "string"
+                ],
+                "msg": "string",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "SearchClassEnum": {
+        "title": "SearchClassEnum",
+        "description": "Search class enumeration, accepted values are:\n\"E\" - Economy\n\"B\" - Business\n\"F\" - First\n\"P\" - Premium Economy",
+        "enum": [
+          "E",
+          "B",
+          "P",
+          "F"
+        ],
+        "type": "string",
+        "x-examples": {
+          "Example": "E"
+        }
+      },
+      "ValidationError": {
+        "title": "ValidationError",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "loc": {
+            "title": "Location",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "loc": [
+              "string"
+            ],
+            "msg": "string",
+            "type": "string"
+          }
+        }
+      },
+      "HTTPAuthenticationError": {
+        "type": "object",
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "The Token has expired: policy(VerifyJWT-1)",
+              "detail": {
+                "errorcode": "steps.jwt.TokenExpired"
+              }
+            }
+          }
+        }
+      },
+      "HTTPTooManyRequestsError": {
+        "type": "object",
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "Rate limit quota violation. Quota limit  exceeded. Identifier : _default",
+              "detail": {
+                "errorcode": "policies.ratelimit.QuotaViolation"
+              }
+            }
+          }
+        }
+      },
+      "OffersResponse": {
+        "title": "OffersResponse",
+        "x-stoplight": {
+          "id": "87wuvfe8mb8vs"
+        },
+        "type": "object",
+        "properties": {
+          "instalmentOptions": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "o6essu2dq7t33"
+            },
+            "items": {
+              "$ref": "#/components/schemas/PaymentPlans"
+            }
+          },
+          "departureDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "56zexm70uxe2i"
+            },
+            "format": "date"
+          },
+          "returnedDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "4tfyjb6qi8u0x"
+            },
+            "format": "date"
+          },
+          "currency": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "6dc0z72dg574g"
+            }
+          },
+          "surchargeFee": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "6kmtto6aaeqvz"
+            }
+          },
+          "platformFee": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "wfhw2qwuuxhiu"
+            }
+          },
+          "dateOfRequest": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "gjayq9rkrp2hm"
+            },
+            "format": "date"
+          }
+        }
+      },
+      "PaymentPlans": {
+        "type": "object",
+        "x-stoplight": {
+          "id": "fa0cb03025e58"
+        },
+        "properties": {
+          "duration": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "6ui6lizkxilqt"
+            }
+          },
+          "amount": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "t7cghvqd101a9"
+            }
+          },
+          "buyDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "q3326hwe0ghkv"
+            },
+            "format": "date"
+          },
+          "buyDateRange": {
+            "$ref": "#/components/schemas/buyDateRangePlan"
+          },
+          "daysFromBuyToDep": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "xt2lt1to0cvwn"
+            }
+          },
+          "reminderDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "08i2bonnsjtdw"
+            },
+            "format": "date"
+          },
+          "quoteBase": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "7ug8heja9qjmo"
+            }
+          },
+          "quotePrice": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "jsvmhqi2d9sfw"
+            }
+          },
+          "additional": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "nw7ebnpyf43fg"
+            }
+          }
+        }
+      },
+      "buyDateRangePlan": {
+        "title": "buyDateRangePlan",
+        "x-stoplight": {
+          "id": "zqnj0yzifd34a"
+        },
+        "type": "object",
+        "properties": {
+          "minDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "284i3ck8wt77d"
+            },
+            "format": "date"
+          },
+          "maxDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "sqgr5ubl6afd5"
+            },
+            "format": "date"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "name": "x-apikey",
+        "type": "apiKey",
+        "in": "header"
+      }
+    },
+    "headers": {},
+    "responses": {},
+    "parameters": {
+      "origin": {
+        "name": "origin",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Origin airport short code for which you want to search for."
+      },
+      "destination": {
+        "name": "destination",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Destination airport short code for which you want to search for."
+      },
+      "departureDate": {
+        "name": "departureDate",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of departure"
+      },
+      "returnedDate": {
+        "name": "returnedDate",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of return"
+      },
+      "searchClass": {
+        "name": "searchClass",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "default": [
+            "E"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum for more details."
+      },
+      "minStops": {
+        "name": "minStops",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 4
+        },
+        "description": "The results will be filtered for the provided minimum number of stops."
+      },
+      "maxStops": {
+        "name": "maxStops",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "maximum": 4,
+          "minimum": 0
+        },
+        "description": "The results will be filtered for the provided maximum number of stops."
+      },
+      "locale": {
+        "name": "locale",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "default": "en-US"
+        },
+        "description": "Set to the locale for which you want to filter the results. e.g. \"en-US\" for USA."
+      },
+      "travellersCount": {
+        "name": "travellersCount",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer"
+        },
+        "description": "Number of travellers"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://34.110.187.157.nip.io"
+    }
+  ],
+  "tags": [
+    {
+      "name": "premiumXOffers",
+      "description": "premiumX offers for searched query parameters"
+    }
+  ]
+}

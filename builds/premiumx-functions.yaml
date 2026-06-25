@@ -1,0 +1,17 @@
+steps:
+  # Install
+  - name: node:16
+    entrypoint: npm
+    args: ["ci"]
+    dir: "functions"
+  
+  # Deploy to Cloud Functions
+  - name: gcr.io/sc-primaryworkspace/firebase
+    args: ["deploy", "--project=$_PROJECT", "--only=functions:sc_services_premiumx"]
+    dir: "functions"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+substitutions:
+  _PROJECT: "sc-primaryworkspace"

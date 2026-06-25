@@ -1,0 +1,14 @@
+<div class="box">
+	<div class="pageHeader h1-black-left margin-left">
+		<span>
+			Loan Application Events
+		</span>
+		<button mat-mini-fab  class="offer-button" (click)="fetch()">
+			<mat-icon class="add-button" svgIcon="sync"></mat-icon>
+		    </button>
+	</div>
+<app-simple-table #runTable [columnList]="columnList" [dataMethod]="dataMethod" 
+	[dataService]="eventsService" 
+	>
+</app-simple-table>
+</div>

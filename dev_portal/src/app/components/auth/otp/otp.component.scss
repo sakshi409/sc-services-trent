@@ -1,0 +1,38 @@
+@import '../../../../theme/sc-theme';
+
+.form-title {
+    margin: 1em 0 0.5em 0;
+}
+
+.declaration {
+    margin: 2em 0 1em 0;
+}
+
+.declaration p  {
+    margin: 0;
+}
+
+.otp-container {
+    margin-bottom: 1em;
+}
+
+.error-color{
+    color: #BA1A1A;
+}
+
+::ng-deep .otp-input-field {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 8px !important;
+    border-color: mat-color($my-app-primary) !important;
+}
+
+// Breakpoints
+
+// 1. Large tablets and below, 8 columns
+@media screen and (max-width: 840px) {
+    ::ng-deep .otp-input-field {
+        width: 45px !important;
+        height: 45px !important;
+    }
+}

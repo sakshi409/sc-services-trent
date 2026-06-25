@@ -1,0 +1,916 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: "A Fare intelligence consist of observed min, max and median price\
+    \ aggregated at market and/or airline level."
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC Fare Intelligence Price API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- description: Lists Fare Intelligence Prices for searched query parameters.
+  name: listFareIntelligencePrices
+- description: Lists Fare Intelligence Prices by SearchId.
+  name: listFareIntelligencePricesById
+paths:
+  /api/v1/scfi/price/:
+    get:
+      description: |-
+        Lists Fare Intelligence Prices for searched query parameters.
+        Filter the list by passing `airline`, `minStops` and `maxStops`.
+        Paginate the list of Prices returned using the `page` and `size` query parameters
+      operationId: listFareIntelligencePrices
+      parameters:
+      - description: Origin airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: origin
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Destination airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: destination
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Date of departure
+        explode: true
+        in: query
+        name: departureDate
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: Date of return
+        explode: true
+        in: query
+        name: returnedDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+          \ for more details."
+        explode: true
+        in: query
+        name: searchClass
+        required: false
+        schema:
+          default:
+          - E
+          items:
+            type: string
+          type: array
+        style: form
+      - description: 'Prices will be aggregated at market and/or airline level. Please
+          refer AggregateEnum for more details.  '
+        explode: true
+        in: query
+        name: aggregate
+        required: false
+        schema:
+          default: market
+          enum:
+          - market
+          - airline
+          type: string
+        style: form
+      - description: List of airline(short code) for which you want to filter the
+          results.
+        explode: true
+        in: query
+        name: airline
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: The results will include summary aggregated at market level.
+          Required aggregate is set to "Airline".
+        explode: true
+        in: query
+        name: includeSummary
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: The results will be filtered for the provided minimum number
+          of stops.
+        explode: true
+        in: query
+        name: minStops
+        required: false
+        schema:
+          maximum: 4
+          minimum: 0
+          type: integer
+        style: form
+      - description: The results will be filtered for the provided maximum number
+          of stops.
+        explode: true
+        in: query
+        name: maxStops
+        required: false
+        schema:
+          maximum: 4
+          minimum: 0
+          type: integer
+        style: form
+      - description: Set to the locale for which you want to filter the results. e.g.
+          "en-US" for USA.
+        explode: true
+        in: query
+        name: locale
+        required: false
+        schema:
+          default: en-US
+          type: string
+        style: form
+      - description: "Set to the page number for returned results. e.g. for page number\
+          \ 5, 5th page will be returned."
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          type: integer
+        style: form
+      - description: "Set to the page size for returned results. e.g. for page Size\
+          \ 10, 10 results will be returned."
+        explode: true
+        in: query
+        name: size
+        required: false
+        schema:
+          default: 10
+          type: integer
+        style: form
+      - description: "The results will be based on provided model version, if not\
+          \ provided it will based on latest version."
+        explode: true
+        in: query
+        name: modelVersion
+        required: false
+        schema:
+          format: float
+          type: number
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example:
+                  value:
+                    items:
+                    - airline: string
+                      aggregate: market
+                      currency: string
+                      high: 0
+                      low: 0
+                      median: 0
+                      searchClass: E
+                      updated: 2022-11-17
+                      minCarrier: string
+                      maxCarrier: string
+                      mostPriceRangeMin: 0
+                      mostPriceRangeMax: 0
+                    pagination:
+                      pageSize: 50
+                      pageNum: 1
+                      total: 0
+                    search:
+                      aggregate: market
+                      airline:
+                      - UA
+                      departureDate: 1990-12-31
+                      destination: string
+                      includeSummary: false
+                      locale: string
+                      maxStops: 0
+                      minStops: 0
+                      origin: string
+                      returnedDate: 1990-12-31
+                      searchClass:
+                      - E
+                      searchId: string
+                      searchDate: 2019-08-24
+                      modelVersion: 1.1
+              schema:
+                $ref: '#/components/schemas/PriceResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized.
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too many requests.
+        "500":
+          description: Internal Server Error.
+        "502":
+          description: Bad Gateway.
+        "503":
+          description: Service Unavailable.
+        "504":
+          description: Gateway Timeout.
+      security:
+      - apikey: []
+      summary: List Fare Intelligence Prices
+      tags:
+      - listFareIntelligencePrices
+  /api/v1/scfi/price/{id}:
+    get:
+      description: Lists Fare Intelligence Prices By Id
+      operationId: get-api-v1-scfi-price-search_id
+      parameters:
+      - description: SearchId
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized
+        "404":
+          description: Not Found
+        "405":
+          description: Method Not Allowed
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      security:
+      - apikey: []
+      summary: List Fare Intelligence Prices by Id
+      tags:
+      - listFareIntelligencePricesById
+components:
+  headers: {}
+  parameters:
+    origin:
+      description: Origin airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: origin
+      required: true
+      schema:
+        type: string
+      style: form
+    destination:
+      description: Destination airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: destination
+      required: true
+      schema:
+        type: string
+      style: form
+    departureDate:
+      description: Date of departure
+      explode: true
+      in: query
+      name: departureDate
+      required: true
+      schema:
+        format: date
+        type: string
+      style: form
+    returnedDate:
+      description: Date of return
+      explode: true
+      in: query
+      name: returnedDate
+      required: false
+      schema:
+        format: date
+        type: string
+      style: form
+    searchClass:
+      description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+        \ for more details."
+      explode: true
+      in: query
+      name: searchClass
+      required: false
+      schema:
+        default:
+        - E
+        items:
+          type: string
+        type: array
+      style: form
+    airline:
+      description: List of airline(short code) for which you want to filter the results.
+      explode: true
+      in: query
+      name: airline
+      required: false
+      schema:
+        items:
+          type: string
+        type: array
+      style: form
+    minStops:
+      description: The results will be filtered for the provided minimum number of
+        stops.
+      explode: true
+      in: query
+      name: minStops
+      required: false
+      schema:
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    maxStops:
+      description: The results will be filtered for the provided maximum number of
+        stops.
+      explode: true
+      in: query
+      name: maxStops
+      required: false
+      schema:
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    locale:
+      description: Set to the locale for which you want to filter the results. e.g.
+        "en-US" for USA.
+      explode: true
+      in: query
+      name: locale
+      required: false
+      schema:
+        default: en-US
+        type: string
+      style: form
+    size:
+      description: "Set to the page size for returned results. e.g. for page Size\
+        \ 10, 10 results will be returned."
+      explode: true
+      in: query
+      name: size
+      required: false
+      schema:
+        default: 10
+        type: integer
+      style: form
+    page:
+      description: "Set to the page number for returned results. e.g. for page number\
+        \ 5, 5th page will be returned."
+      explode: true
+      in: query
+      name: page
+      required: false
+      schema:
+        default: 1
+        type: integer
+      style: form
+    includeSummary:
+      description: The results will include summary aggregated at market level. Required
+        aggregate is set to "Airline".
+      explode: true
+      in: query
+      name: includeSummary
+      required: false
+      schema:
+        default: false
+        type: boolean
+      style: form
+    aggregate:
+      description: 'Prices will be aggregated at market and/or airline level. Please
+        refer AggregateEnum for more details.  '
+      explode: true
+      in: query
+      name: aggregate
+      required: false
+      schema:
+        default: market
+        enum:
+        - market
+        - airline
+        type: string
+      style: form
+    modelVersion:
+      description: "The results will be based on provided model version, if not provided\
+        \ it will based on latest version."
+      explode: true
+      in: query
+      name: modelVersion
+      required: false
+      schema:
+        format: float
+        type: number
+      style: form
+  responses: {}
+  schemas:
+    AggregateLevelEnum:
+      description: "Aggregation level enumeration, accepted values are market and\
+        \ airline."
+      enum:
+      - market
+      - airline
+      title: AggregateLevelEnum
+      type: string
+      x-stoplight:
+        id: etzyp5jvgq1f3
+      x-examples:
+        Example: market
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-stoplight:
+        id: rn9zl1gl66rki
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+    Pagination:
+      description: "Pagination object to hold current page size, page number and total\
+        \ objects"
+      example:
+        total: 9
+        pageSize: 2
+        pageNum: 7
+      properties:
+        pageSize:
+          default: 50
+          title: Size
+          type: integer
+        pageNum:
+          default: 1
+          title: Page
+          type: integer
+        total:
+          default: 0
+          title: Total
+          type: integer
+      title: Pagination
+      type: object
+      x-stoplight:
+        id: 7o7kuciqur5zg
+      x-examples:
+        Example:
+          pageSize: 10
+          pageNum: 1
+          total: 100
+    Price:
+      description: "Price object to hold low, median and high price"
+      example:
+        high: 0.8008281904610115
+        median: 1.4658129805029452
+        low: 6.027456183070403
+        maxCarrier: maxCarrier
+        currency: currency
+        mostPriceRangeMin: 5.962133916683182
+        airline: airline
+        searchClass: null
+        updated: 2000-01-23
+        minCarrier: minCarrier
+        mostPriceRangeMax: 5.637376656633329
+        aggregate: null
+      properties:
+        airline:
+          description: Airline for which prices aggregated for.
+          title: Airline
+          type: string
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        currency:
+          description: Currency of the prices
+          title: currency
+          type: string
+        high:
+          description: High observed price aggregated at airline/market level
+          title: High
+          type: number
+        low:
+          description: Low observed price aggregated at airline/market level
+          title: Low
+          type: number
+        median:
+          description: Median observed price aggregated at airline/market level
+          title: Median
+          type: number
+        searchClass:
+          $ref: '#/components/schemas/SearchClassEnum'
+        updated:
+          default: 2022-11-16T18:30:00.000+00:00
+          format: date
+          title: Updated At
+          type: string
+        minCarrier:
+          title: minCarrier
+          type: string
+          x-stoplight:
+            id: 9dbc20zfbda26
+        maxCarrier:
+          title: maxCarrier
+          type: string
+          x-stoplight:
+            id: xj2x1i25eaz96
+        mostPriceRangeMin:
+          title: mostPriceRangeMin
+          type: number
+          x-stoplight:
+            id: j19w0ql2joimf
+        mostPriceRangeMax:
+          title: mostPriceRangeMax
+          type: number
+          x-stoplight:
+            id: 21avxx01pnooz
+      required:
+      - aggregate
+      - high
+      - low
+      - median
+      - searchClass
+      - updated
+      title: Price
+      type: object
+      x-stoplight:
+        id: cm8or3r1vcjxs
+      x-examples:
+        Example:
+          airline: UA
+          agg_level: market
+          currency: USD
+          high: 1200
+          low: 600
+          median: 750
+          search_class: E
+          updated_at: 2022-11-17
+    PriceResponse:
+      description: "Response object for Fare Intelligence Price API, includes items,\
+        \ pagination and search obejcts."
+      example:
+        search:
+          modelVersion: 4.145608
+          maxStops: 3
+          origin: origin
+          destination: destination
+          searchDate: 2000-01-23
+          includeSummary: false
+          locale: locale
+          aggregate: null
+          returnedDate: 1990-12-31T00:00:00.000+00:00
+          minStops: 2
+          searchId: searchId
+          departureDate: 1990-12-31T00:00:00.000+00:00
+          airline:
+          - UA
+          - UA
+          searchClass:
+          - null
+          - null
+        pagination:
+          total: 9
+          pageSize: 2
+          pageNum: 7
+        items:
+        - high: 0.8008281904610115
+          median: 1.4658129805029452
+          low: 6.027456183070403
+          maxCarrier: maxCarrier
+          currency: currency
+          mostPriceRangeMin: 5.962133916683182
+          airline: airline
+          searchClass: null
+          updated: 2000-01-23
+          minCarrier: minCarrier
+          mostPriceRangeMax: 5.637376656633329
+          aggregate: null
+        - high: 0.8008281904610115
+          median: 1.4658129805029452
+          low: 6.027456183070403
+          maxCarrier: maxCarrier
+          currency: currency
+          mostPriceRangeMin: 5.962133916683182
+          airline: airline
+          searchClass: null
+          updated: 2000-01-23
+          minCarrier: minCarrier
+          mostPriceRangeMax: 5.637376656633329
+          aggregate: null
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/Price'
+          title: Items
+          type: array
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        search:
+          $ref: '#/components/schemas/Search'
+      required:
+      - items
+      - pagination
+      title: PriceResponse
+      type: object
+      x-examples:
+        Example:
+          items:
+          - airline: UA
+            aggregate: market
+            currency: USD
+            high: 1200
+            low: 600
+            median: 750
+            searchClass: E
+            updated: 2022-11-17
+          pagination:
+            pageSize: 10
+            pageNum: 1
+            total: 100
+          search:
+            aggregate: market
+            airline:
+            - UA
+            departureDate: 2022-11-30
+            destination: SYD
+            includeSummary: false
+            locale: en-US
+            maxStops: 2
+            minStops: 0
+            origin: JFK
+            returnedDate: 2022-12-31
+            searchClass: E
+            searchId: string
+            searchDate: 2019-08-24
+            modelVersion: 1.1
+      x-stoplight:
+        id: icog4jm29askg
+    SearchClassEnum:
+      description: |-
+        Search class enumeration, accepted values are:
+        "E" - Economy
+        "B" - Business
+        "F" - First
+        "P" - Premium Economy
+      enum:
+      - E
+      - B
+      - P
+      - F
+      title: SearchClassEnum
+      type: string
+      x-stoplight:
+        id: diiz53wcewxrk
+      x-examples:
+        Example: E
+    Search:
+      description: Search object to hold search parameters.
+      example:
+        modelVersion: 4.145608
+        maxStops: 3
+        origin: origin
+        destination: destination
+        searchDate: 2000-01-23
+        includeSummary: false
+        locale: locale
+        aggregate: null
+        returnedDate: 1990-12-31T00:00:00.000+00:00
+        minStops: 2
+        searchId: searchId
+        departureDate: 1990-12-31T00:00:00.000+00:00
+        airline:
+        - UA
+        - UA
+        searchClass:
+        - null
+        - null
+      properties:
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        airline:
+          items:
+            example: UA
+            type: string
+          title: airline
+          type: array
+        departureDate:
+          default: 1990-12-30T18:30:00.000+00:00
+          example: 1990-12-31
+          format: date
+          title: departureDate
+          type: string
+        destination:
+          title: destination
+          type: string
+        includeSummary:
+          default: false
+          title: includeSummary
+          type: boolean
+        locale:
+          title: locale
+          type: string
+        maxStops:
+          title: maxStops
+          type: integer
+        minStops:
+          title: minStops
+          type: integer
+        origin:
+          title: origin
+          type: string
+        returnedDate:
+          default: 1990-12-30T18:30:00.000+00:00
+          example: 1990-12-31
+          format: date
+          title: returnedDate
+          type: string
+        searchClass:
+          items:
+            $ref: '#/components/schemas/SearchClassEnum'
+          title: searchClass
+          type: array
+        searchId:
+          title: searchId
+          type: string
+        searchDate:
+          format: date
+          title: searchDate
+          type: string
+        modelVersion:
+          format: float
+          title: modelVersion
+          type: number
+      title: Search
+      type: object
+      x-stoplight:
+        id: 20i8q59gvx119
+      x-examples:
+        Example:
+          aggregate: market
+          airline:
+          - UA
+          departureDate: 2022-11-15
+          destination: string
+          includeSummary: false
+          locale: string
+          maxStops: 0
+          minStops: 0
+          origin: string
+          returnedDate: 2022-11-17
+          searchClass: E
+          searchId: string
+          searchDate: 2022-11-14
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-stoplight:
+        id: nxflvlicspnid
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPAuthenticationError
+      type: object
+      x-stoplight:
+        id: mrf1d8f7d8nd3
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPTooManyRequestsError
+      type: object
+      x-stoplight:
+        id: 5so0w0eibokx4
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+  securitySchemes:
+    apikey:
+      in: header
+      name: x-apikey
+      type: apiKey
+x-stoplight:
+  id: tdz7wk7t6zxjj

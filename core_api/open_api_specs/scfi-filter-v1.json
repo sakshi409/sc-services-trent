@@ -1,0 +1,398 @@
+{
+  "openapi": "3.0.2",
+  "x-stoplight": {
+    "id": "60cmv3hnnr4iz"
+  },
+  "info": {
+    "title": "SC Fare Intelligence Filter API",
+    "version": "0.1.0",
+    "x-logo": {
+      "url": ""
+    },
+    "description": "A Fare intelligence consist of summary of predicted prices aggregated at market and/or airline level.",
+    "contact": {
+      "email": "info@seatcash.com",
+      "name": "SeatCash Admin",
+      "url": "https://seatcash.com/contact"
+    },
+    "termsOfService": "https://seatcash.com/terms",
+    "license": {
+      "name": "Proprietary",
+      "url": "https://seatcash.com/terms"
+    }
+  },
+  "paths": {
+    "/api/v1/scfi/filter/": {
+      "get": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "$ref": "#/components/parameters/destination"
+          },
+          {
+            "$ref": "#/components/parameters/departureDate"
+          },
+          {
+            "$ref": "#/components/parameters/returnedDate"
+          },
+          {
+            "$ref": "#/components/parameters/searchClass"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilterResponse"
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "items": [
+                        {
+                          "airline": "string",
+                          "aggregate": "market",
+                          "currency": "string",
+                          "searchClass": "E",
+                          "trend": "asc",
+                          "updated": "2022-11-17"
+                        }
+                      ],
+                      "pagination": {
+                        "pageSize": 50,
+                        "pageNum": 1,
+                        "total": 0
+                      },
+                      "search": {
+                        "aggregate": "market",
+                        "airline": [
+                          "UA"
+                        ],
+                        "departureDate": "1990-12-31",
+                        "destination": "string",
+                        "includeSummary": false,
+                        "locale": "string",
+                        "maxStops": 0,
+                        "minStops": 0,
+                        "origin": "string",
+                        "returnedDate": "1990-12-31",
+                        "searchClass": "E",
+                        "searchId": "string",
+                        "searchDate": "2019-08-24",
+                        "modelVersion": 1.1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPAuthenticationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found. Verify that the request URL is spelled correctly and that the API you are trying to access exists."
+          },
+          "405": {
+            "description": "Method Not Allowed."
+          },
+          "422": {
+            "description": "Unprocessable Entity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error."
+          },
+          "502": {
+            "description": "Bad Gateway."
+          },
+          "503": {
+            "description": "Service Unavailable."
+          },
+          "504": {
+            "description": "Gateway Timeout."
+          }
+        },
+        "operationId": "listFareIntelligenceTrendSummary",
+        "summary": "List Fare Intelligence Filter",
+        "description": "Lists Fare Intelligence Filters for searched query parameters.",
+        "security": [
+          {
+            "apikey": []
+          }
+        ],
+        "tags": [
+          "listFareIntelligenceFilter"
+        ]
+      },
+      "parameters": []
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "title": "HTTPValidationError",
+        "type": "object",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            }
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "detail": [
+              {
+                "loc": [
+                  "string"
+                ],
+                "msg": "string",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "FilterResponse": {
+        "type": "object",
+        "properties": {
+          "minStops": {
+            "type": "integer"
+          },
+          "maxStops": {
+            "type": "integer"
+          },
+          "airlines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "minStops": 0,
+            "maxStops": 1,
+            "airlines": [
+              "UA",
+              "DL"
+            ]
+          }
+        },
+        "title": "",
+        "x-stoplight": {
+          "id": "ff491382734ba"
+        }
+      },
+      "ValidationError": {
+        "title": "ValidationError",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "loc": {
+            "title": "Location",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "loc": [
+              "string"
+            ],
+            "msg": "string",
+            "type": "string"
+          }
+        }
+      },
+      "HTTPAuthenticationError": {
+        "type": "object",
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "The Token has expired: policy(VerifyJWT-1)",
+              "detail": {
+                "errorcode": "steps.jwt.TokenExpired"
+              }
+            }
+          }
+        }
+      },
+      "HTTPTooManyRequestsError": {
+        "type": "object",
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "Rate limit quota violation. Quota limit  exceeded. Identifier : _default",
+              "detail": {
+                "errorcode": "policies.ratelimit.QuotaViolation"
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "name": "x-apikey",
+        "type": "apiKey",
+        "in": "header"
+      }
+    },
+    "headers": {},
+    "responses": {},
+    "parameters": {
+      "origin": {
+        "name": "origin",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Origin airport short code for which you want to search for."
+      },
+      "destination": {
+        "name": "destination",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Destination airport short code for which you want to search for."
+      },
+      "departureDate": {
+        "name": "departureDate",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of departure"
+      },
+      "returnedDate": {
+        "name": "returnedDate",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of return"
+      },
+      "searchClass": {
+        "name": "searchClass",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "default": [
+            "E"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum for more details."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "listFareIntelligenceFilter",
+      "description": "Lists Fare Intelligence Filters for searched query parameters."
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://34.110.187.157.nip.io"
+    }
+  ]
+}

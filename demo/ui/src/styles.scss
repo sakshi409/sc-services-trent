@@ -1,0 +1,73 @@
+/* You can add global styles to this file, and also import other style files */
+@import "centurion-theme";
+@import "centurion-fonts";
+
+
+html, body { height: 100%; }
+body { 
+	margin: 0; 
+	font-family: Roboto, "Helvetica Neue", sans-serif;
+	background-color: rgba(247, 247, 247, 1);
+ }
+
+
+.custom-input{
+	width: 45%;
+	// border-radius: 15px;
+	padding : 5px 5px 5px 15px;
+	border-color: rgba(186, 186, 186, 0.37);
+	border-style: solid;
+	border-width: 1px;
+	// height: 20px;
+	background-color:  rgba(97, 141, 255, 0.03); //Override in components with important flag
+	.mat-form-field{
+	    border-top-width: 0 !important;
+	    padding: .6em 0 .5em 0 !important;
+	    @extend .body-13-medium-left;
+	}
+       
+	.mat-form-field-wrapper {
+	  padding-bottom: 0px !important;
+	  // margin: 0 !important;
+      
+	  .mat-form-field-flex {
+	    align-items: center;
+      
+	    .mat-form-field-prefix .mat-icon{
+	      position: relative;
+	      top: 3px;
+	      color: mat-color($my-app-text-gray);
+	    }
+	    .mat-form-field-infix{
+	      border-top-width: 0.1em !important;
+	      // padding: 0 !important;
+	      @extend .body-15-black-left;
+      
+	      .mat-form-field-label-wrapper {
+		padding-top: 0px;
+	      }
+	    }
+	  }
+	}
+      }
+
+.primary-button {
+	line-height: 30px !important;
+	height: 40px;
+	color: white;
+	background: mat-color($my-app-primary);
+  }
+
+.offer-button {
+	line-height: 30px !important;
+	height: 40px;
+	color: rgba(74, 54, 195, 1);
+	background: mat-color($my-app-white);
+	width: 160px;
+  }
+
+  .mat-header-row{
+	// background: rgba(247, 247, 247, 1);;
+	min-height: 42px;
+	border: none;
+}

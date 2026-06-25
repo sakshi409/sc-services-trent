@@ -1,0 +1,861 @@
+{
+  "openapi": "3.0.2",
+  "x-stoplight": {
+    "id": "yaw4v2fxkws8q"
+  },
+  "info": {
+    "title": "SC Fare Intelligence Trend Summary API",
+    "version": "0.1.0",
+    "x-logo": {
+      "url": ""
+    },
+    "description": "A Fare intelligence consist of summary of predicted prices aggregated at airline level.",
+    "contact": {
+      "email": "info@seatcash.com",
+      "name": "SeatCash Admin",
+      "url": "https://seatcash.com/contact"
+    },
+    "termsOfService": "https://seatcash.com/terms",
+    "license": {
+      "name": "Proprietary",
+      "url": "https://seatcash.com/terms"
+    }
+  },
+  "paths": {
+    "/api/v1/scfi/summary/": {
+      "get": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/origin"
+          },
+          {
+            "$ref": "#/components/parameters/destination"
+          },
+          {
+            "$ref": "#/components/parameters/departureDate"
+          },
+          {
+            "$ref": "#/components/parameters/returnedDate"
+          },
+          {
+            "$ref": "#/components/parameters/searchClass"
+          },
+          {
+            "$ref": "#/components/parameters/aggregate"
+          },
+          {
+            "$ref": "#/components/parameters/airline"
+          },
+          {
+            "$ref": "#/components/parameters/includeSummary"
+          },
+          {
+            "$ref": "#/components/parameters/minStops"
+          },
+          {
+            "$ref": "#/components/parameters/maxStops"
+          },
+          {
+            "$ref": "#/components/parameters/locale"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/size"
+          },
+          {
+            "$ref": "#/components/parameters/modelVersion"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendSummaryResponse"
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "items": [
+                        {
+                          "airline": "string",
+                          "aggregate": "airline",
+                          "currency": "string",
+                          "searchClass": "E",
+                          "trend": "asc",
+                          "updated": "2022-11-17"
+                        }
+                      ],
+                      "pagination": {
+                        "pageSize": 50,
+                        "pageNum": 1,
+                        "total": 0
+                      },
+                      "search": {
+                        "aggregate": "airline",
+                        "airline": [
+                          "UA"
+                        ],
+                        "departureDate": "1990-12-31",
+                        "destination": "string",
+                        "includeSummary": false,
+                        "locale": "string",
+                        "maxStops": 0,
+                        "minStops": 0,
+                        "origin": "string",
+                        "returnedDate": "1990-12-31",
+                        "searchClass": [
+                          "E"
+                        ],
+                        "searchId": "string",
+                        "searchDate": "2019-08-24",
+                        "modelVersion": 1.1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPAuthenticationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found. Verify that the request URL is spelled correctly and that the API you are trying to access exists."
+          },
+          "405": {
+            "description": "Method Not Allowed."
+          },
+          "422": {
+            "description": "Unprocessable Entity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error."
+          },
+          "502": {
+            "description": "Bad Gateway."
+          },
+          "503": {
+            "description": "Service Unavailable."
+          },
+          "504": {
+            "description": "Gateway Timeout."
+          }
+        },
+        "operationId": "listFareIntelligenceTrendSummary",
+        "summary": "List Fare Intelligence TrendSummary",
+        "description": "Lists Fare Intelligence Summary of Predicted Prices for searched query parameters.\nFilter the list by passing `airline`, `minStops` and `maxStops`.\nPaginate the list of Prices returned using the `page` and `size` query parameters",
+        "tags": [
+          "listFareIntelligenceTrendSummary"
+        ],
+        "security": [
+          {
+            "apikey": []
+          }
+        ]
+      },
+      "parameters": []
+    },
+    "/api/v1/scfi/summary/{id}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Search Id"
+        }
+      ],
+      "get": {
+        "summary": "List Fare Intelligence TrendSummary by Id",
+        "tags": [
+          "listFareIntelligenceTrendSummaryById"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendSummaryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPAuthenticationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity (WebDAV)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "description": "Gateway Timeout"
+          }
+        },
+        "operationId": "get-api-v1-scfi-summary-id",
+        "description": "Lists Fare Intelligence Summary By Id",
+        "security": [
+          {
+            "apikey": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AggregateLevelEnum": {
+        "title": "AggregateLevelEnum",
+        "description": "Aggregation level enumeration, accepted value at airline.",
+        "enum": [
+          "airline"
+        ],
+        "type": "string",
+        "x-examples": {
+          "Example": "airline"
+        }
+      },
+      "HTTPValidationError": {
+        "title": "HTTPValidationError",
+        "type": "object",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            }
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "detail": [
+              {
+                "loc": [
+                  "string"
+                ],
+                "msg": "string",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "Pagination": {
+        "title": "Pagination",
+        "type": "object",
+        "properties": {
+          "pageSize": {
+            "title": "Size",
+            "default": 50,
+            "type": "integer"
+          },
+          "pageNum": {
+            "title": "Page",
+            "default": 1,
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "default": 0,
+            "type": "integer"
+          }
+        },
+        "description": "Pagination object to hold current page size, page number and total objects",
+        "x-examples": {
+          "Example": {
+            "pageSize": 10,
+            "pageNum": 1,
+            "total": 100
+          }
+        }
+      },
+      "TrendSummary": {
+        "title": "TrendSummary",
+        "type": "object",
+        "x-examples": {
+          "Example 1": {
+            "airline": "string",
+            "aggregate": "airline",
+            "currency": "string",
+            "searchClass": "E",
+            "trend": "asc",
+            "updated": "2022-11-17"
+          }
+        },
+        "description": "Trend Summary object to hold asc, desc or flat score for predicted prices",
+        "x-stoplight": {
+          "id": "2bf64cc3f652f"
+        },
+        "properties": {
+          "airline": {
+            "title": "Airline",
+            "type": "string",
+            "description": "Airline for which prices aggregated for."
+          },
+          "aggregate": {
+            "$ref": "#/components/schemas/AggregateLevelEnum"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency of the prices"
+          },
+          "searchClass": {
+            "$ref": "#/components/schemas/SearchClassEnum"
+          },
+          "trend": {
+            "$ref": "#/components/schemas/TrendEnum"
+          },
+          "updated": {
+            "format": "date",
+            "title": "Updated At",
+            "default": "2022-11-17",
+            "type": "string"
+          }
+        },
+        "required": [
+          "aggregate",
+          "searchClass",
+          "updated"
+        ]
+      },
+      "TrendSummaryResponse": {
+        "title": "TrendSummaryResponse",
+        "type": "object",
+        "properties": {
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrendSummary"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "search": {
+            "$ref": "#/components/schemas/Search"
+          }
+        },
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "description": "Response object for Fare Intelligence Trend API, includes items, pagination and search obejcts.",
+        "x-examples": {
+          "Example 1": {
+            "items": [
+              {
+                "airline": "string",
+                "aggregate": "airline",
+                "currency": "string",
+                "searchClass": "E",
+                "trend": "asc",
+                "updated": "2022-11-17"
+              }
+            ],
+            "pagination": {
+              "pageSize": 50,
+              "pageNum": 1,
+              "total": 0
+            },
+            "search": {
+              "aggregate": "airline",
+              "airline": [
+                "UA"
+              ],
+              "departureDate": "1990-12-31",
+              "destination": "string",
+              "includeSummary": false,
+              "locale": "string",
+              "maxStops": 0,
+              "minStops": 0,
+              "origin": "string",
+              "returnedDate": "1990-12-31",
+              "searchClass": "E",
+              "searchId": "string",
+              "searchDate": "2019-08-24",
+              "modelVersion": 1.1
+            }
+          }
+        },
+        "x-stoplight": {
+          "id": "c5c17b7e5cb10"
+        }
+      },
+      "SearchClassEnum": {
+        "title": "SearchClassEnum",
+        "description": "Search class enumeration, accepted values are:\n\"E\" - Economy\n\"B\" - Business\n\"F\" - First\n\"P\" - Premium Economy",
+        "enum": [
+          "E",
+          "B",
+          "P",
+          "F"
+        ],
+        "type": "string",
+        "x-examples": {
+          "Example": "E"
+        }
+      },
+      "TrendEnum": {
+        "title": "TrendEnum",
+        "x-stoplight": {
+          "id": "qcbbuqsjm40jq"
+        },
+        "description": "Trend class enumeration, values are:\n\"desc\" - Prices will decrease in future\n\"asc\" - Prices will increase in future\n\"flat\" - Prices will remains the same",
+        "type": "string",
+        "x-examples": {
+          "Example": "E"
+        },
+        "enum": [
+          "asc",
+          "desc",
+          "flat"
+        ]
+      },
+      "Search": {
+        "title": "Search",
+        "x-stoplight": {
+          "id": "majvg6rxqscz7"
+        },
+        "type": "object",
+        "description": "Search object to hold search parameters.",
+        "x-examples": {
+          "Example": {
+            "aggregate": "airline",
+            "airline": [
+              "UA"
+            ],
+            "departureDate": "1990-12-31",
+            "destination": "string",
+            "includeSummary": false,
+            "locale": "string",
+            "maxStops": 0,
+            "minStops": 0,
+            "origin": "string",
+            "returnedDate": "1990-12-31",
+            "searchClass": "E",
+            "searchId": "string",
+            "searchDate": "2019-08-24",
+            "modelVersion": 1.1
+          }
+        },
+        "properties": {
+          "aggregate": {
+            "$ref": "#/components/schemas/AggregateLevelEnum"
+          },
+          "airline": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "UA for United airlines"
+            }
+          },
+          "departureDate": {
+            "type": "string",
+            "format": "date",
+            "default": "1990-12-31",
+            "example": "1990-12-31"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "includeSummary": {
+            "type": "boolean",
+            "default": false
+          },
+          "locale": {
+            "type": "string"
+          },
+          "maxStops": {
+            "type": "integer"
+          },
+          "minStops": {
+            "type": "integer"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "returnedDate": {
+            "type": "string",
+            "format": "date",
+            "default": "1990-12-31",
+            "example": "1990-12-31"
+          },
+          "searchClass": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchClassEnum"
+            }
+          },
+          "searchId": {
+            "type": "string"
+          },
+          "searchDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "modelVersion": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "ValidationError": {
+        "title": "ValidationError",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "loc": {
+            "title": "Location",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "x-examples": {
+          "Example": {
+            "loc": [
+              "string"
+            ],
+            "msg": "string",
+            "type": "string"
+          }
+        }
+      },
+      "HTTPAuthenticationError": {
+        "type": "object",
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "The Token has expired: policy(VerifyJWT-1)",
+              "detail": {
+                "errorcode": "steps.jwt.TokenExpired"
+              }
+            }
+          }
+        }
+      },
+      "HTTPTooManyRequestsError": {
+        "type": "object",
+        "properties": {
+          "fault": {
+            "type": "object",
+            "properties": {
+              "faultstring": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object",
+                "properties": {
+                  "errorcode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-examples": {
+          "Example 1": {
+            "fault": {
+              "faultstring": "Rate limit quota violation. Quota limit  exceeded. Identifier : _default",
+              "detail": {
+                "errorcode": "policies.ratelimit.QuotaViolation"
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "name": "x-apikey",
+        "type": "apiKey",
+        "in": "header"
+      }
+    },
+    "headers": {},
+    "responses": {},
+    "parameters": {
+      "origin": {
+        "name": "origin",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Origin airport short code for which you want to search for."
+      },
+      "destination": {
+        "name": "destination",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Destination airport short code for which you want to search for."
+      },
+      "departureDate": {
+        "name": "departureDate",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of departure"
+      },
+      "returnedDate": {
+        "name": "returnedDate",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": "Date of return"
+      },
+      "searchClass": {
+        "name": "searchClass",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "default": [
+            "E"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum for more details."
+      },
+      "airline": {
+        "name": "airline",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": "List of airline(short code) for which you want to filter the results."
+      },
+      "minStops": {
+        "name": "minStops",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 4
+        },
+        "description": "The results will be filtered for the provided minimum number of stops."
+      },
+      "maxStops": {
+        "name": "maxStops",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "maximum": 4,
+          "minimum": 0
+        },
+        "description": "The results will be filtered for the provided maximum number of stops."
+      },
+      "locale": {
+        "name": "locale",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "default": "en-US"
+        },
+        "description": "Set to the locale for which you want to filter the results. e.g. \"en-US\" for USA."
+      },
+      "size": {
+        "name": "size",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 10
+        },
+        "description": "Set to the page size for returned results. e.g. for page Size 10, 10 results will be returned."
+      },
+      "page": {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 1
+        },
+        "description": "Set to the page number for returned results. e.g. for page number 5, 5th page will be returned."
+      },
+      "includeSummary": {
+        "name": "includeSummary",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "boolean",
+          "default": false
+        },
+        "description": "The results will include summary aggregated at market level. Required aggregate is set to \"Airline\"."
+      },
+      "aggregate": {
+        "name": "aggregate",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "airline"
+          ],
+          "default": "airline"
+        },
+        "description": "Prices will be aggregated at airline level. Please refer AggregateEnum for more details.  "
+      },
+      "modelVersion": {
+        "name": "modelVersion",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "float"
+        },
+        "description": "The results will be based on provided model version, if not provided it will based on latest version. "
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "listFareIntelligenceTrendSummary",
+      "description": "Lists Fare Intelligence Trend Summary for searched query parameters."
+    },
+    {
+      "name": "listFareIntelligenceTrendSummaryById",
+      "description": "Lists Fare Intelligence Trend Summary by SearchId."
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://34.110.187.157.nip.io"
+    }
+  ]
+}

@@ -1,0 +1,1501 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: "A Fare intelligence consist of all products which includes scfi-price,\
+    \ scfi-score, scfi-trend and scfi-trend-summary APIs aggregated at market and/or\
+    \ airline level."
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC Fare Intelligence All Products API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- description: Lists Fare Intelligence Prices for searched query parameters.
+  name: listFareIntelligenceAllProducts
+- description: Lists Fare Intelligence Prices by SearchId.
+  name: listFareIntelligenceAllProductsById
+paths:
+  /api/v1/scfi/all_products/:
+    get:
+      description: |-
+        Lists Fare Intelligence AllProducts for searched query parameters.
+        Filter the list by passing `airline`, `minStops` and `maxStops`.
+        Paginate the list of Prices returned using the `page` and `size` query parameters
+      operationId: listFareIntelligenceAllProducts
+      parameters:
+      - description: Origin airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: origin
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Destination airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: destination
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Date of departure
+        explode: true
+        in: query
+        name: departureDate
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: Date of return
+        explode: true
+        in: query
+        name: returnedDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+          \ for more details."
+        explode: true
+        in: query
+        name: searchClass
+        required: false
+        schema:
+          default:
+          - E
+          items:
+            type: string
+          type: array
+        style: form
+      - description: 'All products will be aggregated at airline level. Please refer
+          AggregateEnum for more details.  '
+        explode: true
+        in: query
+        name: aggregate
+        required: false
+        schema:
+          default: airline
+          enum:
+          - airline
+          type: string
+        style: form
+      - description: List of airline(short code) for which you want to filter the
+          results.
+        explode: true
+        in: query
+        name: airline
+        required: true
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: The results will include summary aggregated at market level.
+          Required aggregate is set to "Airline".
+        explode: true
+        in: query
+        name: includeSummary
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: The results will be filtered for the provided minimum number
+          of stops.
+        explode: true
+        in: query
+        name: minStops
+        required: false
+        schema:
+          maximum: 4
+          minimum: 0
+          type: integer
+        style: form
+      - description: The results will be filtered for the provided maximum number
+          of stops.
+        explode: true
+        in: query
+        name: maxStops
+        required: false
+        schema:
+          maximum: 4
+          minimum: 0
+          type: integer
+        style: form
+      - description: Set to the locale for which you want to filter the results. e.g.
+          "en-US" for USA.
+        explode: true
+        in: query
+        name: locale
+        required: false
+        schema:
+          default: en-US
+          type: string
+        style: form
+      - description: "Set to the page number for returned results. e.g. for page number\
+          \ 5, 5th page will be returned."
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          type: integer
+        style: form
+      - description: "Set to the page size for returned results. e.g. for page Size\
+          \ 10, 10 results will be returned."
+        explode: true
+        in: query
+        name: size
+        required: false
+        schema:
+          default: 10
+          type: integer
+        style: form
+      - description: "The results will be based on provided model version, if not\
+          \ provided it will based on latest version."
+        explode: true
+        in: query
+        name: modelVersion
+        required: false
+        schema:
+          format: float
+          type: number
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example:
+                  value:
+                    items:
+                      price:
+                      - airline: string
+                        aggregate: airline
+                        currency: string
+                        high: 0
+                        low: 0
+                        median: 0
+                        searchClass: E
+                        updated: 2022-11-17
+                        minCarrier: string
+                        maxCarrier: string
+                        mostPriceRangeMin: 0
+                        mostPriceRangeMax: 0
+                      score:
+                      - airline: string
+                        aggregate: airline
+                        currency: string
+                        score: low
+                        searchClass: E
+                        updated: 2022-11-17
+                      trend:
+                      - data:
+                        - outboundDTD: 60
+                          predictionAvg: 23.12
+                          predictionMax: 24.13
+                          predictionMin: 24.56
+                        updatedAt: 1990-12-31
+                        airline: string
+                        aggregate: airline
+                        currency: string
+                        searchClass:
+                        - E
+                        summary:
+                        - bookingRange:
+                            minDate: 1990-12-31
+                            maxDate: 1990-12-31
+                          bookingDate: 1990-12-31
+                          confidence: 90
+                          lowestTrendPrice: 27.23
+                          trend: asc
+                      trendSummary:
+                      - airline: string
+                        aggregate: airline
+                        currency: string
+                        searchClass: E
+                        trend: asc
+                        updated: 2022-11-17
+                    pagination:
+                      pageSize: 50
+                      pageNum: 1
+                      total: 0
+                    search:
+                      aggregate: airline
+                      airline:
+                      - UA
+                      departureDate: 1990-12-31
+                      destination: string
+                      includeSummary: false
+                      locale: string
+                      maxStops: 0
+                      minStops: 0
+                      origin: string
+                      returnedDate: 1990-12-31
+                      searchClass:
+                      - E
+                      searchId: string
+                      searchDate: 2019-08-24
+                      modelVersion: 1.1
+              schema:
+                $ref: '#/components/schemas/AllProductsResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized.
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too many requests.
+        "500":
+          description: Internal Server Error.
+        "502":
+          description: Bad Gateway.
+        "503":
+          description: Service Unavailable.
+        "504":
+          description: Gateway Timeout.
+      security:
+      - apikey: []
+      summary: List Fare Intelligence AllProducts
+      tags:
+      - listFareIntelligenceAllProducts
+  /api/v1/scfi/all_products/{id}:
+    get:
+      description: Lists Fare Intelligence AllProducts By Id
+      operationId: get-api-v1-scfi-all_products-search_id
+      parameters:
+      - description: SearchId
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllProductsResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized
+        "404":
+          description: Not Found
+        "405":
+          description: Method Not Allowed
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      security:
+      - apikey: []
+      summary: List Fare Intelligence AllProducts by Id
+      tags:
+      - listFareIntelligenceAllProductsById
+components:
+  headers: {}
+  parameters:
+    origin:
+      description: Origin airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: origin
+      required: true
+      schema:
+        type: string
+      style: form
+    destination:
+      description: Destination airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: destination
+      required: true
+      schema:
+        type: string
+      style: form
+    departureDate:
+      description: Date of departure
+      explode: true
+      in: query
+      name: departureDate
+      required: true
+      schema:
+        format: date
+        type: string
+      style: form
+    returnedDate:
+      description: Date of return
+      explode: true
+      in: query
+      name: returnedDate
+      required: false
+      schema:
+        format: date
+        type: string
+      style: form
+    searchClass:
+      description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+        \ for more details."
+      explode: true
+      in: query
+      name: searchClass
+      required: false
+      schema:
+        default:
+        - E
+        items:
+          type: string
+        type: array
+      style: form
+    airline:
+      description: List of airline(short code) for which you want to filter the results.
+      explode: true
+      in: query
+      name: airline
+      required: true
+      schema:
+        items:
+          type: string
+        type: array
+      style: form
+    minStops:
+      description: The results will be filtered for the provided minimum number of
+        stops.
+      explode: true
+      in: query
+      name: minStops
+      required: false
+      schema:
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    maxStops:
+      description: The results will be filtered for the provided maximum number of
+        stops.
+      explode: true
+      in: query
+      name: maxStops
+      required: false
+      schema:
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    locale:
+      description: Set to the locale for which you want to filter the results. e.g.
+        "en-US" for USA.
+      explode: true
+      in: query
+      name: locale
+      required: false
+      schema:
+        default: en-US
+        type: string
+      style: form
+    size:
+      description: "Set to the page size for returned results. e.g. for page Size\
+        \ 10, 10 results will be returned."
+      explode: true
+      in: query
+      name: size
+      required: false
+      schema:
+        default: 10
+        type: integer
+      style: form
+    page:
+      description: "Set to the page number for returned results. e.g. for page number\
+        \ 5, 5th page will be returned."
+      explode: true
+      in: query
+      name: page
+      required: false
+      schema:
+        default: 1
+        type: integer
+      style: form
+    includeSummary:
+      description: The results will include summary aggregated at market level. Required
+        aggregate is set to "Airline".
+      explode: true
+      in: query
+      name: includeSummary
+      required: false
+      schema:
+        default: false
+        type: boolean
+      style: form
+    aggregate:
+      description: 'All products will be aggregated at airline level. Please refer
+        AggregateEnum for more details.  '
+      explode: true
+      in: query
+      name: aggregate
+      required: false
+      schema:
+        default: airline
+        enum:
+        - airline
+        type: string
+      style: form
+    modelVersion:
+      description: "The results will be based on provided model version, if not provided\
+        \ it will based on latest version."
+      explode: true
+      in: query
+      name: modelVersion
+      required: false
+      schema:
+        format: float
+        type: number
+      style: form
+  responses: {}
+  schemas:
+    AggregateLevelEnum:
+      description: "Aggregation level enumeration, accepted value is airline."
+      enum:
+      - airline
+      title: AggregateLevelEnum
+      type: string
+      x-examples:
+        Example: market
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+    Pagination:
+      description: "Pagination object to hold current page size, page number and total\
+        \ objects"
+      example:
+        total: 1
+        pageSize: 7
+        pageNum: 1
+      properties:
+        pageSize:
+          default: 50
+          title: Size
+          type: integer
+        pageNum:
+          default: 1
+          title: Page
+          type: integer
+        total:
+          default: 0
+          title: Total
+          type: integer
+      title: Pagination
+      type: object
+      x-examples:
+        Example:
+          pageSize: 10
+          pageNum: 1
+          total: 100
+    AllProducts:
+      description: AllProducts object to hold information about all 4 products
+      example:
+        score:
+        - score: null
+          currency: currency
+          airline: airline
+          searchClass: null
+          updated: 2000-01-23
+          aggregate: null
+        - score: null
+          currency: currency
+          airline: airline
+          searchClass: null
+          updated: 2000-01-23
+          aggregate: null
+        trend:
+        - summary:
+          - lowestTrendPrice: 4.145608029883936
+            trend: null
+            confidence: 2
+            bookingDate: 2000-01-23
+            bookingRange:
+              minDate: 2000-01-23
+              maxDate: 2000-01-23
+          - lowestTrendPrice: 4.145608029883936
+            trend: null
+            confidence: 2
+            bookingDate: 2000-01-23
+            bookingRange:
+              minDate: 2000-01-23
+              maxDate: 2000-01-23
+          data:
+          - outboundDTD: 2
+            predictionMax: 9.301444243932576
+            predictionMin: 3.616076749251911
+            predictionAvg: 7.061401241503109
+          - outboundDTD: 2
+            predictionMax: 9.301444243932576
+            predictionMin: 3.616076749251911
+            predictionAvg: 7.061401241503109
+          currency: currency
+          airline: airline
+          searchClass: null
+          aggregate: null
+          updatedAt: 2000-01-23
+        - summary:
+          - lowestTrendPrice: 4.145608029883936
+            trend: null
+            confidence: 2
+            bookingDate: 2000-01-23
+            bookingRange:
+              minDate: 2000-01-23
+              maxDate: 2000-01-23
+          - lowestTrendPrice: 4.145608029883936
+            trend: null
+            confidence: 2
+            bookingDate: 2000-01-23
+            bookingRange:
+              minDate: 2000-01-23
+              maxDate: 2000-01-23
+          data:
+          - outboundDTD: 2
+            predictionMax: 9.301444243932576
+            predictionMin: 3.616076749251911
+            predictionAvg: 7.061401241503109
+          - outboundDTD: 2
+            predictionMax: 9.301444243932576
+            predictionMin: 3.616076749251911
+            predictionAvg: 7.061401241503109
+          currency: currency
+          airline: airline
+          searchClass: null
+          aggregate: null
+          updatedAt: 2000-01-23
+        trendSummary:
+        - trend: null
+          currency: currency
+          airline: airline
+          searchClass: null
+          updated: 2000-01-23
+          aggregate: null
+        - trend: null
+          currency: currency
+          airline: airline
+          searchClass: null
+          updated: 2000-01-23
+          aggregate: null
+        price:
+        - high: 0.8008281904610115
+          median: 1.4658129805029452
+          low: 6.027456183070403
+          maxCarrier: maxCarrier
+          currency: currency
+          mostPriceRangeMin: 5.962133916683182
+          airline: airline
+          searchClass: null
+          updated: 2000-01-23
+          minCarrier: minCarrier
+          mostPriceRangeMax: 5.637376656633329
+          aggregate: null
+        - high: 0.8008281904610115
+          median: 1.4658129805029452
+          low: 6.027456183070403
+          maxCarrier: maxCarrier
+          currency: currency
+          mostPriceRangeMin: 5.962133916683182
+          airline: airline
+          searchClass: null
+          updated: 2000-01-23
+          minCarrier: minCarrier
+          mostPriceRangeMax: 5.637376656633329
+          aggregate: null
+      properties:
+        price:
+          items:
+            $ref: '#/components/schemas/Price'
+          title: price
+          type: array
+        score:
+          items:
+            $ref: '#/components/schemas/Score'
+          title: score
+          type: array
+        trend:
+          items:
+            $ref: '#/components/schemas/Trend'
+          title: trend
+          type: array
+        trendSummary:
+          items:
+            $ref: '#/components/schemas/TrendSummary'
+          title: trendSummary
+          type: array
+      title: All Products
+      type: object
+      x-examples:
+        Example:
+        - airline: UA
+          agg_level: airline
+          currency: USD
+          high: 1200
+          low: 600
+          median: 750
+          search_class: E
+          updated_at: 2022-11-17
+        - airline: string
+          aggregate: airline
+          currency: string
+          score: low
+          searchClass: E
+          updated: 2022-11-17
+        - airline: string
+          aggregate: airline
+          currency: string
+          searchClass: E
+          trend: asc
+          updated: 2022-11-17
+        - airline: string
+          aggregate: airline
+          currency: string
+          high: 0
+          low: 0
+          median: 0
+          searchClass: E
+          updated: 2022-11-17
+          outboundDTD: 0
+      x-stoplight:
+        id: wc9qjd1v2xmlh
+    AllProductsResponse:
+      description: "Response object for Fare Intelligence AllProducts API, includes\
+        \ items, pagination and search obejcts."
+      example:
+        search:
+          modelVersion: 7.4577446
+          maxStops: 1
+          origin: origin
+          destination: destination
+          searchDate: 2000-01-23
+          includeSummary: false
+          locale: locale
+          aggregate: null
+          returnedDate: 1990-12-31T00:00:00.000+00:00
+          minStops: 6
+          searchId: searchId
+          departureDate: 1990-12-31T00:00:00.000+00:00
+          airline:
+          - UA
+          - UA
+          searchClass:
+          - null
+          - null
+        pagination:
+          total: 1
+          pageSize: 7
+          pageNum: 1
+        items:
+          score:
+          - score: null
+            currency: currency
+            airline: airline
+            searchClass: null
+            updated: 2000-01-23
+            aggregate: null
+          - score: null
+            currency: currency
+            airline: airline
+            searchClass: null
+            updated: 2000-01-23
+            aggregate: null
+          trend:
+          - summary:
+            - lowestTrendPrice: 4.145608029883936
+              trend: null
+              confidence: 2
+              bookingDate: 2000-01-23
+              bookingRange:
+                minDate: 2000-01-23
+                maxDate: 2000-01-23
+            - lowestTrendPrice: 4.145608029883936
+              trend: null
+              confidence: 2
+              bookingDate: 2000-01-23
+              bookingRange:
+                minDate: 2000-01-23
+                maxDate: 2000-01-23
+            data:
+            - outboundDTD: 2
+              predictionMax: 9.301444243932576
+              predictionMin: 3.616076749251911
+              predictionAvg: 7.061401241503109
+            - outboundDTD: 2
+              predictionMax: 9.301444243932576
+              predictionMin: 3.616076749251911
+              predictionAvg: 7.061401241503109
+            currency: currency
+            airline: airline
+            searchClass: null
+            aggregate: null
+            updatedAt: 2000-01-23
+          - summary:
+            - lowestTrendPrice: 4.145608029883936
+              trend: null
+              confidence: 2
+              bookingDate: 2000-01-23
+              bookingRange:
+                minDate: 2000-01-23
+                maxDate: 2000-01-23
+            - lowestTrendPrice: 4.145608029883936
+              trend: null
+              confidence: 2
+              bookingDate: 2000-01-23
+              bookingRange:
+                minDate: 2000-01-23
+                maxDate: 2000-01-23
+            data:
+            - outboundDTD: 2
+              predictionMax: 9.301444243932576
+              predictionMin: 3.616076749251911
+              predictionAvg: 7.061401241503109
+            - outboundDTD: 2
+              predictionMax: 9.301444243932576
+              predictionMin: 3.616076749251911
+              predictionAvg: 7.061401241503109
+            currency: currency
+            airline: airline
+            searchClass: null
+            aggregate: null
+            updatedAt: 2000-01-23
+          trendSummary:
+          - trend: null
+            currency: currency
+            airline: airline
+            searchClass: null
+            updated: 2000-01-23
+            aggregate: null
+          - trend: null
+            currency: currency
+            airline: airline
+            searchClass: null
+            updated: 2000-01-23
+            aggregate: null
+          price:
+          - high: 0.8008281904610115
+            median: 1.4658129805029452
+            low: 6.027456183070403
+            maxCarrier: maxCarrier
+            currency: currency
+            mostPriceRangeMin: 5.962133916683182
+            airline: airline
+            searchClass: null
+            updated: 2000-01-23
+            minCarrier: minCarrier
+            mostPriceRangeMax: 5.637376656633329
+            aggregate: null
+          - high: 0.8008281904610115
+            median: 1.4658129805029452
+            low: 6.027456183070403
+            maxCarrier: maxCarrier
+            currency: currency
+            mostPriceRangeMin: 5.962133916683182
+            airline: airline
+            searchClass: null
+            updated: 2000-01-23
+            minCarrier: minCarrier
+            mostPriceRangeMax: 5.637376656633329
+            aggregate: null
+      properties:
+        items:
+          $ref: '#/components/schemas/AllProducts'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        search:
+          $ref: '#/components/schemas/Search'
+      required:
+      - items
+      - pagination
+      title: AllProductsResponse
+      type: object
+      x-examples:
+        Example:
+          items:
+          - price:
+            - airline: string
+              aggregate: airline
+              currency: string
+              high: 0
+              low: 0
+              median: 0
+              searchClass: E
+              updated: 2022-11-17
+              minCarrier: string
+              maxCarrier: string
+              mostPriceRangeMin: 0
+              mostPriceRangeMax: 0
+            score:
+            - airline: string
+              aggregate: market
+              currency: string
+              score: low
+              searchClass: E
+              updated: 2022-11-17
+            trend:
+            - data:
+              - outboundDTD: 60
+                predictionAvg: 23.12
+                predictionMax: 24.13
+                predictionMin: 24.56
+              updatedAt: 1990-12-31
+              airline: string
+              aggregate: airline
+              currency: string
+              searchClass:
+              - E
+              summary:
+              - bookingRange:
+                  minDate: 1990-12-31
+                  maxDate: 1990-12-31
+                bookingDate: 1990-12-31
+                confidence: 90
+                lowestTrendPrice: 27.23
+                trend: asc
+            trendSummary:
+            - airline: string
+              aggregate: airline
+              currency: string
+              searchClass: E
+              trend: asc
+              updated: 2022-11-17
+          pagination:
+            pageSize: 10
+            pageNum: 1
+            total: 100
+          search:
+            aggregate: airline
+            airline:
+            - UA
+            departureDate: 2022-11-30
+            destination: SYD
+            includeSummary: false
+            locale: en-US
+            maxStops: 2
+            minStops: 0
+            origin: JFK
+            returnedDate: 2022-12-31
+            searchClass: E
+            searchId: string
+            searchDate: 2019-08-24
+            modelVersion: 1.1
+    SearchClassEnum:
+      description: |-
+        Search class enumeration, accepted values are:
+        "E" - Economy
+        "B" - Business
+        "F" - First
+        "P" - Premium Economy
+      enum:
+      - E
+      - B
+      - P
+      - F
+      title: SearchClassEnum
+      type: string
+      x-examples:
+        Example: E
+    Search:
+      description: Search object to hold search parameters.
+      example:
+        modelVersion: 7.4577446
+        maxStops: 1
+        origin: origin
+        destination: destination
+        searchDate: 2000-01-23
+        includeSummary: false
+        locale: locale
+        aggregate: null
+        returnedDate: 1990-12-31T00:00:00.000+00:00
+        minStops: 6
+        searchId: searchId
+        departureDate: 1990-12-31T00:00:00.000+00:00
+        airline:
+        - UA
+        - UA
+        searchClass:
+        - null
+        - null
+      properties:
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        airline:
+          items:
+            example: UA
+            type: string
+          title: airline
+          type: array
+        departureDate:
+          default: 1990-12-30T18:30:00.000+00:00
+          example: 1990-12-31
+          format: date
+          title: departureDate
+          type: string
+        destination:
+          title: destination
+          type: string
+        includeSummary:
+          default: false
+          title: includeSummary
+          type: boolean
+        locale:
+          title: locale
+          type: string
+        maxStops:
+          title: maxStops
+          type: integer
+        minStops:
+          title: minStops
+          type: integer
+        origin:
+          title: origin
+          type: string
+        returnedDate:
+          default: 1990-12-30T18:30:00.000+00:00
+          example: 1990-12-31
+          format: date
+          title: returnedDate
+          type: string
+        searchClass:
+          items:
+            $ref: '#/components/schemas/SearchClassEnum'
+          title: searchClass
+          type: array
+        searchId:
+          title: searchId
+          type: string
+        searchDate:
+          format: date
+          title: searchDate
+          type: string
+        modelVersion:
+          format: float
+          title: modelVersion
+          type: number
+      title: Search
+      type: object
+      x-stoplight:
+        id: wvzi1px06h1t6
+      x-examples:
+        Example:
+          aggregate: market
+          airline:
+          - UA
+          departureDate: 2022-11-15
+          destination: string
+          includeSummary: false
+          locale: string
+          maxStops: 0
+          minStops: 0
+          origin: string
+          returnedDate: 2022-11-17
+          searchClass: E
+          searchId: string
+          searchDate: 2022-11-14
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPAuthenticationError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPTooManyRequestsError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    Price:
+      description: "Price object to hold low, median and high price"
+      example:
+        high: 0.8008281904610115
+        median: 1.4658129805029452
+        low: 6.027456183070403
+        maxCarrier: maxCarrier
+        currency: currency
+        mostPriceRangeMin: 5.962133916683182
+        airline: airline
+        searchClass: null
+        updated: 2000-01-23
+        minCarrier: minCarrier
+        mostPriceRangeMax: 5.637376656633329
+        aggregate: null
+      properties:
+        airline:
+          description: Airline for which prices aggregated for.
+          title: Airline
+          type: string
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        currency:
+          description: Currency of the prices
+          title: currency
+          type: string
+        high:
+          description: High observed price aggregated at airline/market level
+          title: High
+          type: number
+        low:
+          description: Low observed price aggregated at airline/market level
+          title: Low
+          type: number
+        median:
+          description: Median observed price aggregated at airline/market level
+          title: Median
+          type: number
+        searchClass:
+          $ref: '#/components/schemas/SearchClassEnum'
+        updated:
+          default: 2022-11-16T18:30:00.000+00:00
+          format: date
+          title: Updated At
+          type: string
+        minCarrier:
+          title: minCarrier
+          type: string
+          x-stoplight:
+            id: p8uuzjme49yww
+        maxCarrier:
+          title: maxCarrier
+          type: string
+          x-stoplight:
+            id: na8970trwpkds
+        mostPriceRangeMin:
+          title: mostPriceRangeMin
+          type: number
+          x-stoplight:
+            id: ew6ty380dc3rq
+        mostPriceRangeMax:
+          title: mostPriceRangeMax
+          type: number
+          x-stoplight:
+            id: b8wvfa0laup20
+      required:
+      - aggregate
+      - high
+      - low
+      - median
+      - searchClass
+      - updated
+      title: Price
+      type: object
+      x-examples:
+        Example:
+          airline: UA
+          agg_level: market
+          currency: USD
+          high: 1200
+          low: 600
+          median: 750
+          search_class: E
+          updated_at: 2022-11-17
+    ScoreEnum:
+      description: |-
+        Score enumeration, values are:
+        "low" - Low socre indicates that prices are great and book now.
+        "high" - High socre indicates that prices are high and wait to book
+        "risky" - Risky socre indicates that prices are volatile
+      enum:
+      - low
+      - high
+      - risky
+      title: ScoreEnum
+      type: string
+      x-examples:
+        Example: low
+      x-stoplight:
+        id: azquwn9r5bdl5
+    Score:
+      description: "Score object to hold trend score as low, high and risky"
+      example:
+        score: null
+        currency: currency
+        airline: airline
+        searchClass: null
+        updated: 2000-01-23
+        aggregate: null
+      properties:
+        airline:
+          description: Airline for which prices aggregated for.
+          title: Airline
+          type: string
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        currency:
+          description: Currency of the prices
+          title: currency
+          type: string
+        score:
+          $ref: '#/components/schemas/ScoreEnum'
+        searchClass:
+          $ref: '#/components/schemas/SearchClassEnum'
+        updated:
+          default: 2022-11-16T18:30:00.000+00:00
+          format: date
+          title: Updated At
+          type: string
+      required:
+      - aggregate
+      - score
+      - searchClass
+      - updated
+      title: Score
+      type: object
+      x-examples:
+        Example 1:
+          airline: string
+          aggregate: airline
+          currency: string
+          score: low
+          searchClass: E
+          updated: 2022-11-17
+      x-stoplight:
+        id: oimqc70fhs9wf
+    TrendEnum:
+      description: |-
+        Trend class enumeration, values are:
+        "desc" - Prices will decrease in future
+        "asc" - Prices will increase in future
+        "flat" - Prices will remains the same
+      enum:
+      - asc
+      - desc
+      - flat
+      title: TrendEnum
+      type: string
+      x-examples:
+        Example: E
+      x-stoplight:
+        id: ors8tdu028v5b
+    TrendSummary:
+      description: "Trend Summary object to hold asc, desc or flat score for predicted\
+        \ prices"
+      example:
+        trend: null
+        currency: currency
+        airline: airline
+        searchClass: null
+        updated: 2000-01-23
+        aggregate: null
+      properties:
+        airline:
+          description: Airline for which prices aggregated for.
+          title: Airline
+          type: string
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        currency:
+          description: Currency of the prices
+          title: currency
+          type: string
+        searchClass:
+          $ref: '#/components/schemas/SearchClassEnum'
+        trend:
+          $ref: '#/components/schemas/TrendEnum'
+        updated:
+          default: 2022-11-16T18:30:00.000+00:00
+          format: date
+          title: Updated At
+          type: string
+      required:
+      - aggregate
+      - searchClass
+      - updated
+      title: TrendSummary
+      type: object
+      x-stoplight:
+        id: b97phyenhs12u
+      x-examples:
+        Example 1:
+          airline: string
+          aggregate: airline
+          currency: string
+          searchClass: E
+          trend: asc
+          updated: 2022-11-17
+    Trend:
+      example:
+        summary:
+        - lowestTrendPrice: 4.145608029883936
+          trend: null
+          confidence: 2
+          bookingDate: 2000-01-23
+          bookingRange:
+            minDate: 2000-01-23
+            maxDate: 2000-01-23
+        - lowestTrendPrice: 4.145608029883936
+          trend: null
+          confidence: 2
+          bookingDate: 2000-01-23
+          bookingRange:
+            minDate: 2000-01-23
+            maxDate: 2000-01-23
+        data:
+        - outboundDTD: 2
+          predictionMax: 9.301444243932576
+          predictionMin: 3.616076749251911
+          predictionAvg: 7.061401241503109
+        - outboundDTD: 2
+          predictionMax: 9.301444243932576
+          predictionMin: 3.616076749251911
+          predictionAvg: 7.061401241503109
+        currency: currency
+        airline: airline
+        searchClass: null
+        aggregate: null
+        updatedAt: 2000-01-23
+      properties:
+        airline:
+          title: airline
+          type: string
+          x-stoplight:
+            id: c6elkkjfk6rw1
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        currency:
+          title: currency
+          type: string
+          x-stoplight:
+            id: jb07h1qfi3vij
+        searchClass:
+          $ref: '#/components/schemas/SearchClassEnum'
+        updatedAt:
+          format: date
+          title: updatedAt
+          type: string
+          x-stoplight:
+            id: yttz6s3d2kdoj
+        data:
+          items:
+            $ref: '#/components/schemas/dataModel'
+          title: data
+          type: array
+          x-stoplight:
+            id: 1ma9kab8spg06
+        summary:
+          items:
+            $ref: '#/components/schemas/summaryModel'
+          title: summary
+          type: array
+          x-stoplight:
+            id: q1rtv8119j1g0
+      title: Trend
+      type: object
+      x-stoplight:
+        id: 104fhkcf08l99
+    dataModel:
+      example:
+        outboundDTD: 2
+        predictionMax: 9.301444243932576
+        predictionMin: 3.616076749251911
+        predictionAvg: 7.061401241503109
+      properties:
+        outboundDTD:
+          title: outboundDTD
+          type: integer
+          x-stoplight:
+            id: 94gew8wvvyw5c
+        predictionAvg:
+          title: predictionAvg
+          type: number
+          x-stoplight:
+            id: sqdzxvf571bnn
+        predictionMax:
+          title: predictionMax
+          type: number
+          x-stoplight:
+            id: b6bn2qbzemof1
+        predictionMin:
+          title: predictionMin
+          type: number
+          x-stoplight:
+            id: ead5c5h500ogw
+      title: dataModel
+      type: object
+      x-stoplight:
+        id: mfi11sdfxig5o
+    summaryModel:
+      example:
+        lowestTrendPrice: 4.145608029883936
+        trend: null
+        confidence: 2
+        bookingDate: 2000-01-23
+        bookingRange:
+          minDate: 2000-01-23
+          maxDate: 2000-01-23
+      properties:
+        bookingRange:
+          $ref: '#/components/schemas/bookingRangeModel'
+        bookingDate:
+          format: date
+          title: bookingDate
+          type: string
+          x-stoplight:
+            id: hjtizwodhqafd
+        confidence:
+          title: confidence
+          type: integer
+          x-stoplight:
+            id: n1o4emsoe4irc
+        lowestTrendPrice:
+          title: lowestTrendPrice
+          type: number
+          x-stoplight:
+            id: xi2aew4i7fbgo
+        trend:
+          $ref: '#/components/schemas/TrendEnum'
+      title: summaryModel
+      type: object
+      x-stoplight:
+        id: 9nbrrmmuw4j8n
+    bookingRangeModel:
+      example:
+        minDate: 2000-01-23
+        maxDate: 2000-01-23
+      properties:
+        minDate:
+          format: date
+          title: minDate
+          type: string
+          x-stoplight:
+            id: y23vkh8ovx5i2
+        maxDate:
+          format: date
+          title: maxDate
+          type: string
+          x-stoplight:
+            id: 5bzqcy0r54k76
+      title: bookingRangeModel
+      type: object
+      x-stoplight:
+        id: 25qa0q7rp14jn
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+  securitySchemes:
+    apikey:
+      in: header
+      name: x-apikey
+      type: apiKey
+x-stoplight:
+  id: 08u9e0uti5ivj

@@ -1,0 +1,32 @@
+steps:
+  # Install
+  - name: node:18
+    entrypoint: npm
+    args: ["ci"]
+  
+  #Build
+  - name: node:18
+    entrypoint: npm
+    args: ["run", "ng", "build", "--", "--configuration=development"]
+
+  # Deploy to Firebase
+  - name: gcr.io/sc-primaryworkspace/firebase
+    args: ["deploy", "--project=sc-primaryworkspace", "--only=hosting"]
+
+  # Add remote sc-app-master
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git remote add sc-app-master https://source.developers.google.com/p/sc-primaryworkspace/r/sc-app-master']
+  
+  # Verify remote
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git remote -v']
+  
+  # Push to sc-app-master/master
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git push sc-app-master master']
+
+options:
+  logging: CLOUD_LOGGING_ONLY

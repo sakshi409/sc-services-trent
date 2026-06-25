@@ -1,0 +1,153 @@
+<div class="main-container">
+	<div class="box">
+		<div class="header-container">
+			<img src='../../../assets/img/logo.svg'  width="150px">
+			<div class="flex-container">
+				<div class="fixed">
+					
+					Get Instant Loan
+				</div>
+				<div class="flex-item">
+					<img src='../../../assets/img/stepper.svg'   width="350px">
+				</div>
+		      </div>
+		</div>
+		
+		
+		
+		
+		<div class="container" >
+			<div class="form-container">
+				<form [formGroup]="formGroup" autocomplete="off">
+					<h3>How much loan do you need?</h3>
+					<div class="gap-vertical">
+						<mat-form-field appearance="none" class="custom-input">
+							<!-- <span matPrefix class="body-15-black-left">$</span> -->
+							<input currencyMask [options]="{ max: 100000000 }" matInput placeholder=" Enter Amount"
+								formControlName="requested_loan_amount" type="tel" />
+							</mat-form-field> 
+					</div>
+					
+
+					<h3>Let's get to know you</h3>
+					<div class="gap-vertical">
+						<mat-form-field appearance="none" class="custom-input gap-horizontal">
+						<input type="text" matInput placeholder="First Name"
+							formControlName="first_name" />
+						</mat-form-field> 
+						<mat-form-field appearance="none" class="custom-input">
+							<input type="text" matInput placeholder="Last Name"
+								formControlName="last_name" />
+						</mat-form-field> 
+					</div>
+					<div class="gap-vertical">
+						<mat-form-field appearance="none" class="custom-input gap-horizontal">
+							<input matInput [owlDateTime]="mondayOpenTime" [owlDateTime]="mondayOpenTime" 
+								[selectMode]="'single'" placeholder="Date of Birth" formControlName="dob">
+							    <mat-icon matSuffix class="icon-color" [owlDateTimeTrigger]="mondayOpenTime">calendar_today
+							    </mat-icon>
+							    <owl-date-time #mondayOpenTime [pickerType]="'calendar'"></owl-date-time>
+							</mat-form-field> 
+							<mat-form-field appearance="none" class="custom-input">
+								<input type="text" mask="000-00-0000" matInput placeholder="Social Security Number"
+									formControlName="ssn" />
+							</mat-form-field> 
+							
+					</div>
+					<div class="gap-vertical">
+						<mat-form-field appearance="none" class="custom-input gap-horizontal">
+							<input type="text" matInput placeholder="Email"
+								formControlName="email" />
+							</mat-form-field> 
+							<mat-form-field appearance="none" class="custom-input">
+								<span matPrefix class="body-15-black-left">+1</span>
+								<input type="text" mask="(000) 000 0000" matInput placeholder=" Phone (mobile)"
+									formControlName="phone_number" />
+							</mat-form-field> 
+							
+					</div>
+
+					<h3>Current Address</h3>
+					<div class="gap-vertical">
+						<mat-form-field appearance="none" class="address custom-input gap-horizontal">
+						<input type="text" matInput placeholder="Address"
+							formControlName="address_line_1" />
+						</mat-form-field> 
+						<!-- <mat-form-field appearance="none" class="custom-input">
+							<input type="text" matInput placeholder="Address Line 2"
+								formControlName="address_line_2" />
+						</mat-form-field>  -->
+					</div>
+					<!-- <div class="gap-vertical">
+						<mat-form-field appearance="none" class="custom-input">
+							<input type="text" matInput placeholder="Address Line 2"
+								formControlName="address_line_2" />
+						</mat-form-field> 
+					</div> -->
+
+					<div class="gap-vertical">
+						<mat-form-field appearance="none" class="custom-form-width custom-input gap-horizontal">
+							<input type="text" matInput placeholder="City"
+								formControlName="city" />
+						</mat-form-field> 
+						<mat-form-field appearance="none" class="custom-form-width custom-input gap-horizontal">
+							<mat-select formControlName="state" placeholder="State">
+								<mat-option  *ngFor="let state of states" value="{{state.value}}" class="multiline-mat-option">
+								    {{state.label}}
+								</mat-option>
+							      </mat-select>
+						</mat-form-field>
+						
+						<mat-form-field appearance="none" class="custom-input">
+							<input type="text" matInput placeholder="ZIP Code"
+								formControlName="zip" />
+						</mat-form-field>
+					</div>
+				
+					<h3>Your Financials</h3>
+					<div class="gap-vertical">
+						<mat-form-field appearance="none" class="custom-input">
+							<!-- <span matPrefix class="body-15-black-left">$</span> -->
+							<input currencyMask   matInput placeholder=" Annual Income"
+								formControlName="annual_income" type="tel"/>
+						</mat-form-field> 
+					</div>
+					<div>
+						<button  mat-flat-button class="primary-button gap-vertical"
+							(click)="submit()">
+							CHECK MY OPTIONS
+						</button>
+					</div>
+				</form>
+				
+			</div>
+		</div>
+
+		<div class="footer-container body-15-black-left">
+			<div class="left-container">
+				<div class="bold">
+					System Variables
+				</div>
+				<div class="body-15-medium-left">
+					IP Address: {{ipAddress}}
+				</div>
+				<div class="body-15-medium-left">
+					Device ID: {{deviceID}} 
+				</div>
+				<div class="body-15-medium-left">
+					Cookie: {{cookie}}
+				</div>
+			</div>
+			<div  class="right-container bold">
+				<div>
+					Demo application for testing purposes.
+				</div>
+				<div>
+					Hudson Data Version: 4.1.2
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+</div>

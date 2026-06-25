@@ -1,0 +1,827 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: "Get notification for real time prices offered by all carriers for\
+    \ 1,500+ markets around the world"
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC Fare Intelligence Track API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- name: fareIntelligenceTrackDetails
+paths:
+  /api/v1/scfi/track/:
+    get:
+      description: Lists Fare Intelligence Active Track Objects
+      operationId: listFareIntelligenceTrack
+      parameters: []
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example:
+                  value:
+                  - id: xzznxbahdasjdasd
+                    userId: ""
+                    updatedAt: 2023-01-16T13:23:46.330Z
+                    type: API
+                    status: active
+                    search:
+                      aggregate: market
+                      airline:
+                      - UA
+                      departureDate: 1990-12-31
+                      destination: string
+                      includeSummary: false
+                      locale: string
+                      maxStops: 0
+                      minStops: 0
+                      origin: string
+                      returnedDate: 1990-12-31
+                      searchClass:
+                      - E
+                      searcId: "1234"
+                      modelVersion: 1.1
+                      pagination:
+                        pageSize: 50
+                        pageNum: 1
+                        total: 0
+              schema:
+                items:
+                  $ref: '#/components/schemas/TrackResponse'
+                type: array
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized.
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too many requests.
+        "500":
+          description: Internal Server Error.
+        "502":
+          description: Bad Gateway.
+        "503":
+          description: Service Unavailable.
+        "504":
+          description: Gateway Timeout.
+      security:
+      - apikey: []
+      summary: List Fare Intelligence Track Objects
+      tags:
+      - fareIntelligenceTrackDetails
+    post:
+      description: Create a new track object
+      operationId: post-api-v1-scfi-track
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrackRequest'
+          application/xml:
+            schema:
+              properties: {}
+              type: object
+          multipart/form-data:
+            schema:
+              properties: {}
+              type: object
+        description: ""
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      security:
+      - apikey: []
+      summary: ""
+  /api/v1/scfi/track/{id}:
+    delete:
+      description: Delete track configuration by Id
+      operationId: delete-api-v1-scfi-track-id
+      parameters:
+      - description: SearchId
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: No Content
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      summary: ""
+    get:
+      description: Lists Fare Intelligence Track Details By Id
+      operationId: get-api-v1-scfi-track-search_id
+      parameters:
+      - description: SearchId
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized
+        "404":
+          description: Not Found
+        "405":
+          description: Method Not Allowed
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      security:
+      - apikey: []
+      summary: List Fare Intelligence Tracks by Id
+      tags:
+      - fareIntelligenceTrackById
+components:
+  headers: {}
+  parameters:
+    origin:
+      description: Origin airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: origin
+      required: true
+      schema:
+        type: string
+      style: form
+    destination:
+      description: Destination airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: destination
+      required: true
+      schema:
+        type: string
+      style: form
+    departureDate:
+      description: Date of departure
+      explode: true
+      in: query
+      name: departureDate
+      required: true
+      schema:
+        format: date
+        type: string
+      style: form
+    returnedDate:
+      description: Date of return
+      explode: true
+      in: query
+      name: returnedDate
+      required: false
+      schema:
+        format: date
+        type: string
+      style: form
+    searchClass:
+      description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+        \ for more details."
+      explode: true
+      in: query
+      name: searchClass
+      required: false
+      schema:
+        default:
+        - E
+        items:
+          type: string
+        type: array
+      style: form
+    airline:
+      description: List of airline(short code) for which you want to filter the results.
+      explode: true
+      in: query
+      name: airline
+      required: false
+      schema:
+        items:
+          type: string
+        type: array
+      style: form
+    minStops:
+      description: The results will be filtered for the provided minimum number of
+        stops.
+      explode: true
+      in: query
+      name: minStops
+      required: false
+      schema:
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    maxStops:
+      description: The results will be filtered for the provided maximum number of
+        stops.
+      explode: true
+      in: query
+      name: maxStops
+      required: false
+      schema:
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    locale:
+      description: Set to the locale for which you want to filter the results. e.g.
+        "en-US" for USA.
+      explode: true
+      in: query
+      name: locale
+      required: false
+      schema:
+        default: en-US
+        type: string
+      style: form
+    size:
+      description: "Set to the page size for returned results. e.g. for page Size\
+        \ 10, 10 results will be returned."
+      explode: true
+      in: query
+      name: size
+      required: false
+      schema:
+        default: 10
+        type: integer
+      style: form
+    page:
+      description: "Set to the page number for returned results. e.g. for page number\
+        \ 5, 5th page will be returned."
+      explode: true
+      in: query
+      name: page
+      required: false
+      schema:
+        default: 1
+        type: integer
+      style: form
+    includeSummary:
+      description: The results will include summary aggregated at market level. Required
+        aggregate is set to "Airline".
+      explode: true
+      in: query
+      name: includeSummary
+      required: false
+      schema:
+        default: false
+        type: boolean
+      style: form
+    aggregate:
+      description: 'Prices will be aggregated at market and/or airline level. Please
+        refer AggregateEnum for more details.  '
+      explode: true
+      in: query
+      name: aggregate
+      required: false
+      schema:
+        default: market
+        enum:
+        - market
+        - airline
+        type: string
+      style: form
+    modelVersion:
+      description: "The results will be based on provided model version, if not provided\
+        \ it will based on latest version."
+      explode: true
+      in: query
+      name: modelVersion
+      required: false
+      schema:
+        format: float
+        type: number
+      style: form
+  requestBodies: {}
+  responses: {}
+  schemas:
+    AggregateLevelEnum:
+      description: "Aggregation level enumeration, accepted values are market and\
+        \ airline."
+      enum:
+      - market
+      - airline
+      title: AggregateLevelEnum
+      type: string
+      x-examples:
+        Example: market
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+    Pagination:
+      description: "Pagination object to hold current page size, page number and total\
+        \ objects"
+      example:
+        total: 2
+        pageSize: 5
+        pageNum: 5
+      properties:
+        pageSize:
+          default: 50
+          title: Size
+          type: integer
+        pageNum:
+          default: 1
+          title: Page
+          type: integer
+        total:
+          default: 0
+          title: Total
+          type: integer
+      title: Pagination
+      type: object
+      x-examples:
+        Example:
+          pageSize: 10
+          pageNum: 1
+          total: 100
+    SearchClassEnum:
+      description: |-
+        Search class enumeration, accepted values are:
+        "E" - Economy
+        "B" - Business
+        "F" - First
+        "P" - Premium Economy
+      enum:
+      - E
+      - B
+      - P
+      - F
+      title: SearchClassEnum
+      type: string
+      x-examples:
+        Example: E
+    Search:
+      description: Search object to hold search parameters.
+      example:
+        pagination:
+          total: 2
+          pageSize: 5
+          pageNum: 5
+        modelVersion: 1.4658129
+        maxStops: 0
+        origin: origin
+        destination: destination
+        includeSummary: false
+        locale: locale
+        aggregate: null
+        returnedDate: 1990-12-31T00:00:00.000+00:00
+        minStops: 6
+        searchId: searchId
+        departureDate: 1990-12-31T00:00:00.000+00:00
+        airline:
+        - UA
+        - UA
+        searchClass:
+        - null
+        - null
+      properties:
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        airline:
+          items:
+            example: UA
+            type: string
+          title: airline
+          type: array
+        departureDate:
+          default: 1990-12-30T18:30:00.000+00:00
+          example: 1990-12-31
+          format: date
+          title: departureDate
+          type: string
+        destination:
+          title: destination
+          type: string
+        includeSummary:
+          default: false
+          title: includeSummary
+          type: boolean
+        locale:
+          title: locale
+          type: string
+        maxStops:
+          title: maxStops
+          type: integer
+        minStops:
+          title: minStops
+          type: integer
+        origin:
+          title: origin
+          type: string
+        returnedDate:
+          default: 1990-12-30T18:30:00.000+00:00
+          example: 1990-12-31
+          format: date
+          title: returnedDate
+          type: string
+        searchClass:
+          items:
+            $ref: '#/components/schemas/SearchClassEnum'
+          title: searchClass
+          type: array
+        modelVersion:
+          format: float
+          title: modelVersion
+          type: number
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        searchId:
+          title: searchId
+          type: string
+          x-stoplight:
+            id: q1scut7fhdykz
+      required:
+      - departureDate
+      - destination
+      - locale
+      - origin
+      - searchClass
+      title: Search
+      type: object
+      x-stoplight:
+        id: hs98mbpexyewu
+      x-examples:
+        Example:
+          aggregate: market
+          airline:
+          - UA
+          departureDate: 2022-11-15
+          destination: string
+          includeSummary: false
+          locale: string
+          maxStops: 0
+          minStops: 0
+          origin: string
+          returnedDate: 2022-11-17
+          searchClass: E
+          searchId: string
+          searchDate: 2022-11-14
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPAuthenticationError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPTooManyRequestsError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    Status:
+      enum:
+      - active
+      - archived
+      title: Status
+      type: string
+      x-stoplight:
+        id: dpwxp21o5cnfu
+    Type:
+      enum:
+      - API
+      - APP
+      title: Type
+      type: string
+      x-stoplight:
+        id: ltn8m9ixb7p6a
+    TrackResponse:
+      example:
+        search:
+          pagination:
+            total: 2
+            pageSize: 5
+            pageNum: 5
+          modelVersion: 1.4658129
+          maxStops: 0
+          origin: origin
+          destination: destination
+          includeSummary: false
+          locale: locale
+          aggregate: null
+          returnedDate: 1990-12-31T00:00:00.000+00:00
+          minStops: 6
+          searchId: searchId
+          departureDate: 1990-12-31T00:00:00.000+00:00
+          airline:
+          - UA
+          - UA
+          searchClass:
+          - null
+          - null
+        id: id
+        type: null
+        userId: userId
+        updatedAt: 2000-01-23T04:56:07.000+00:00
+        status: null
+      properties:
+        id:
+          title: id
+          type: string
+        userId:
+          title: userId
+          type: string
+        updatedAt:
+          format: date-time
+          title: updatedAt
+          type: string
+        type:
+          $ref: '#/components/schemas/Type'
+        status:
+          $ref: '#/components/schemas/Status'
+        search:
+          $ref: '#/components/schemas/Search'
+      title: TrackResponse
+      type: object
+      x-stoplight:
+        id: wv8gdmwmevkva
+    TrackRequest:
+      description: ""
+      example:
+        modelVersion: 5.637377
+        origin: origin
+        maxStops: 6
+        destination: destination
+        includeSummary: false
+        locale: locale
+        returnedDate: 2000-01-23
+        aggregate: null
+        minStops: 0
+        size: 5
+        departureDate: 2000-01-23
+        page: 1
+        airline:
+        - airline
+        - airline
+        searchClass:
+        - null
+        - null
+      properties:
+        origin:
+          title: origin
+          type: string
+        destination:
+          title: destination
+          type: string
+        departureDate:
+          format: date
+          title: departureDate
+          type: string
+        returnedDate:
+          format: date
+          title: returnedDate
+          type: string
+        searchClass:
+          items:
+            $ref: '#/components/schemas/SearchClassEnum'
+          title: searchClass
+          type: array
+        aggregate:
+          $ref: '#/components/schemas/AggregateLevelEnum'
+        airline:
+          items:
+            type: string
+          title: airline
+          type: array
+        includeSummary:
+          default: false
+          title: includeSummary
+          type: boolean
+        minStops:
+          title: minStops
+          type: integer
+        maxStops:
+          title: maxStops
+          type: integer
+        locale:
+          title: locale
+          type: string
+        page:
+          title: page
+          type: integer
+        size:
+          title: size
+          type: integer
+        modelVersion:
+          format: float
+          title: modelVersion
+          type: number
+      required:
+      - aggregate
+      - departureDate
+      - destination
+      - includeSummary
+      - locale
+      - modelVersion
+      - origin
+      - page
+      - searchClass
+      - size
+      title: TrackRequest
+      type: object
+      x-stoplight:
+        id: b3pgoqjwdrghw
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+  securitySchemes:
+    apikey:
+      in: header
+      name: x-apikey
+      type: apiKey
+x-stoplight:
+  id: erdtq3k3mrgd1

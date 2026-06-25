@@ -1,0 +1,130 @@
+<div>
+  <div *ngIf="loadToolbar">
+    <div class="toolbar">
+      <!-- <div class="left-tools">
+          <mat-form-field class="ninety-five-percent-width search-input" appearance="outline">
+              <mat-icon svgIcon="search" matSuffix></mat-icon>
+              <input matInput placeholder="Search" #input>
+            </mat-form-field>
+      </div> -->
+      <div class="right-tools">
+          <div class="tool-buttons" *ngFor="let btn of toolButtons">
+              <button *ngIf="btn.type === 'stroked'" mat-stroked-button [ngClass]="btn.class ? btn.class : 'primary-button'" (click)="toolButtonClickEvent(btn.text)">
+                  <mat-icon class="add-button" svgIcon="{{btn.icon}}"></mat-icon>
+                  {{btn.text}}
+              </button>
+              <button *ngIf="btn.type === 'raised'" mat-raised-button [ngClass]="btn.class ? btn.class : 'primary-button'" (click)="toolButtonClickEvent(btn.text)">
+                  <mat-icon class="add-button" svgIcon="{{btn.icon}}"></mat-icon>
+                  {{btn.text}}
+              </button>
+              <button *ngIf="btn.type === 'flat'" mat-flat-button [ngClass]="btn.class ? btn.class : 'primary-button'" (click)="toolButtonClickEvent(btn.text)">
+                <mat-icon class="add-button" svgIcon="{{btn.icon}}"></mat-icon>
+                {{btn.text}}
+            </button>
+            <button *ngIf="btn.type === 'mini-fab'" mat-mini-fab color="primary" [ngClass]="btn.class ? btn.class : 'primary-button'" (click)="toolButtonClickEvent(btn.text)">
+              <mat-icon class="add-button" svgIcon="{{btn.icon}}"></mat-icon>
+          </button>
+          </div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <mat-table class="full-width-table" [dataSource]="dataSourceMatTable" matSort aria-label="Elements"
+      matSortDisableClear multiTemplateDataRows>
+      <ng-container matColumnDef="expandedDetail">
+        <td mat-cell *matCellDef="let element" [ngClass]="element == expandedElement ? '' : 'border-bottom-none'"[attr.colspan]="(displayedColumns$ | async)?.length">
+          <div [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+            <div class="body-15-black-left">
+              <span style="white-space: pre;">{{element?._data | json}}</span>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+      <ng-container [matColumnDef]="column" *ngFor="let column of displayedColumns$ | async">
+        
+        <mat-header-cell *matHeaderCellDef mat-sort-header [disabled]="disableSort"
+          [ngClass]="{'mat-table-cell-align-right': column == 'action' || column == 'actions'}">
+
+          <span class="h3-medium-left"
+            *ngIf="column != 'filter_status' && column != 'status' && column != 'action' && column != 'dataset_type' && column!= 'bulb'">
+            {{column| Replace:'_':' ' | uppercase}}
+          </span>
+
+        </mat-header-cell>
+        <!-- (click)="$event.stopPropagation()" -->
+        <mat-cell class="mat-cellChip" *matCellDef="let item; let i = index"
+          [ngClass]="{'mat-table-cell-align-right': column == 'action' || column == 'actions' || column == 'tags' || column == 'status' || 
+          column ==='filter_status' || column == 'dataset_type', 'no-overflow': column == 'bulb' }">
+          <!-- , 'blinking_cell': column == 'eta' && item.blinking-->
+          <!-- <span>{{item}}</span> -->
+          <!-- <span>{{i}}</span>s -->
+          <span  [@newEventAnimation] [@.disabled]="i!=0" class="body-15-black-left"
+            *ngIf="column != 'fixed' && column != 'created' && column != 'execution_date' && column != 'loan_application_date' && column != 'ssn' && column != 'current_debt' && !column?.endsWith('_outcome__') && !column?.endsWith('rule')">
+            <span *ngIf="column == 'result'">
+              {{item[column] | Replace : '^\"|\"$' : ''}}</span>
+            <span *ngIf="column != 'result'">
+              {{item[column] | Replace : '_': ' ' }}</span>
+          </span>
+          <span  class="body-15-black-left" *ngIf="column == 'ssn'">
+            {{item[column] | mask : '000-00-0000'}}
+          </span>
+          <span  class="body-15-black-left" *ngIf="column == 'current_debt'">
+            ${{item[column] | mask: 'separator':','}}
+          </span>
+          <span [@newEventAnimation] [@.disabled]="i!=0"  class="body-15-black-left" *ngIf="(column.includes('created_at') || column.includes('upto') || column.includes('execution_date')) && item[column]">
+            {{item[column]?.seconds * 1000 | date:'MMM d, h:mm a' }}
+          </span>
+          <span [@newEventAnimation] [@.disabled]="i!=0"  class="body-15-black-left" *ngIf="column.includes('loan_application_date') && item[column]">
+            {{item[column] | date:'MMM d, h:mm a' }}
+          </span>
+          <span [@newEventAnimation] [@.disabled]="i!=0"  class="body-15-black-left"*ngIf="(column.includes('created_at') || column.includes('upto') || column.includes('loan_application_date') || column.includes('execution_date')) && !item[column]">
+            -
+          </span>
+          <span class="body-11-black-left" *ngIf="(column?.endsWith('_outcome__') || column?.endsWith('rule')) && item[column]">
+            <mat-chip-list>
+              <mat-chip *ngIf="item[column] == 'not_triggered'" class="status-chip success-icon">
+                <mat-icon class="status-icon" [svgIcon]="'check_circle' "></mat-icon>
+                {{item[column] | titlecase | Replace : '_': ' '}}
+              </mat-chip>
+              <mat-chip *ngIf="item[column] == 'error'" class="status-chip failed-icon">
+                <mat-icon class="status-icon" [svgIcon]="'cancel_circle' "></mat-icon>
+                {{item[column] | titlecase | Replace : '_': ' '}}
+              </mat-chip>
+              <mat-chip *ngIf="item[column] == 'triggered'" class="status-chip error-icon">
+                <mat-icon class="status-icon" [svgIcon]=" 'error_circle' "></mat-icon>
+                {{item[column] | titlecase | Replace : '_': ' '}}
+              </mat-chip>
+            </mat-chip-list>
+          </span>
+          
+
+        </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns$ | async"
+        [ngStyle]="{'display': showHeader ? 'auto' : 'none'}"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns$ | async;" [ngClass]="showPointer ? 'cursor-pointer' : ''"
+        (click)="rowClickEvent(row, null)" [ngStyle]="{'background-color': row.custom_color }">
+        <!--[ngStyle]="{'background-color': row.custom_color }" [ngClass]="{'blinking_cell': row.blinking}" [ngClass]="row.custom_css_class" -->
+      </mat-row>
+
+      <!-- Group header -->
+
+      <ng-container *ngIf="expandableRow">
+        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']"  class="expandable-row"></tr>
+      </ng-container>
+      <ng-container matColumnDef="groupHeader">
+        <td colspan="999" mat-cell *matCellDef="let groupBy" class="group-header">{{groupBy.name}}</td>
+      </ng-container>
+
+      <tr mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup"> </tr>
+    </mat-table>
+    <div *ngIf="dataSourceMatTable.data && dataSourceMatTable.data.length === 0 && noRecordMessage"
+      [ngClass]="{'no-records': dataSourceMatTable.data && dataSourceMatTable.data.length === 0}">
+      <mat-icon fontSet="material-icons-outlined">{{noRecordIcon}}</mat-icon>
+      <span class="h2-medium-center">{{noRecordMessage}}</span>
+    </div>
+  </div>
+  <mat-paginator *ngIf="dataSourceMatTable.data && dataSourceMatTable.data.length > 10" #paginator
+    [pageSizeOptions]="[20, 50, 100]" [pageSize]="20" [pageIndex]="0" [length]="count$ | async">
+  </mat-paginator>
+</div>

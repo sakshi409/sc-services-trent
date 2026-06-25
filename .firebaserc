@@ -1,0 +1,9 @@
+{
+ "projects": {
+    "dev": "sc-primaryworkspace",
+    "staging": "seatcash-qa",
+    "uat": "seatcash-uat",
+    "prod": "seatcash-prod",
+    "default": "sc-primaryworkspace"
+  }
+}

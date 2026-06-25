@@ -1,0 +1,54 @@
+steps:
+
+  # Install dependencies
+  - name: python
+    entrypoint: pip
+    dir: 'core_api'
+    args: ["install", "-r", "requirements.txt", "--user"]
+
+  # Run unit tests v1
+  - name: python
+    entrypoint: python
+    dir: 'core_api/app' 
+    args: ["-m", "pytest", "tests/api/v1/", "--html=report_${SHORT_SHA}_$(date'+%Y%m%d_%H%M%S').html"] 
+
+  # Clone repo sc-services-master 
+  - name: 'gcr.io/cloud-builders/git'
+    # dir: 'core_api'
+    volumes: [{'name': 'vol1', 'path': '/${_WORK_DIR}'}]
+    args: ['clone', '${_REMO_PATH}', '/{_WORK_DIR}' ]
+
+  # Copy code from sc-services to sc-services-master 
+  - name: 'gcr.io/cloud-builders/git'
+    # dir: 'core_api'
+    entrypoint: 'bash'
+    volumes: [{'name': 'vol1', 'path': '/${_WORK_DIR}'}]
+    args: ['cp', '-r', '.', '/{_WORK_DIR}' ]
+
+  # Push changes to sc-services-master 
+  - name: 'gcr.io/cloud-builders/git'
+    # dir: 'core_api'
+    volumes: [{'name': 'vol1', 'path': '/${_WORK_DIR}'}]
+    args: ['push', 'origin', 'master' ]
+  
+
+
+# Save test logs to Google Cloud Storage
+artifacts:
+  objects:
+    location: gs://${_BUCKET_NAME}/unit_tests/v1/${_ENVIRONMENT}
+    paths:
+      - report_${SHORT_SHA}_$(date'+%Y%m%d_%H%M%S').html
+
+
+timeout: 1200s
+substitutions:
+  # _IMAGE_NAME: sc_core
+  # _K8S_FILE: core-api.yaml
+  # _K8S_CLUSTER: sc-coreservices
+  # _K8S_ZONE: us-central1-c
+  _BUCKET_NAME: "sc_services_tests"
+  _ENVIRONMENT: build 
+  _WORK_DIR: tmp
+  _REMO_PATH: ""
+  # _WORK_DIR: /workdir

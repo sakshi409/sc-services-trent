@@ -1,0 +1,25 @@
+FROM python:3.9-slim
+
+WORKDIR /app 
+
+RUN apt-get update -y && apt upgrade -y && apt-get install curl gnupg -y  && apt-get clean all
+
+
+RUN export GCSFUSE_REPO=gcsfuse-jessie && \
+    echo "deb http://packages.cloud.google.com/apt $GCSFUSE_REPO main" | tee /etc/apt/sources.list.d/gcsfuse.list && \
+    curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+
+RUN apt-get update -y && \
+    apt-get install -y gcsfuse -V
+
+COPY ./requirements.txt requirements.txt
+
+RUN pip install --upgrade pip
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+RUN mkdir gcs_bucket
+
+ENTRYPOINT ["bash", "vm_start_script.sh"]

@@ -1,0 +1,119 @@
+@import "../../../centurion-fonts";
+@import "../../../centurion-theme";
+@import "../../../centurion-colors";
+
+
+.box{
+	width: 60%;
+	height: 100%;
+	margin-right: auto;
+	margin-left: auto;
+    }
+
+.main-container{
+	padding: 20px 0;
+}
+
+.header-container{
+	padding-bottom: 20px;
+}
+
+.container{
+	background-color: mat-color($my-app-white);
+	// min-height: 100%;
+	// width: 90%;	
+	margin-bottom: 30px;
+}
+
+.form-container{
+	padding: 10px 35px 35px 35px;
+}
+
+.offer-container {
+	// height: 600px;
+	padding: 10px 35px 75px 25px;
+}
+
+.gap-horizontal{
+	margin-right: 2%;
+}
+
+.gap-vertical {
+	margin: 2% 0;
+}
+
+.custom-form-width {
+	width: 20%
+}
+
+.flex-container {
+	// background-color:#2E4272;
+	display:flex;
+	align-items: center;
+}
+
+.fixed {
+	// background-color:#4F628E;
+	// width: 400px;
+	// font-size: 40px;
+	// font-weight: 800;
+	flex: 1;
+}
+.flex-item {
+	// background-color:#7887AB;
+	flex-grow: 1;
+	text-align: end;
+}
+
+.icon-color {
+	color: mat-color($my-app-text-gray);
+	cursor: pointer;
+	}
+
+.offer-heading {
+	font-weight: 800;
+}
+
+.mat-card{
+	background-color:  rgba(97, 141, 255, 0.03);
+	// width: 50%;
+	padding-left: 25px;
+	border-color: rgba(186, 186, 186, 0.37);
+	border-style: solid;
+	border-width: 1px;
+	padding-top: 5px;
+}
+
+.card-content{
+	padding-bottom: 10px;
+}
+
+
+.card-gap {
+	margin-bottom: 4%;
+}
+
+.btn-submit {
+	width: 160px;
+}
+
+
+.footer-container{
+	display: flex;
+}
+
+.left-container{
+	flex-grow: 1;
+}
+
+.right-container{
+	width: 300px;
+}
+
+.bold {
+	font-weight: 700;
+}
+
+.padding-left{
+	padding-left: 10px;
+}

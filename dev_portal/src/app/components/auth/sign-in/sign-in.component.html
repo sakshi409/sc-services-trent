@@ -1,0 +1,19 @@
+<form [formGroup]="loginFormGroup" class="flex-col items-center signin-form">
+    <p class="mat-display-2 form-title display-lg">{{form_title}}</p>
+    <p class="mat-display-1 form-title display-md">{{form_title}}</p>
+    <mat-form-field appearance="outline" class="input-lg">
+        <mat-label>Email or Mobile Number</mat-label>
+        <input type="text" matInput formControlName="phoneEmailField">
+    </mat-form-field>
+    <button mat-flat-button (click)="loginCustomer()" color="primary" type="button" class="btn-lg">Continue</button>
+    <div class="flex-col items-center body-13-medium-center declaration">
+        <p class="mat-caption">By continuing you are agreeing to SeatCash’s T&Cs</p>
+        <p class="mat-caption">You may receive SMS updates from SeatCash and can opt out at any time.</p>
+    </div>
+    <h4 class="mat-body-2">Or</h4>
+    <button mat-stroked-button color="primary" type="button" class="btn-lg" (click)="googleSignUpClickEvent()">
+        <img src="/assets/icons/google-icon.svg" alt="google icon">
+        Continue with Google
+    </button>
+</form>
+<div id="sign-in-button"></div>

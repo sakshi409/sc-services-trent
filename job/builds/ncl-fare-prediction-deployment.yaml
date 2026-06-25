@@ -1,0 +1,17 @@
+steps:
+  # Docker Build api 
+  - id: "docker-build"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'job/ncl-fare-prediction'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/ncl-fare-prediction:latest', '.']
+
+  # Docker push api to Google Artifact Registry
+  - id: "docker-image-push"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/ncl-fare-prediction:latest']
+
+substitutions:
+  _PROJECT: "sc-primaryworkspace"
+
+options:
+  logging: CLOUD_LOGGING_ONLY

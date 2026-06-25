@@ -1,0 +1,51 @@
+<div class="settings-profile-main-container page-main-container">
+    <form [formGroup]="profileForm" class="flex-col signin-form">
+        <mat-form-field  appearance="outline" class="input-lg">
+            <mat-label>Name</mat-label>
+            <input formControlName="name" matInput type="text" autocomplete="name">
+        </mat-form-field>
+        <mat-form-field  appearance="outline" class="input-lg">
+            <mat-label>Mobile Number</mat-label>
+            <input formControlName="phone_number" matInput type="tel" autocomplete="tel">
+            <div matSuffix class="flex-row items-center" *ngIf="profileForm.get('phone_verified').value && profileLoaded">
+                <mat-icon color="primary">
+                    check_circle
+                </mat-icon>
+                <!-- <span class="mat-caption">Verified</span> -->
+            </div>
+            <button mat-button matSuffix *ngIf="!profileForm.get('phone_verified').value && profileLoaded" (click)="updateCustomerPhone()">
+                <div class="flex-row items-center">
+                    <mat-icon>check_circle</mat-icon><span class="mat-caption">Verify Now</span>
+                </div>
+            </button>
+            <mat-error>Enter a valid Mobile Number</mat-error>
+        </mat-form-field>
+        <mat-form-field  appearance="outline" class="input-lg">
+            <mat-label>Email</mat-label>
+            <input formControlName="email" matInput type="email" autocomplete="email">
+            <div matSuffix class="flex-row items-center" *ngIf="profileForm.get('email_verified').value && profileLoaded">
+                <mat-icon color="primary">
+                    check_circle
+                </mat-icon>
+                <!-- <span class="mat-caption">Verified</span> -->
+            </div>
+            <button mat-button matSuffix *ngIf="!profileForm.get('email_verified').value && profileLoaded" (click)="updateCustomerEmail()">
+                <div class="flex-row items-center">
+                    <mat-icon>check_circle</mat-icon><span class="mat-caption">Verify Now</span>
+                </div>
+            </button>
+            <mat-error>Enter a valid email</mat-error>
+        </mat-form-field>
+        <!-- <mat-form-field *ngIf="!profileForm.get('email_verified').value" appearance="outline" class="input-lg">
+            <mat-label>Password</mat-label>
+            <input formControlName="password" matInput type="password" autocomplete="new-password">
+            <mat-hint>Must be atleast 8 characters in length & contain an 
+                alphabet, a number & a special character @$!%*#?&</mat-hint>
+            <mat-error>Password criteria doesn’t match, please try again</mat-error>
+        </mat-form-field> -->
+        <!-- <button (click)="updateCustomerEmail()" mat-flat-button color="primary" type="button" class="btn-lg">Finish</button> -->
+        <div id="sign-in-button"></div>
+    </form>
+</div>
+
+

@@ -1,0 +1,4 @@
+firebase-admin==5.0.2
+google-cloud-logging==3.2.5
+stripe==5.4.0
+google-cloud-secret-manager==2.13.0

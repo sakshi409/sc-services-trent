@@ -1,0 +1,52 @@
+@import "../../../centurion-fonts";
+@import "../../../centurion-theme";
+@import "../../../centurion-colors";
+
+
+.box{
+	width: 60%;
+	height: 100%;
+	margin-right: auto;
+	margin-left: auto;
+    }
+
+.main-container{
+	padding: 20px 0;
+}
+
+.header-container{
+	padding-bottom: 50px;
+}
+
+.container{
+
+	background-color: mat-color($my-app-white);
+	padding: 10px 35px 35px 35px;
+}
+
+.action-button{
+	padding-top: 20px;
+	text-align: right;
+}
+
+.btn-submit {
+	width: 160px;
+}
+
+.footer-container{
+	display: flex;
+	position: relative;
+	bottom: -350px;
+}
+
+.left-container{
+	flex-grow: 1;
+}
+
+.right-container{
+	width: 300px;
+}
+
+.bold {
+	font-weight: 700;
+}

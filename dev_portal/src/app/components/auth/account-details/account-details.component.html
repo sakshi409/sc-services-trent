@@ -1,0 +1,26 @@
+<form [formGroup]="signUpForm" class="flex-col items-center signin-form">
+    <p class="mat-display-2 form-title display-lg">{{form_title}}</p>
+    <p class="mat-display-1 form-title display-md">{{form_title}}</p>
+    <mat-form-field  appearance="outline" class="input-lg">
+        <mat-label>Name</mat-label>
+        <input formControlName="name" matInput type="text" autocomplete="name">
+    </mat-form-field>
+    <mat-form-field *ngIf="auth_provider_id != 'phone'" appearance="outline" class="input-lg">
+        <mat-label>Mobile Number</mat-label>
+        <input formControlName="phone_number" matInput type="tel" autocomplete="tel">
+        <mat-error>Enter a valid Mobile Number</mat-error>
+    </mat-form-field>
+    <mat-form-field *ngIf="auth_provider_id == 'phone'" appearance="outline" class="input-lg">
+        <mat-label>Email</mat-label>
+        <input formControlName="email" matInput type="email" autocomplete="email">
+        <mat-error>Enter a valid email</mat-error>
+    </mat-form-field>
+    <mat-form-field  *ngIf="auth_provider_id == 'email'" appearance="outline" class="input-lg">
+        <mat-label>Password</mat-label>
+        <input formControlName="password" matInput type="password" autocomplete="new-password">
+        <mat-hint>Must be atleast 8 characters in length & contain an 
+            alphabet, a number & a special character @$!%*#?&</mat-hint>
+        <mat-error>Password criteria doesn’t match, please try again</mat-error>
+    </mat-form-field>
+    <button (click)="crateMember()" mat-flat-button color="primary" type="button" class="btn-lg">Finish</button>
+</form>

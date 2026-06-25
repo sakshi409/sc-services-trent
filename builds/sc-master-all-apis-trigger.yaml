@@ -1,0 +1,266 @@
+steps:
+
+  # generate version & update k8s yaml
+  - id: "generate-k8s-file" 
+    name: 'python:3.9.18'
+    dir: 'core_api'
+    env:
+      - "PROJECT=${_PROJECT}"
+      - "SQL_HOST=${_SQL_HOST}"
+    entrypoint: 'bash'
+    volumes: [{'name': 'vol1', 'path': '/workdir'}]
+    args: ['-c', 'python ./k8s/code_generator.py ${SHORT_SHA}  ${_K8S_INPUT_FILE} /workdir']
+
+  # Install dependencies
+  # - id: "install-dependencies"
+  #   name: python:3.9.18
+  #   entrypoint: pip
+  #   dir: 'core_api/shared'
+  #   args: ["install", "-r", "requirements.txt", "--user"]
+
+  # # run alembic migrations 
+  # - id: "migration"
+  #   name: "${_IMAGE_NAME}-proxy"
+  #   dir: core_api
+  #   env:
+  #     - "SQL_DATABASE=${_SQL_DATABASE}"
+  #     - "SQL_USER=${_SQL_USER}"
+  #     - "SQL_HOST=${_SQL_HOST}"
+  #     - "SQL_PORT=${_SQL_PORT}"
+  #     # - "DATABASE_TYPE=${_SQL_TYPE}"  
+  #     - "SQL_PASSWORD=${_SQL_PASS}"
+  #   entrypoint: /bin/bash
+  #   args:
+  #     - '-c'
+  #     - |
+  #       /cloudsql/cloud_sql_proxy -instances=${_INSTANCE_CONNECTION_NAME}=tcp:${_DATABASE_PORT} & sleep 2;
+  #       python -m alembic upgrade head
+  #   # args: ["-m", "alembic", "upgrade", "head"] 
+
+  # # Run unit tests v1
+  # - id: "run-unit-tests-v1"
+  #   name: "${_IMAGE_NAME}-proxy"
+  #   entrypoint: /bin/bash
+  #   dir: 'core_api/app'
+  #   env:
+  #     - "SQL_DATABASE=${_SQL_DATABASE}"
+  #     - "SQL_USER=${_SQL_USER}"
+  #     - "SQL_HOST=${_SQL_HOST}"
+  #     - "SQL_PORT=${_SQL_PORT_TEST}"
+  #     # - "DATABASE_TYPE=${_SQL_TYPE}"
+  #     - "SQL_PASSWORD=${_SQL_PASS}"
+  #   volumes: [{'name': 'vol1', 'path': '/workdir'}]
+  #   args:
+  #     - '-c'
+  #     - |
+  #       /cloudsql/cloud_sql_proxy -instances=${_INSTANCE_CONNECTION_NAME}=tcp:${_DATABASE_PORT} & sleep 2;
+  #       python -m pytest tests/api/v1/ --html=/workspace/report_${SHORT_SHA}.html --self-contained-html
+  #   # args: ["-m", "pytest", "tests/api/v1/", "--html=/workspace/report_${SHORT_SHA}.html", "--self-contained-html"] 
+
+  # Docker Build devportal_kong
+  - id: "docker-build-devportal-kong"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/devportal_kong'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_devportal_kong:${SHORT_SHA}', '.']
+
+  # Docker push devportal_kong to Google Artifact Registry
+  - id: "docker-image-push-devportal-kong"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_devportal_kong:${SHORT_SHA}']
+
+
+  # Docker Build price
+  - id: "docker-build-price-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_price'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_price_v1:${SHORT_SHA}', '.']
+
+  # Docker push price to Google Artifact Registry
+  - id: "docker-image-push-price-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_price_v1:${SHORT_SHA}']
+
+
+  # Docker Build score
+  - id: "docker-build-score-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_score'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_score_v1:${SHORT_SHA}', '.']
+
+  # Docker push score to Google Artifact Registry
+  - id: "docker-image-push-score-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_score_v1:${SHORT_SHA}']
+
+
+  # Docker Build summary
+  - id: "docker-build-summary-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_trendsummary'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_summary_v1:${SHORT_SHA}', '.']
+
+  # Docker push summary to Google Artifact Registry
+  - id: "docker-image-push-summary-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_summary_v1:${SHORT_SHA}']
+
+
+  # Docker Build trend
+  - id: "docker-build-trend-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_trend'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_trend_v1:${SHORT_SHA}', '.']
+
+  # Docker push trend to Google Artifact Registry
+  - id: "docker-image-push-trend-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_trend_v1:${SHORT_SHA}']
+
+
+  # Docker Build filter
+  - id: "docker-build-filter-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_filter'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_filter_v1:${SHORT_SHA}', '.']
+
+  # Docker push filter to Google Artifact Registry
+  - id: "docker-image-push-filter-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_filter_v1:${SHORT_SHA}']
+
+  # Docker Build all-products
+  - id: "docker-build-all-products-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_allproducts'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_allproducts_v1:${SHORT_SHA}', '.']
+
+  # Docker push all-products to Google Artifact Registry
+  - id: "docker-image-push-all-products-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_allproducts_v1:${SHORT_SHA}']
+
+  # Docker Build track
+  - id: "docker-build-track-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_track'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_track_v1:${SHORT_SHA}', '.']
+
+  # Docker push track to Google Artifact Registry
+  - id: "docker-image-push-track-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_track_v1:${SHORT_SHA}']
+
+  # Docker Build date 
+  - id: "docker-build-date-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_date'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_date_v1:${SHORT_SHA}', '.']
+
+  # Docker push date to Google Artifact Registry
+  - id: "docker-image-push-date-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_date_v1:${SHORT_SHA}']
+
+  # Docker Build popular-destinations
+  - id: "docker-build-popular-destinations-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_populardestinations'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_populardestinations_v1:${SHORT_SHA}', '.']
+
+  # Docker push popular-destinations to Google Artifact Registry
+  - id: "docker-image-push-popular-destinations-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_populardestinations_v1:${SHORT_SHA}']
+
+  # Docker Build offers
+  - id: "docker-build-offers-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scpx_offers'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scpx_offers_v1:${SHORT_SHA}', '.']
+
+  # Docker push offers to Google Artifact Registry
+  - id: "docker-image-push-offers-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scpx_offers_v1:${SHORT_SHA}']
+  
+  # Docker Build flights
+  - id: "docker-build-flights-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scpx_flights'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scpx_flights_v1:${SHORT_SHA}', '.']
+
+  # Docker push flights to Google Artifact Registry
+  - id: "docker-image-push-flights-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scpx_flights_v1:${SHORT_SHA}']
+
+    # Docker Build orders
+  - id: "docker-build-orders-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scpx_orders'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scpx_orders_v1:${SHORT_SHA}', '.']
+  
+    # Docker push orders to Google Artifact Registry
+  - id: "docker-image-push-orders-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scpx_orders_v1:${SHORT_SHA}']
+
+    # Docker Build refunds
+  - id: "docker-build-refunds-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scpx_refunds'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scpx_refunds_v1:${SHORT_SHA}', '.']
+  
+    # Docker push refunds to Google Artifact Registry
+  - id: "docker-image-push-refunds-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scpx_refunds_v1:${SHORT_SHA}']
+
+    # Docker Build meeting
+  - id: "docker-build-meeting-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'core_api/api/v1/scfi_meeting'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_meeting_v1:${SHORT_SHA}', '.']
+
+  # Docker push meeting to Google Artifact Registry
+  - id: "docker-image-push-meeting-v1"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/${_IMAGE_NAME}_scfi_meeting_v1:${SHORT_SHA}']
+
+  # DEPLOY k8s deployments & services
+  - id: "k8s-deployment"
+    name: 'gcr.io/cloud-builders/gke-deploy:stable'
+    dir: 'core_api'
+    volumes: [{'name': 'vol1', 'path': '/workdir'}]
+    args: ['run', '--filename=/workdir/', '--location=${_K8S_ZONE}', '--cluster=${_K8S_CLUSTER}', '--project=${_PROJECT}']
+
+
+
+# Save test logs to Google Cloud Storage
+# artifacts:
+#   objects:
+#     location: gs://${_BUCKET_NAME}/core_services/unit_tests/v1/${_ENVIRONMENT}
+#     paths:
+#       - /workspace/report_${SHORT_SHA}.html
+
+
+timeout: 1200s
+substitutions:
+  _PROJECT: "seatcash-qa"
+  _IMAGE_NAME: sc_core
+  _K8S_INPUT_FILE: core-api.yaml
+  _K8S_CLUSTER: sc-coreservices
+  _K8S_ZONE: us-central1-c
+  _BUCKET_NAME: "sc_tests"
+  _ENVIRONMENT: build 
+  _SQL_DATABASE: "sc-services"
+  _SQL_HOST: "172.30.109.3"
+  _SQL_PORT: "5432"
+  _SQL_USER: "drupal_user"
+  _ALLOWED_HOSTS: "customer-sc-dev.web.app"
+  # _SQL_TYPE: postgres
+  _SQL_PASS: "Drupal@123"
+  # _DATE: $(date +%H%M%S_%m%d%Y)x
+
+options:
+  logging: CLOUD_LOGGING_ONLY

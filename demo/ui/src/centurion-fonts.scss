@@ -1,0 +1,163 @@
+@import "centurion-theme";
+
+// @font-face {
+//   font-family: Roboto;
+//   src: local(Roboto-Regular),
+//     url('/assets/fonts/Roboto/Roboto-Light.ttf') format("truetype");
+//   font-weight: normal;
+//   font-style: normal;
+//   font-stretch: normal;
+// }
+
+// @font-face {
+//   font-family: Roboto;
+//   src: local(Roboto-Medium),
+//     url('/assets/fonts/Roboto/Roboto-Medium.ttf') format("truetype");
+//   font-weight: medium;
+//   font-style: normal;
+//   font-stretch: normal;
+// }
+
+// @font-face {
+//   font-family: Roboto;
+//   src: local(Roboto-Bold),
+//     url('/assets/fonts/Roboto/Roboto-Medium.ttf') format("truetype");
+//   font-weight: bold;
+//   font-style: normal;
+//   font-stretch: normal;
+// }
+
+@font-face {
+  font-family: Muli;
+  src: local(Muli-Regular),
+    url('/assets/fonts/Muli/static/Muli-Regular.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: Muli;
+  src: local(Muli-Bold),
+    url('/assets/fonts/Muli/static/Muli-Bold.ttf')  format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: Muli;
+  src: local(Muli-ExtraBold),
+    url('/assets/fonts/Muli/static/Muli-ExtraBold.ttf')  format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+
+.body-13-medium-left {
+  font-family: Muli, sans-serif;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-text-gray);
+}
+
+.body-15-black-left {
+  font-family: Muli, sans-serif;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-black);
+}
+
+.h3-medium-left {
+  font-family: Muli, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-gray);//var(--medium);
+  
+}
+
+.h1-black-left {
+  font-family: Muli, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  color: var(--black);
+}
+
+.body-15-medium-left {
+  font-family: Muli, sans-serif;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-text-gray);//var(--medium);
+}
+
+.body-15-white-left {
+  font-family: Muli, sans-serif;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-white);//var(--medium);
+}
+
+// .body-15-black-left {
+//   font-family: Muli, sans-serif;
+//   font-size: 15px;
+//   font-weight: normal;
+//   font-stretch: normal;
+//   font-style: normal;
+//   line-height: 1.4;
+//   letter-spacing: normal;
+//   text-align: left;
+//   // color: mat-color($my-app-text-gray);//var(--medium);
+// }
+.body-13-black-left{
+  font-family: Muli, sans-serif;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  
+}
+
+.body-11-black-left{
+  font-family: Muli, sans-serif;
+  font-size: 11px !important;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  
+}
+
+

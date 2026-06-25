@@ -1,0 +1,17 @@
+<div class="app-list-main-container page-main-container">
+    <app-page-header title="Apps"></app-page-header>
+    <div class="flex-row" class="app-list-button-container flex-row">
+        <span class="spacer"></span>
+        <button mat-flat-button class="btn-lg" color='primary' expanded routerLink="detail">
+            <mat-icon>add</mat-icon>
+            Add new app
+        </button>
+    </div>
+    <div class="app-card-container">
+        <app-app-card *ngFor="let number of [0,1,2]"></app-app-card>
+    </div>
+    <div class="flex-row" class="app-list-button-container flex-row">
+        <span class="spacer"></span>
+        <button mat-stroked-button class="btn-lg" color='primary' expanded routerLink="detail">View More</button>
+    </div>
+</div>

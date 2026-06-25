@@ -1,0 +1,35 @@
+.banner {
+    height: 100vh;
+    background-image: url(/assets/img/SeatCash_banner.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.sc-slogan {
+    padding: 1.5em;
+}
+
+.main-container {
+    height: 100vh;
+}
+
+.form-container {
+    padding: 1em 2em;
+    overflow: overlay;
+}
+
+
+// Breakpoints
+
+// 1. Large tablets and below, 8 columns
+@media screen and (max-width: 840px) {
+
+    .banner {
+        display: none;
+    }
+
+    .sc-logo {
+        width: 90px;
+    }
+    
+}

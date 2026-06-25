@@ -1,0 +1,267 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: A Fare intelligence consist of all the popular destinations for given
+    origin..
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC Fare Intelligence Popular Destinations API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- name: listFareIntelligencePopularDestinations
+paths:
+  /api/v1/scfi/popular_destinations/:
+    get:
+      description: Lists Fare Intelligence destination for searched origin.
+      operationId: listFareIntelligencePopularDestinations
+      parameters:
+      - description: Origin airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: origin
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+          \ for more details."
+        explode: true
+        in: query
+        name: searchClass
+        required: false
+        schema:
+          default:
+          - E
+          items:
+            type: string
+          type: array
+        style: form
+      - description: Date of departure
+        explode: true
+        in: query
+        name: departureDate
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Date of return
+        explode: true
+        in: query
+        name: returnedDate
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    destinations:
+                    - JFK
+              schema:
+                $ref: '#/components/schemas/PopularDestinationsResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized.
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too many requests.
+        "500":
+          description: Internal Server Error.
+        "502":
+          description: Bad Gateway.
+        "503":
+          description: Service Unavailable.
+        "504":
+          description: Gateway Timeout.
+      security:
+      - apikey: []
+      summary: List Fare Intelligence Popular Destinations
+      tags:
+      - listFareIntelligencePopularDestinations
+components:
+  headers: {}
+  parameters:
+    origin:
+      description: Origin airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: origin
+      required: true
+      schema:
+        type: string
+      style: form
+    searchClass:
+      description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+        \ for more details."
+      explode: true
+      in: query
+      name: searchClass
+      required: false
+      schema:
+        default:
+        - E
+        items:
+          type: string
+        type: array
+      style: form
+    departureDate:
+      description: Date of departure
+      explode: true
+      in: query
+      name: departureDate
+      required: false
+      schema:
+        type: string
+      style: form
+    returnedDate:
+      description: Date of return
+      explode: true
+      in: query
+      name: returnedDate
+      required: false
+      schema:
+        type: string
+      style: form
+  responses: {}
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPAuthenticationError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "The Token has expired: policy(VerifyJWT-1)"
+            detail:
+              errorcode: steps.jwt.TokenExpired
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPTooManyRequestsError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    PopularDestinationsResponse:
+      description: All the popular destinations from origin
+      example:
+        destinations:
+        - destinations
+        - destinations
+      properties:
+        destinations:
+          items:
+            type: string
+          title: destinations
+          type: array
+      title: PopularDestinationsResponse
+      type: object
+      x-stoplight:
+        id: f8f12ac7a793a
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+  securitySchemes:
+    apikey:
+      in: header
+      name: x-apikey
+      type: apiKey
+x-stoplight:
+  id: sa8cs7cm8b8om

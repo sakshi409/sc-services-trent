@@ -1,0 +1,28 @@
+<div class="api-list-main-container page-main-container">
+    <app-page-header title="APIs"></app-page-header>
+    <form class="flex-col items-center signin-form">
+        <!-- <p class="mat-display-2 form-title display-lg">{{form_title}}</p>
+        <p class="mat-display-1 form-title display-md">{{form_title}}</p> -->
+        <!-- <mat-form-field appearance="outline" class="input-lg">
+            <mat-label>Search</mat-label>
+            <input matInput>
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field> -->
+        <mat-form-field appearance="outline" class="input-lg">
+            <mat-label>Search</mat-label>
+            <input matInput name="Search" #input (keydown)="$event.stopPropagation();"
+                [(ngModel)]="searchText" (ngModelChange)="changed($event)">
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        <!-- <button mat-flat-button color="primary" type="button" (click)="signInWithEmailPassword()" class="btn-lg">Continue</button> -->
+        <!-- <button mat-button (click)="sendPasswordResetLink()" color="primary" class="align-self-end">Forgot Password?</button> -->
+    </form>
+    <div *ngFor="let api of apis" class="api-card-container">
+        <app-api-card [data]="api" ></app-api-card>
+    </div>
+    <div class="flex-row" class="api-list-button-container flex-row">
+        <span class="spacer"></span>
+        <button mat-stroked-button class="btn-lg" color='primary' expanded routerLink="detail">View More</button>
+    </div>
+    
+</div>

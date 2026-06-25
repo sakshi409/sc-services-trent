@@ -1,0 +1,83 @@
+steps:
+  # Add remote sc-services-master
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git remote add sc-services-master https://source.developers.google.com/p/sc-primaryworkspace/r/sc-services-master']
+
+  # Add service account email
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git config --global user.email "sc-services-build@sc-primaryworkspace.iam.gserviceaccount.com"']
+
+  # Add service account name
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git config --global user.name "Service Account sc-services-build"']
+  
+  # Rename default branch set by FETCHSOURCE
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git branch -m develop']
+  
+  # Fetch sc-services, with all histories
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git fetch origin --unshallow']
+  
+  # Fetch sc-services-master
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git fetch sc-services-master']
+  
+  # Pull latest from sc-services/develop
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git pull origin develop']
+  
+  # Switch to sc-services-master/master
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git switch master']
+  
+  # Pull latest from sc-services-master/master
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git pull sc-services-master master']
+  
+  # Merge sc-services/deevelop to sc-services-master/master
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git merge develop --allow-unrelated-histories']
+  
+  # Allowing upto 15mb buffer
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git config --global http.postBuffer 157286400']
+  
+  # Push to sc-services-master/master, over writing histories
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git push sc-services-master master --force']
+
+  # Push to sc-services-master/develop, over writing histories
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git checkout -B develop && git merge master && git push sc-services-master develop --force']
+
+  # Push to sc-services-master/staging, over writing histories
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git checkout -B staging && git merge master && git push sc-services-master staging --force']
+
+  # Push to sc-services-master/uat over writing histories
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git checkout -B uat && git merge master && git push sc-services-master uat --force']
+
+  # Push to sc-services-master/production, over writing histories
+  - name: 'gcr.io/cloud-builders/git'
+    entrypoint: 'bash'
+    args: ['-c', 'git checkout -B production && git merge master && git push sc-services-master production --force']
+
+options:
+  logging: CLOUD_LOGGING_ONLY

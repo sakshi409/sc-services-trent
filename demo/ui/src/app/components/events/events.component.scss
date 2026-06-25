@@ -1,0 +1,34 @@
+@import "../../../centurion-fonts";
+@import "../../../centurion-theme";
+@import "../../../centurion-colors";
+
+// #left-side{
+//     width: 45%;
+//     float: left;
+// }
+// #right-side{
+//     width: 45%;
+//     margin-left: 50%;
+// }
+// #main{
+//     width: 100%;
+//     margin-top: 10px;
+// }
+
+.box{
+    width:70%;
+    height: 50%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: 50px;
+}
+
+.pageHeader {
+    text-align: left;
+    padding-left: 20px;
+  }
+
+.offer-button{
+    float:right;
+}
+  

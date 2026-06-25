@@ -1,0 +1,343 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: A PremiumX to cancel the Order and refund the money to customer.
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC PremiumX Refunds API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- description: Creating cancellation request for duffel order.
+  name: primiumXCancellationRequest
+- description: Confirming cancellation request for id.
+  name: primiumXConfirmCancellation
+paths:
+  /api/v1/scpx/refunds/:
+    post:
+      description: PremiumX creating order cancellation for given order id.
+      operationId: post-api-v1-scpx-refunds
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/cancellationRequest'
+        description: ""
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                properties: {}
+                type: object
+          description: OK
+        "201":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    refundTo: balance
+                    refundCurrency: string
+                    refundAmount: string
+                    id: string
+                    expiresAt: 2019-08-24T14:15:22Z
+                    createdAt: 2019-08-24T14:15:22Z
+              schema:
+                $ref: '#/components/schemas/cancellationResponse'
+          description: Created
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not Found
+        "405":
+          description: Method Not Allowed
+        "422":
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      summary: SC PremiumX Refunds
+      tags:
+      - premiumXRefunds
+  /api/v1/scpx/refunds/{id}:
+    post:
+      description: PremiumX confirming order cancellation for given order id.
+      operationId: post-api-v1-scpx-refunds_id
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/confirmRequest'
+        description: ""
+      responses:
+        "201":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    id: string
+                    confirmedAt: 2019-08-24T14:15:22Z
+              schema:
+                $ref: '#/components/schemas/confirmResponse'
+          description: Created
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not Found
+        "405":
+          description: Method Not Allowed
+        "422":
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      summary: SC PremiumX Confirm Oder Cancellation
+      tags:
+      - premiumXRefundsById
+components:
+  headers: {}
+  parameters:
+    id:
+      description: Duffel's unique identifier to confirm the order cancellation.
+      explode: true
+      in: query
+      name: id
+      required: true
+      schema:
+        type: string
+      style: form
+    ordeId:
+      description: Unique id assigned to each order created by customer
+      explode: true
+      in: query
+      name: ordeId
+      required: false
+      schema:
+        type: string
+      style: form
+  responses: {}
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+      x-stoplight:
+        id: wxxgnbxezwf6b
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-stoplight:
+        id: aaq4sth24cdlg
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      type: object
+      x-stoplight:
+        id: nlp9h5r69ozxn
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "The Token has expired: policy(VerifyJWT-1)"
+            detail:
+              errorcode: steps.jwt.TokenExpired
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      type: object
+      x-stoplight:
+        id: byyh4hytru4um
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    cancellationResponse:
+      properties:
+        refundTo:
+          description: "Refund to enumeration, accepted value is balance."
+          title: refundToEnum
+          type: string
+          x-stoplight:
+            id: kx76zsq8n7owv
+        refundCurrency:
+          title: refundCurrency
+          type: string
+          x-stoplight:
+            id: wetb09x1ib0qx
+        refundAmount:
+          title: refundAmount
+          type: string
+          x-stoplight:
+            id: 608lpxxe1ly3y
+        id:
+          title: id
+          type: string
+          x-stoplight:
+            id: 7lde1dij9sh36
+        expiresAt:
+          format: date-time
+          title: expiresAt
+          type: string
+          x-stoplight:
+            id: i3wrguz1595vm
+        createdAt:
+          format: date-time
+          title: createdAt
+          type: string
+          x-stoplight:
+            id: 47oo3mhh8ms0a
+      title: requestOrderCancellationResponse
+      type: object
+      x-stoplight:
+        id: ormco5r302lib
+    cancellationRequest:
+      properties:
+        orderId:
+          title: orderId
+          type: string
+          x-stoplight:
+            id: b56ptdo9l7rwg
+      required:
+      - orderId
+      title: cancellationRequest
+      type: object
+      x-stoplight:
+        id: nuyi3avs0ffox
+    refundToEnum:
+      description: "Refund to enumeration, accepted value is balance."
+      title: refundToEnum
+      type: string
+      x-stoplight:
+        id: kx76zsq8n7owv
+    confirmResponse:
+      example:
+        id: id
+        confirmedAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          title: id
+          type: string
+          x-stoplight:
+            id: za9yk7swhqdsp
+        confirmedAt:
+          format: date-time
+          title: confirmedAt
+          type: string
+          x-stoplight:
+            id: vok00ytelu3m6
+      title: confirmResponse
+      type: object
+      x-stoplight:
+        id: v26eap4gsnp2p
+    confirmRequest:
+      properties:
+        id:
+          title: id
+          type: string
+          x-stoplight:
+            id: 9b1blgpc6lsrh
+      title: confirmRequest
+      type: object
+      x-stoplight:
+        id: 0xm0y94hqcxnk
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+  securitySchemes:
+    apikey:
+      in: header
+      name: x-apikey
+      type: apiKey
+x-stoplight:
+  id: o0pnb8hswq14x

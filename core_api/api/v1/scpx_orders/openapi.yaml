@@ -1,0 +1,192 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: A PremiumX for creating selected order.
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC PremiumX Orders API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- description: PremiumX order for given searched query parameters.
+  name: premiumXOrders
+paths:
+  /api/v1/scpx/orders/:
+    post:
+      description: PremiumX order for given searched query parameters.
+      operationId: post-api-v1-scpx-orders
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderRequest'
+        description: ""
+      responses:
+        "201":
+          content: {}
+          description: Created
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not Found
+        "405":
+          description: Method Not Allowed
+        "422":
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      summary: ""
+      tags:
+      - PremiumXOrders
+components:
+  headers: {}
+  parameters:
+    orderId:
+      description: Unique id assigned to each order created by customer
+      explode: true
+      in: query
+      name: orderId
+      required: true
+      schema:
+        type: string
+      style: form
+  responses: {}
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+      x-stoplight:
+        id: hripxl3bsrko8
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-stoplight:
+        id: 7si9n9ty3cknz
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      type: object
+      x-stoplight:
+        id: lzzpwnah2qnx3
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "The Token has expired: policy(VerifyJWT-1)"
+            detail:
+              errorcode: steps.jwt.TokenExpired
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      type: object
+      x-stoplight:
+        id: g6o3pn5cz3gcd
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    OrderRequest:
+      description: Order request containing orderId
+      example:
+        orderId: orderId
+      properties:
+        orderId:
+          title: orderId
+          type: string
+          x-stoplight:
+            id: rrzjggro5yhjs
+      required:
+      - orderId
+      title: OrderRequest
+      type: object
+      x-stoplight:
+        id: 5vupd5vvief2b
+    OrderResponse:
+      title: OrderResponse
+      type: object
+      x-stoplight:
+        id: c0tgygglsvouo
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+  securitySchemes:
+    apikey:
+      in: header
+      name: x-apikey
+      type: apiKey
+x-stoplight:
+  id: 4prdudtfjdueo

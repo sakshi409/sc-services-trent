@@ -1,0 +1,5 @@
+name: jwt-firebase
+config:
+  project_id:
+    type: "string"
+    required: true

@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "dev": "hudsondata-project-infinity"
+  },
+    "targets": {
+    "hudsondata-project-infinity": {
+      "hosting": {
+        "cloud-firestore-test": [
+          "hudsondata-project-infinity"
+        ]
+      }
+    }
+  }
+}

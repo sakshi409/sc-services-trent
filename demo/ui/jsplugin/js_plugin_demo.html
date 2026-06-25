@@ -1,0 +1,41 @@
+<html lang="en">
+
+<head>
+  <script type="text/javascript">
+
+    function loadScripts(w, d, u, c, r, m) {
+      var head = d.head;
+      w['HudsonDataObject'] = r;
+      w[r] = w[r] || function (w, id, cD) {
+        sendFPData(w, id, cD);
+      };
+      m = d.getElementsByTagName('script')[0];
+      for (var index in u) {
+        var a = d.createElement('script');
+        a.type = 'text/javascript';
+        a.src = u[index];
+        a.async = false;
+        if (index == (u.length - 1)) {
+          a.onload = c;
+          a.onreadystatechange = c;
+        }
+        head.appendChild(a);
+      }
+    };
+
+    var execute = function () {
+      userId = "A123";
+      customData = [{ "key1": "val1" }, { "key2": "val2" }]
+      sendData(window, userId, customData);
+    }
+
+    loadScripts(window, document, ['http://0.0.0.0:8001/hdfp.js'], execute, 'sendData');
+
+  </script>
+</head>
+
+<body>
+  This is a Sample Body!!!
+</body>
+
+</html>

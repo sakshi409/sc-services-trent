@@ -1,0 +1,20 @@
+steps:
+  # Docker Build api 
+  - id: "docker-build"
+    name: 'gcr.io/cloud-builders/docker'
+    dir: 'job/premiumx-send-reminder'
+    args: ['build', '-t', 'gcr.io/${_PROJECT}/premiumx-send-reminder:latest', '.']
+
+  # Docker push api to Google Artifact Registry
+  - id: "docker-image-push"
+    name: 'gcr.io/cloud-builders/docker'
+    args: ['push',  'gcr.io/${_PROJECT}/premiumx-send-reminder:latest']
+
+substitutions:
+  _PROJECT: "sc-primaryworkspace"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+# docker build -t gcr.io/sc-primaryworkspace/premiumx-send-reminder:latest .
+# docker push gcr.io/sc-primaryworkspace/premiumx-send-reminder:latest

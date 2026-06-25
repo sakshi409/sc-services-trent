@@ -1,0 +1,775 @@
+{
+    "openapi": "3.0.2",
+    "x-stoplight": {
+      "id": "o61lqk0hzsb1p"
+    },
+    "info": {
+      "title": "SC Fare Intelligence Meeting API",
+      "version": "0.1.0",
+      "x-logo": {
+        "url": ""
+      },
+      "description": "Helps businesses find the most cost-effective meeting city by simulating real-time airfares for travelers from multiple origins to multiple destinations using airline and cabin preferences.",
+      "contact": {
+        "email": "info@seatcash.com",
+        "name": "SeatCash Admin",
+        "url": "https://seatcash.com/contact"
+      },
+      "termsOfService": "https://seatcash.com/terms",
+      "license": {
+        "name": "Proprietary",
+        "url": "https://seatcash.com/terms"
+      }
+    },
+    "paths": {
+      "/api/v1/scfi/meeting/": {
+        "post": {
+          "summary": "",
+          "tags": [],
+          "operationId": "post-api-v1-scfi-meeting",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MeetingResponse"
+                  },
+                  "examples": {
+                    "Example 1": {
+                      "value": {
+                        "results": [
+                          {
+                            "destination": "string",
+                            "lowestTotalFare": 0,
+                            "airlineList": [
+                              "string"
+                            ],
+                            "itineraries": [
+                              {
+                                "flights": [
+                                  {
+                                    "origin": "string",
+                                    "destination": "string",
+                                    "flightNumber": "string",
+                                    "marketingCarrierCode": "string",
+                                    "marketingCarrierName": "string",
+                                    "operatingCarrierCode": "string",
+                                    "fareBasisCode": "string",
+                                    "rbdCode": "string",
+                                    "cabin": "string",
+                                    "equipment": "string",
+                                    "arrivalDateTime": "string",
+                                    "departureDateTime": "string",
+                                    "originAirportName": "string",
+                                    "destinationAirportName": "string",
+                                    "originTerminal": "string",
+                                    "destinationTerminal": "string"
+                                  }
+                                ],
+                                "grandTotal": 0,
+                                "grandTaxes": 0,
+                                "adultTotal": 0,
+                                "childTotal": 0,
+                                "infantTotal": 0,
+                                "adultTaxes": 0,
+                                "childTaxes": 0,
+                                "infantTaxes": 0,
+                                "currency": "string",
+                                "validatingCarrier": "string",
+                                "fareType": "string",
+                                "adultCount": 0,
+                                "childCount": 0,
+                                "infantCount": 0
+                              }
+                            ]
+                          }
+                        ],
+                        "errors": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPAuthenticationError"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found. Verify that the request URL is spelled correctly and that the API you are trying to access exists."
+            },
+            "405": {
+              "description": "Method Not Allowed"
+            },
+            "422": {
+              "description": "Unprocessable Entity (WebDAV)",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            },
+            "429": {
+              "description": "Too Many Requests",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPTooManyRequestsError"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error"
+            },
+            "502": {
+              "description": "Bad Gateway"
+            },
+            "503": {
+              "description": "Service Unavailable"
+            },
+            "504": {
+              "description": "Gateway Timeout"
+            }
+          },
+          "description": "Helps businesses find the most cost-effective meeting city by simulating real-time airfares for travelers from multiple origins to multiple destinations using airline and cabin preferences.",
+          "x-stoplight": {
+            "id": "2t9rquj1h4m28"
+          },
+          "security": [
+            {
+              "apikey": []
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlightSearchRequest"
+                },
+                "examples": {
+                  "Request Example": {
+                    "value": {
+                      "originsWithPassengers": [
+                        {
+                          "originCode": "string",
+                          "passengerDetails": {
+                            "adults": 0,
+                            "children": 0,
+                            "infants": 0,
+                            "infantsWithSeat": 0
+                          }
+                        }
+                      ],
+                      "destination": [
+                        "string"
+                      ],
+                      "departureDate": "2019-08-24",
+                      "searchClass": "E",
+                      "airlineList": [
+                        "string"
+                      ]
+                    }
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              },
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "FlightSearchRequest": {
+          "title": "FlightSearchRequest",
+          "x-stoplight": {
+            "id": "aq6m8f11losyy"
+          },
+          "type": "object",
+          "required": [
+            "originsWithPassengers",
+            "destination",
+            "departureDate",
+            "searchClass"
+          ],
+          "properties": {
+            "originsWithPassengers": {
+              "type": "array",
+              "x-stoplight": {
+                "id": "4580l7eztauri"
+              },
+              "items": {
+                "$ref": "#/components/schemas/OriginWithPassengers"
+              }
+            },
+            "destination": {
+              "type": "array",
+              "x-stoplight": {
+                "id": "mra4avkq2t7uq"
+              },
+              "items": {
+                "x-stoplight": {
+                  "id": "3io8gz55ed6hb"
+                },
+                "type": "string"
+              }
+            },
+            "departureDate": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "amg3e2ov3qnxl"
+              },
+              "format": "date"
+            },
+            "searchClass": {
+              "$ref": "#/components/schemas/SearchClassEnum"
+            },
+            "airlineList": {
+              "type": "array",
+              "x-stoplight": {
+                "id": "k136z3eyh68f8"
+              },
+              "items": {
+                "x-stoplight": {
+                  "id": "9zfked4ltf7t7"
+                },
+                "type": "string"
+              }
+            }
+          }
+        },
+        "OriginWithPassengers": {
+          "title": "OriginWithPassengers",
+          "x-stoplight": {
+            "id": "7hj0f478bgjk9"
+          },
+          "type": "object",
+          "required": [
+            "originCode"
+          ],
+          "properties": {
+            "originCode": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "u9gr658lnjbf6"
+              }
+            },
+            "passengerDetails": {
+              "$ref": "#/components/schemas/passengerDetails"
+            }
+          }
+        },
+        "SearchClassEnum": {
+          "title": "SearchClassEnum",
+          "x-stoplight": {
+            "id": "cs3gr5n9t6a6r"
+          },
+          "description": "Search class enumeration, accepted values are:\n\"E\" - Economy\n\"B\" - Business\n\"F\" - First\n\"P\" - Premium Economy",
+          "enum": [
+            "E",
+            "B",
+            "P",
+            "F"
+          ],
+          "x-examples": {
+            "Example": "E"
+          }
+        },
+        "MeetingResponse": {
+          "title": "MeetingResponse",
+          "x-stoplight": {
+            "id": "e1nrm62j90o79"
+          },
+          "type": "object",
+          "required": [
+            "results"
+          ],
+          "properties": {
+            "results": {
+              "x-stoplight": {
+                "id": "ksjjtcaqbjlhe"
+              },
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SearchResult"
+              }
+            },
+            "errors": {
+              "type": "array",
+              "x-stoplight": {
+                "id": "m21v4fdp1o3ys"
+              },
+              "items": {
+                "x-stoplight": {
+                  "id": "1zaqdxikocmik"
+                },
+                "type": "string"
+              }
+            }
+          }
+        },
+        "HTTPValidationError": {
+          "title": "HTTPValidationError",
+          "type": "object",
+          "properties": {
+            "detail": {
+              "title": "Detail",
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              }
+            }
+          },
+          "x-examples": {
+            "Example": {
+              "detail": [
+                {
+                  "loc": [
+                    "string"
+                  ],
+                  "msg": "string",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        "ValidationError": {
+          "title": "ValidationError",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "type": "object",
+          "properties": {
+            "loc": {
+              "title": "Location",
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              }
+            },
+            "msg": {
+              "title": "Message",
+              "type": "string"
+            },
+            "type": {
+              "title": "Error Type",
+              "type": "string"
+            }
+          },
+          "x-examples": {
+            "Example": {
+              "loc": [
+                "string"
+              ],
+              "msg": "string",
+              "type": "string"
+            }
+          }
+        },
+        "HTTPAuthenticationError": {
+          "type": "object",
+          "properties": {
+            "fault": {
+              "type": "object",
+              "properties": {
+                "faultstring": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "errorcode": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x-examples": {
+            "Example 1": {
+              "fault": {
+                "faultstring": "Rate limit quota violation. Quota limit  exceeded. Identifier : _default",
+                "detail": {
+                  "errorcode": "policies.ratelimit.QuotaViolation"
+                }
+              }
+            }
+          }
+        },
+        "HTTPTooManyRequestsError": {
+          "type": "object",
+          "properties": {
+            "fault": {
+              "type": "object",
+              "properties": {
+                "faultstring": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "errorcode": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x-examples": {
+            "Example 1": {
+              "fault": {
+                "faultstring": "Rate limit quota violation. Quota limit  exceeded. Identifier : _default",
+                "detail": {
+                  "errorcode": "policies.ratelimit.QuotaViolation"
+                }
+              }
+            }
+          }
+        },
+        "passengerDetails": {
+          "title": "passengerDetails",
+          "x-stoplight": {
+            "id": "e86gyb3ued1j8"
+          },
+          "type": "object",
+          "properties": {
+            "adults": {
+              "type": "integer",
+              "x-stoplight": {
+                "id": "xg1ohuoka3621"
+              }
+            },
+            "children": {
+              "type": "integer",
+              "x-stoplight": {
+                "id": "tp3j2crimljuu"
+              }
+            },
+            "infants": {
+              "type": "integer",
+              "x-stoplight": {
+                "id": "pohjq64ocgo34"
+              }
+            },
+            "infantsWithSeat": {
+              "type": "integer",
+              "x-stoplight": {
+                "id": "qpj83040xnrav"
+              }
+            }
+          },
+          "description": ""
+        },
+        "SearchResult": {
+          "title": "SearchResult",
+          "x-stoplight": {
+            "id": "j7p46bfu7vb49"
+          },
+          "type": "object",
+          "required": [
+            "destination",
+            "lowestTotalFare",
+            "airlineList",
+            "itineraries"
+          ],
+          "properties": {
+            "destination": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "1etvuaj1jci4w"
+              }
+            },
+            "lowestTotalFare": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "d2bkm0nwecu3z"
+              }
+            },
+            "airlineList": {
+              "type": "array",
+              "x-stoplight": {
+                "id": "g9b0onqv1mvx8"
+              },
+              "items": {
+                "x-stoplight": {
+                  "id": "zf7ej5l7hniwt"
+                },
+                "type": "string"
+              }
+            },
+            "itineraries": {
+              "type": "array",
+              "x-stoplight": {
+                "id": "l2bkswxuxgoyw"
+              },
+              "items": {
+                "$ref": "#/components/schemas/Itinerary"
+              }
+            }
+          }
+        },
+        "Itinerary": {
+          "title": "Itinerary",
+          "x-stoplight": {
+            "id": "40pj90h72ifno"
+          },
+          "type": "object",
+          "required": [
+            "flights",
+            "grandTotal"
+          ],
+          "properties": {
+            "flights": {
+              "type": "array",
+              "x-stoplight": {
+                "id": "8m9tjj7r24xhr"
+              },
+              "items": {
+                "$ref": "#/components/schemas/FlightSegment"
+              }
+            },
+            "grandTotal": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "h4jifbcg29vv0"
+              }
+            },
+            "grandTaxes": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "0p0ma360qnup9"
+              }
+            },
+            "adultTotal": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "c3fhqfu9h00bd"
+              }
+            },
+            "childTotal": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "hkc2cj21mxs7g"
+              }
+            },
+            "infantTotal": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "mfctfzrbwt30r"
+              }
+            },
+            "adultTaxes": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "42n0zwa79bflr"
+              }
+            },
+            "childTaxes": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "v0r2wtaiggeb8"
+              }
+            },
+            "infantTaxes": {
+              "type": "number",
+              "x-stoplight": {
+                "id": "38sa17uqpxx9c"
+              }
+            },
+            "currency": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "qrfbw7oq3yv99"
+              }
+            },
+            "validatingCarrier": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "p1f4u1p5rbvcy"
+              }
+            },
+            "fareType": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "ydrrk065mg2ox"
+              }
+            },
+            "adultCount": {
+              "type": "integer",
+              "x-stoplight": {
+                "id": "0ixif7kixw7t1"
+              }
+            },
+            "childCount": {
+              "type": "integer",
+              "x-stoplight": {
+                "id": "xzobvraxji7mr"
+              }
+            },
+            "infantCount": {
+              "type": "integer",
+              "x-stoplight": {
+                "id": "blh68drmo93u7"
+              }
+            }
+          },
+          "description": ""
+        },
+        "FlightSegment": {
+          "title": "FlightSegment",
+          "x-stoplight": {
+            "id": "vmipjv3b43wca"
+          },
+          "type": "object",
+          "required": [
+            "origin",
+            "destination"
+          ],
+          "properties": {
+            "origin": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "lle2k02j4311p"
+              }
+            },
+            "destination": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "7bvgcygp52hay"
+              }
+            },
+            "flightNumber": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "5kbrgchnhjj2s"
+              }
+            },
+            "marketingCarrierCode": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "af1zy3dz75hm4"
+              }
+            },
+            "marketingCarrierName": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "vnup3im0lcnkf"
+              }
+            },
+            "operatingCarrierCode": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "qtn4tdcrig8ze"
+              }
+            },
+            "fareBasisCode": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "vn9atao761key"
+              }
+            },
+            "rbdCode": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "bhj5716r2r4mo"
+              }
+            },
+            "cabin": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "tagq8m2nytcnl"
+              }
+            },
+            "equipment": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "s2qrlmck8wjzr"
+              }
+            },
+            "arrivalDateTime": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "yjfwuqnn6dbw9"
+              }
+            },
+            "departureDateTime": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "h95h3hlnxwst5"
+              }
+            },
+            "originAirportName": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "ynn03fl5co4o8"
+              }
+            },
+            "destinationAirportName": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "5p5fyvoe9ae22"
+              }
+            },
+            "originTerminal": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "5bu900luywq9e"
+              }
+            },
+            "destinationTerminal": {
+              "type": "string",
+              "x-stoplight": {
+                "id": "qpcbguhwhcniw"
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://34.110.187.157.nip.io"
+      }
+    ],
+    "tags": [
+      {
+        "name": "fareIntelligenceMeetingDetails"
+      }
+    ]
+  }

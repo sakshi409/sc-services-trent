@@ -1,0 +1,161 @@
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.so
+.python-version
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+*_venv/
+
+# ==========================================
+# Build / Distribution
+# ==========================================
+.Python
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+*.egg
+.installed.cfg
+MANIFEST
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ==========================================
+# Testing / Coverage
+# ==========================================
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+htmlcov/
+.pytest_cache/
+.hypothesis/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# ==========================================
+# Jupyter / IPython
+# ==========================================
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# ==========================================
+# IDE
+# ==========================================
+.vscode/
+.idea/
+.spyderproject
+.spyproject
+.ropeproject
+
+# ==========================================
+# Node
+# ==========================================
+node_modules/
+.angular/
+
+# ==========================================
+# Documentation
+# ==========================================
+docs/_build/
+site/
+
+# ==========================================
+# Temporary
+# ==========================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+scratchpad.py
+
+# ==========================================
+# Database
+# ==========================================
+db.sqlite3
+db.sqlite3-journal
+
+# ==========================================
+# Reports
+# ==========================================
+Report/
+Results/
+predictors/
+Data/
+data_dictionary/
+
+# ==========================================
+# Environment files
+# ==========================================
+.env
+.env.*
+*.env
+**/.env
+
+# ==========================================
+# Google / Firebase Secrets
+# ==========================================
+core_api/apigee/src/service_account/key.json
+scripts/firebase-sdk.json
+firebase-sdk.json
+key.json
+service-account.json
+
+# ==========================================
+# Certificates
+# ==========================================
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ==========================================
+# Large binaries
+# ==========================================
+istio-1.15.1/
+
+# ==========================================
+# Company configuration
+# ==========================================
+/kong-api-gateway/config.env
+
+# ==========================================
+# Ignore Python environment configs that may contain secrets
+# ==========================================
+job/ncl-fare-prediction/environments/develop.py
+job/ncl-fare-prediction/environments/staging.py
+job/ncl-fare-prediction/environments/production.py

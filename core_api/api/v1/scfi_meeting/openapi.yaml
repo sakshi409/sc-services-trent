@@ -1,0 +1,982 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: Helps businesses find the most cost-effective meeting city by simulating
+    real-time airfares for travelers from multiple origins to multiple destinations
+    using airline and cabin preferences.
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC Fare Intelligence Meeting API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- name: fareIntelligenceMeetingDetails
+paths:
+  /api/v1/scfi/meeting/:
+    post:
+      description: Helps businesses find the most cost-effective meeting city by simulating
+        real-time airfares for travelers from multiple origins to multiple destinations
+        using airline and cabin preferences.
+      operationId: post-api-v1-scfi-meeting
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Request Example:
+                value:
+                  originsWithPassengers:
+                  - originCode: string
+                    passengerDetails:
+                      adults: 0
+                      children: 0
+                      infants: 0
+                      infantsWithSeat: 0
+                  destination:
+                  - string
+                  departureDate: 2019-08-24
+                  searchClass: E
+                  airlineList:
+                  - string
+            schema:
+              $ref: '#/components/schemas/FlightSearchRequest'
+          application/xml:
+            schema:
+              properties: {}
+              type: object
+          multipart/form-data:
+            schema:
+              properties: {}
+              type: object
+        description: ""
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    results:
+                    - destination: string
+                      lowestTotalFare: 0
+                      airlineList:
+                      - string
+                      itineraries:
+                      - flights:
+                        - origin: string
+                          destination: string
+                          flightNumber: string
+                          marketingCarrierCode: string
+                          marketingCarrierName: string
+                          operatingCarrierCode: string
+                          fareBasisCode: string
+                          rbdCode: string
+                          cabin: string
+                          equipment: string
+                          arrivalDateTime: string
+                          departureDateTime: string
+                          originAirportName: string
+                          destinationAirportName: string
+                          originTerminal: string
+                          destinationTerminal: string
+                        grandTotal: 0
+                        grandTaxes: 0
+                        adultTotal: 0
+                        childTotal: 0
+                        infantTotal: 0
+                        adultTaxes: 0
+                        childTaxes: 0
+                        infantTaxes: 0
+                        currency: string
+                        validatingCarrier: string
+                        fareType: string
+                        adultCount: 0
+                        childCount: 0
+                        infantCount: 0
+                    errors:
+                    - string
+              schema:
+                $ref: '#/components/schemas/MeetingResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      security:
+      - apikey: []
+      summary: ""
+      tags: []
+      x-stoplight:
+        id: 2t9rquj1h4m28
+components:
+  schemas:
+    FlightSearchRequest:
+      example:
+        destination:
+        - destination
+        - destination
+        airlineList:
+        - airlineList
+        - airlineList
+        departureDate: 2000-01-23
+        searchClass: null
+        originsWithPassengers:
+        - passengerDetails:
+            infants: 1
+            children: 6
+            adults: 0
+            infantsWithSeat: 5
+          originCode: originCode
+        - passengerDetails:
+            infants: 1
+            children: 6
+            adults: 0
+            infantsWithSeat: 5
+          originCode: originCode
+      properties:
+        originsWithPassengers:
+          items:
+            $ref: '#/components/schemas/OriginWithPassengers'
+          title: originsWithPassengers
+          type: array
+          x-stoplight:
+            id: 4580l7eztauri
+        destination:
+          items:
+            type: string
+            x-stoplight:
+              id: 3io8gz55ed6hb
+          title: destination
+          type: array
+          x-stoplight:
+            id: mra4avkq2t7uq
+        departureDate:
+          format: date
+          title: departureDate
+          type: string
+          x-stoplight:
+            id: amg3e2ov3qnxl
+        searchClass:
+          $ref: '#/components/schemas/SearchClassEnum'
+        airlineList:
+          items:
+            type: string
+            x-stoplight:
+              id: 9zfked4ltf7t7
+          title: airlineList
+          type: array
+          x-stoplight:
+            id: k136z3eyh68f8
+      required:
+      - departureDate
+      - destination
+      - originsWithPassengers
+      - searchClass
+      title: FlightSearchRequest
+      type: object
+      x-stoplight:
+        id: aq6m8f11losyy
+    OriginWithPassengers:
+      example:
+        passengerDetails:
+          infants: 1
+          children: 6
+          adults: 0
+          infantsWithSeat: 5
+        originCode: originCode
+      properties:
+        originCode:
+          title: originCode
+          type: string
+          x-stoplight:
+            id: u9gr658lnjbf6
+        passengerDetails:
+          $ref: '#/components/schemas/passengerDetails'
+      required:
+      - originCode
+      title: OriginWithPassengers
+      type: object
+      x-stoplight:
+        id: 7hj0f478bgjk9
+    SearchClassEnum:
+      description: |-
+        Search class enumeration, accepted values are:
+        "E" - Economy
+        "B" - Business
+        "F" - First
+        "P" - Premium Economy
+      enum:
+      - E
+      - B
+      - P
+      - F
+      title: SearchClassEnum
+      type: string
+      x-stoplight:
+        id: cs3gr5n9t6a6r
+      x-examples:
+        Example: E
+    MeetingResponse:
+      example:
+        results:
+        - lowestTotalFare: 0.8008281904610115
+          destination: destination
+          itineraries:
+          - childTotal: 5.637376656633329
+            grandTotal: 6.027456183070403
+            adultCount: 2
+            adultTaxes: 7.061401241503109
+            childCount: 4
+            infantTaxes: 3.616076749251911
+            adultTotal: 5.962133916683182
+            validatingCarrier: validatingCarrier
+            grandTaxes: 1.4658129805029452
+            currency: currency
+            infantTotal: 2.3021358869347655
+            flights:
+            - rbdCode: rbdCode
+              origin: origin
+              fareBasisCode: fareBasisCode
+              destinationAirportName: destinationAirportName
+              destination: destination
+              cabin: cabin
+              equipment: equipment
+              originAirportName: originAirportName
+              flightNumber: flightNumber
+              operatingCarrierCode: operatingCarrierCode
+              marketingCarrierName: marketingCarrierName
+              destinationTerminal: destinationTerminal
+              departureDateTime: departureDateTime
+              arrivalDateTime: arrivalDateTime
+              marketingCarrierCode: marketingCarrierCode
+              originTerminal: originTerminal
+            - rbdCode: rbdCode
+              origin: origin
+              fareBasisCode: fareBasisCode
+              destinationAirportName: destinationAirportName
+              destination: destination
+              cabin: cabin
+              equipment: equipment
+              originAirportName: originAirportName
+              flightNumber: flightNumber
+              operatingCarrierCode: operatingCarrierCode
+              marketingCarrierName: marketingCarrierName
+              destinationTerminal: destinationTerminal
+              departureDateTime: departureDateTime
+              arrivalDateTime: arrivalDateTime
+              marketingCarrierCode: marketingCarrierCode
+              originTerminal: originTerminal
+            fareType: fareType
+            childTaxes: 9.301444243932576
+            infantCount: 7
+          - childTotal: 5.637376656633329
+            grandTotal: 6.027456183070403
+            adultCount: 2
+            adultTaxes: 7.061401241503109
+            childCount: 4
+            infantTaxes: 3.616076749251911
+            adultTotal: 5.962133916683182
+            validatingCarrier: validatingCarrier
+            grandTaxes: 1.4658129805029452
+            currency: currency
+            infantTotal: 2.3021358869347655
+            flights:
+            - rbdCode: rbdCode
+              origin: origin
+              fareBasisCode: fareBasisCode
+              destinationAirportName: destinationAirportName
+              destination: destination
+              cabin: cabin
+              equipment: equipment
+              originAirportName: originAirportName
+              flightNumber: flightNumber
+              operatingCarrierCode: operatingCarrierCode
+              marketingCarrierName: marketingCarrierName
+              destinationTerminal: destinationTerminal
+              departureDateTime: departureDateTime
+              arrivalDateTime: arrivalDateTime
+              marketingCarrierCode: marketingCarrierCode
+              originTerminal: originTerminal
+            - rbdCode: rbdCode
+              origin: origin
+              fareBasisCode: fareBasisCode
+              destinationAirportName: destinationAirportName
+              destination: destination
+              cabin: cabin
+              equipment: equipment
+              originAirportName: originAirportName
+              flightNumber: flightNumber
+              operatingCarrierCode: operatingCarrierCode
+              marketingCarrierName: marketingCarrierName
+              destinationTerminal: destinationTerminal
+              departureDateTime: departureDateTime
+              arrivalDateTime: arrivalDateTime
+              marketingCarrierCode: marketingCarrierCode
+              originTerminal: originTerminal
+            fareType: fareType
+            childTaxes: 9.301444243932576
+            infantCount: 7
+          airlineList:
+          - airlineList
+          - airlineList
+        - lowestTotalFare: 0.8008281904610115
+          destination: destination
+          itineraries:
+          - childTotal: 5.637376656633329
+            grandTotal: 6.027456183070403
+            adultCount: 2
+            adultTaxes: 7.061401241503109
+            childCount: 4
+            infantTaxes: 3.616076749251911
+            adultTotal: 5.962133916683182
+            validatingCarrier: validatingCarrier
+            grandTaxes: 1.4658129805029452
+            currency: currency
+            infantTotal: 2.3021358869347655
+            flights:
+            - rbdCode: rbdCode
+              origin: origin
+              fareBasisCode: fareBasisCode
+              destinationAirportName: destinationAirportName
+              destination: destination
+              cabin: cabin
+              equipment: equipment
+              originAirportName: originAirportName
+              flightNumber: flightNumber
+              operatingCarrierCode: operatingCarrierCode
+              marketingCarrierName: marketingCarrierName
+              destinationTerminal: destinationTerminal
+              departureDateTime: departureDateTime
+              arrivalDateTime: arrivalDateTime
+              marketingCarrierCode: marketingCarrierCode
+              originTerminal: originTerminal
+            - rbdCode: rbdCode
+              origin: origin
+              fareBasisCode: fareBasisCode
+              destinationAirportName: destinationAirportName
+              destination: destination
+              cabin: cabin
+              equipment: equipment
+              originAirportName: originAirportName
+              flightNumber: flightNumber
+              operatingCarrierCode: operatingCarrierCode
+              marketingCarrierName: marketingCarrierName
+              destinationTerminal: destinationTerminal
+              departureDateTime: departureDateTime
+              arrivalDateTime: arrivalDateTime
+              marketingCarrierCode: marketingCarrierCode
+              originTerminal: originTerminal
+            fareType: fareType
+            childTaxes: 9.301444243932576
+            infantCount: 7
+          - childTotal: 5.637376656633329
+            grandTotal: 6.027456183070403
+            adultCount: 2
+            adultTaxes: 7.061401241503109
+            childCount: 4
+            infantTaxes: 3.616076749251911
+            adultTotal: 5.962133916683182
+            validatingCarrier: validatingCarrier
+            grandTaxes: 1.4658129805029452
+            currency: currency
+            infantTotal: 2.3021358869347655
+            flights:
+            - rbdCode: rbdCode
+              origin: origin
+              fareBasisCode: fareBasisCode
+              destinationAirportName: destinationAirportName
+              destination: destination
+              cabin: cabin
+              equipment: equipment
+              originAirportName: originAirportName
+              flightNumber: flightNumber
+              operatingCarrierCode: operatingCarrierCode
+              marketingCarrierName: marketingCarrierName
+              destinationTerminal: destinationTerminal
+              departureDateTime: departureDateTime
+              arrivalDateTime: arrivalDateTime
+              marketingCarrierCode: marketingCarrierCode
+              originTerminal: originTerminal
+            - rbdCode: rbdCode
+              origin: origin
+              fareBasisCode: fareBasisCode
+              destinationAirportName: destinationAirportName
+              destination: destination
+              cabin: cabin
+              equipment: equipment
+              originAirportName: originAirportName
+              flightNumber: flightNumber
+              operatingCarrierCode: operatingCarrierCode
+              marketingCarrierName: marketingCarrierName
+              destinationTerminal: destinationTerminal
+              departureDateTime: departureDateTime
+              arrivalDateTime: arrivalDateTime
+              marketingCarrierCode: marketingCarrierCode
+              originTerminal: originTerminal
+            fareType: fareType
+            childTaxes: 9.301444243932576
+            infantCount: 7
+          airlineList:
+          - airlineList
+          - airlineList
+        errors:
+        - errors
+        - errors
+      properties:
+        results:
+          items:
+            $ref: '#/components/schemas/SearchResult'
+          title: results
+          type: array
+          x-stoplight:
+            id: ksjjtcaqbjlhe
+        errors:
+          items:
+            type: string
+            x-stoplight:
+              id: 1zaqdxikocmik
+          title: errors
+          type: array
+          x-stoplight:
+            id: m21v4fdp1o3ys
+      required:
+      - results
+      title: MeetingResponse
+      type: object
+      x-stoplight:
+        id: e1nrm62j90o79
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPAuthenticationError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPTooManyRequestsError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    passengerDetails:
+      description: ""
+      example:
+        infants: 1
+        children: 6
+        adults: 0
+        infantsWithSeat: 5
+      properties:
+        adults:
+          title: adults
+          type: integer
+          x-stoplight:
+            id: xg1ohuoka3621
+        children:
+          title: children
+          type: integer
+          x-stoplight:
+            id: tp3j2crimljuu
+        infants:
+          title: infants
+          type: integer
+          x-stoplight:
+            id: pohjq64ocgo34
+        infantsWithSeat:
+          title: infantsWithSeat
+          type: integer
+          x-stoplight:
+            id: qpj83040xnrav
+      title: passengerDetails
+      type: object
+      x-stoplight:
+        id: e86gyb3ued1j8
+    SearchResult:
+      example:
+        lowestTotalFare: 0.8008281904610115
+        destination: destination
+        itineraries:
+        - childTotal: 5.637376656633329
+          grandTotal: 6.027456183070403
+          adultCount: 2
+          adultTaxes: 7.061401241503109
+          childCount: 4
+          infantTaxes: 3.616076749251911
+          adultTotal: 5.962133916683182
+          validatingCarrier: validatingCarrier
+          grandTaxes: 1.4658129805029452
+          currency: currency
+          infantTotal: 2.3021358869347655
+          flights:
+          - rbdCode: rbdCode
+            origin: origin
+            fareBasisCode: fareBasisCode
+            destinationAirportName: destinationAirportName
+            destination: destination
+            cabin: cabin
+            equipment: equipment
+            originAirportName: originAirportName
+            flightNumber: flightNumber
+            operatingCarrierCode: operatingCarrierCode
+            marketingCarrierName: marketingCarrierName
+            destinationTerminal: destinationTerminal
+            departureDateTime: departureDateTime
+            arrivalDateTime: arrivalDateTime
+            marketingCarrierCode: marketingCarrierCode
+            originTerminal: originTerminal
+          - rbdCode: rbdCode
+            origin: origin
+            fareBasisCode: fareBasisCode
+            destinationAirportName: destinationAirportName
+            destination: destination
+            cabin: cabin
+            equipment: equipment
+            originAirportName: originAirportName
+            flightNumber: flightNumber
+            operatingCarrierCode: operatingCarrierCode
+            marketingCarrierName: marketingCarrierName
+            destinationTerminal: destinationTerminal
+            departureDateTime: departureDateTime
+            arrivalDateTime: arrivalDateTime
+            marketingCarrierCode: marketingCarrierCode
+            originTerminal: originTerminal
+          fareType: fareType
+          childTaxes: 9.301444243932576
+          infantCount: 7
+        - childTotal: 5.637376656633329
+          grandTotal: 6.027456183070403
+          adultCount: 2
+          adultTaxes: 7.061401241503109
+          childCount: 4
+          infantTaxes: 3.616076749251911
+          adultTotal: 5.962133916683182
+          validatingCarrier: validatingCarrier
+          grandTaxes: 1.4658129805029452
+          currency: currency
+          infantTotal: 2.3021358869347655
+          flights:
+          - rbdCode: rbdCode
+            origin: origin
+            fareBasisCode: fareBasisCode
+            destinationAirportName: destinationAirportName
+            destination: destination
+            cabin: cabin
+            equipment: equipment
+            originAirportName: originAirportName
+            flightNumber: flightNumber
+            operatingCarrierCode: operatingCarrierCode
+            marketingCarrierName: marketingCarrierName
+            destinationTerminal: destinationTerminal
+            departureDateTime: departureDateTime
+            arrivalDateTime: arrivalDateTime
+            marketingCarrierCode: marketingCarrierCode
+            originTerminal: originTerminal
+          - rbdCode: rbdCode
+            origin: origin
+            fareBasisCode: fareBasisCode
+            destinationAirportName: destinationAirportName
+            destination: destination
+            cabin: cabin
+            equipment: equipment
+            originAirportName: originAirportName
+            flightNumber: flightNumber
+            operatingCarrierCode: operatingCarrierCode
+            marketingCarrierName: marketingCarrierName
+            destinationTerminal: destinationTerminal
+            departureDateTime: departureDateTime
+            arrivalDateTime: arrivalDateTime
+            marketingCarrierCode: marketingCarrierCode
+            originTerminal: originTerminal
+          fareType: fareType
+          childTaxes: 9.301444243932576
+          infantCount: 7
+        airlineList:
+        - airlineList
+        - airlineList
+      properties:
+        destination:
+          title: destination
+          type: string
+          x-stoplight:
+            id: 1etvuaj1jci4w
+        lowestTotalFare:
+          title: lowestTotalFare
+          type: number
+          x-stoplight:
+            id: d2bkm0nwecu3z
+        airlineList:
+          items:
+            type: string
+            x-stoplight:
+              id: zf7ej5l7hniwt
+          title: airlineList
+          type: array
+          x-stoplight:
+            id: g9b0onqv1mvx8
+        itineraries:
+          items:
+            $ref: '#/components/schemas/Itinerary'
+          title: itineraries
+          type: array
+          x-stoplight:
+            id: l2bkswxuxgoyw
+      required:
+      - airlineList
+      - destination
+      - itineraries
+      - lowestTotalFare
+      title: SearchResult
+      type: object
+      x-stoplight:
+        id: j7p46bfu7vb49
+    Itinerary:
+      description: ""
+      example:
+        childTotal: 5.637376656633329
+        grandTotal: 6.027456183070403
+        adultCount: 2
+        adultTaxes: 7.061401241503109
+        childCount: 4
+        infantTaxes: 3.616076749251911
+        adultTotal: 5.962133916683182
+        validatingCarrier: validatingCarrier
+        grandTaxes: 1.4658129805029452
+        currency: currency
+        infantTotal: 2.3021358869347655
+        flights:
+        - rbdCode: rbdCode
+          origin: origin
+          fareBasisCode: fareBasisCode
+          destinationAirportName: destinationAirportName
+          destination: destination
+          cabin: cabin
+          equipment: equipment
+          originAirportName: originAirportName
+          flightNumber: flightNumber
+          operatingCarrierCode: operatingCarrierCode
+          marketingCarrierName: marketingCarrierName
+          destinationTerminal: destinationTerminal
+          departureDateTime: departureDateTime
+          arrivalDateTime: arrivalDateTime
+          marketingCarrierCode: marketingCarrierCode
+          originTerminal: originTerminal
+        - rbdCode: rbdCode
+          origin: origin
+          fareBasisCode: fareBasisCode
+          destinationAirportName: destinationAirportName
+          destination: destination
+          cabin: cabin
+          equipment: equipment
+          originAirportName: originAirportName
+          flightNumber: flightNumber
+          operatingCarrierCode: operatingCarrierCode
+          marketingCarrierName: marketingCarrierName
+          destinationTerminal: destinationTerminal
+          departureDateTime: departureDateTime
+          arrivalDateTime: arrivalDateTime
+          marketingCarrierCode: marketingCarrierCode
+          originTerminal: originTerminal
+        fareType: fareType
+        childTaxes: 9.301444243932576
+        infantCount: 7
+      properties:
+        flights:
+          items:
+            $ref: '#/components/schemas/FlightSegment'
+          title: flights
+          type: array
+          x-stoplight:
+            id: 8m9tjj7r24xhr
+        grandTotal:
+          title: grandTotal
+          type: number
+          x-stoplight:
+            id: h4jifbcg29vv0
+        grandTaxes:
+          title: grandTaxes
+          type: number
+          x-stoplight:
+            id: 0p0ma360qnup9
+        adultTotal:
+          title: adultTotal
+          type: number
+          x-stoplight:
+            id: c3fhqfu9h00bd
+        childTotal:
+          title: childTotal
+          type: number
+          x-stoplight:
+            id: hkc2cj21mxs7g
+        infantTotal:
+          title: infantTotal
+          type: number
+          x-stoplight:
+            id: mfctfzrbwt30r
+        adultTaxes:
+          title: adultTaxes
+          type: number
+          x-stoplight:
+            id: 42n0zwa79bflr
+        childTaxes:
+          title: childTaxes
+          type: number
+          x-stoplight:
+            id: v0r2wtaiggeb8
+        infantTaxes:
+          title: infantTaxes
+          type: number
+          x-stoplight:
+            id: 38sa17uqpxx9c
+        currency:
+          title: currency
+          type: string
+          x-stoplight:
+            id: qrfbw7oq3yv99
+        validatingCarrier:
+          title: validatingCarrier
+          type: string
+          x-stoplight:
+            id: p1f4u1p5rbvcy
+        fareType:
+          title: fareType
+          type: string
+          x-stoplight:
+            id: ydrrk065mg2ox
+        adultCount:
+          title: adultCount
+          type: integer
+          x-stoplight:
+            id: 0ixif7kixw7t1
+        childCount:
+          title: childCount
+          type: integer
+          x-stoplight:
+            id: xzobvraxji7mr
+        infantCount:
+          title: infantCount
+          type: integer
+          x-stoplight:
+            id: blh68drmo93u7
+      required:
+      - flights
+      - grandTotal
+      title: Itinerary
+      type: object
+      x-stoplight:
+        id: 40pj90h72ifno
+    FlightSegment:
+      example:
+        rbdCode: rbdCode
+        origin: origin
+        fareBasisCode: fareBasisCode
+        destinationAirportName: destinationAirportName
+        destination: destination
+        cabin: cabin
+        equipment: equipment
+        originAirportName: originAirportName
+        flightNumber: flightNumber
+        operatingCarrierCode: operatingCarrierCode
+        marketingCarrierName: marketingCarrierName
+        destinationTerminal: destinationTerminal
+        departureDateTime: departureDateTime
+        arrivalDateTime: arrivalDateTime
+        marketingCarrierCode: marketingCarrierCode
+        originTerminal: originTerminal
+      properties:
+        origin:
+          title: origin
+          type: string
+          x-stoplight:
+            id: lle2k02j4311p
+        destination:
+          title: destination
+          type: string
+          x-stoplight:
+            id: 7bvgcygp52hay
+        flightNumber:
+          title: flightNumber
+          type: string
+          x-stoplight:
+            id: 5kbrgchnhjj2s
+        marketingCarrierCode:
+          title: marketingCarrierCode
+          type: string
+          x-stoplight:
+            id: af1zy3dz75hm4
+        marketingCarrierName:
+          title: marketingCarrierName
+          type: string
+          x-stoplight:
+            id: vnup3im0lcnkf
+        operatingCarrierCode:
+          title: operatingCarrierCode
+          type: string
+          x-stoplight:
+            id: qtn4tdcrig8ze
+        fareBasisCode:
+          title: fareBasisCode
+          type: string
+          x-stoplight:
+            id: vn9atao761key
+        rbdCode:
+          title: rbdCode
+          type: string
+          x-stoplight:
+            id: bhj5716r2r4mo
+        cabin:
+          title: cabin
+          type: string
+          x-stoplight:
+            id: tagq8m2nytcnl
+        equipment:
+          title: equipment
+          type: string
+          x-stoplight:
+            id: s2qrlmck8wjzr
+        arrivalDateTime:
+          title: arrivalDateTime
+          type: string
+          x-stoplight:
+            id: yjfwuqnn6dbw9
+        departureDateTime:
+          title: departureDateTime
+          type: string
+          x-stoplight:
+            id: h95h3hlnxwst5
+        originAirportName:
+          title: originAirportName
+          type: string
+          x-stoplight:
+            id: ynn03fl5co4o8
+        destinationAirportName:
+          title: destinationAirportName
+          type: string
+          x-stoplight:
+            id: 5p5fyvoe9ae22
+        originTerminal:
+          title: originTerminal
+          type: string
+          x-stoplight:
+            id: 5bu900luywq9e
+        destinationTerminal:
+          title: destinationTerminal
+          type: string
+          x-stoplight:
+            id: qpcbguhwhcniw
+      required:
+      - destination
+      - origin
+      title: FlightSegment
+      type: object
+      x-stoplight:
+        id: vmipjv3b43wca
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+x-stoplight:
+  id: o61lqk0hzsb1p

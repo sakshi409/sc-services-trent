@@ -1,0 +1,24 @@
+.example-spacer {
+    flex: 1 1 auto;
+  }
+  mat-toolbar {
+    // background: linear-gradient(
+    //     0deg,
+    //     rgba(0, 107, 91, 0.05),
+    //     rgba(0, 107, 91, 0.05)
+    //   ),
+    //   #fbfdfa;
+    //   color: rgba(25, 28, 27, 0.87);
+  }
+  .placeholder{
+      height: 50%;
+  }
+  .home-outlet-container{
+    // padding-top: 48px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  mat-drawer-container{
+    height: calc(100vh - 64px);
+  }

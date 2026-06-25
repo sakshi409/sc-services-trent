@@ -1,0 +1,1163 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: A PremiumX consist of flights to select the airline from list of airlines.
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC PremiumX Flights API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- description: premiumX consists of flights to select airline from different airlines.
+  name: premiumXFlights
+paths:
+  /api/v1/scpx/flights/:
+    get:
+      description: PremiumX airlines for searched query parameters.
+      operationId: PremiumXFlights
+      parameters: []
+      responses:
+        "200":
+          content: {}
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized.
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too many requests.
+        "500":
+          description: Internal Server Error.
+        "502":
+          description: Bad Gateway.
+        "503":
+          description: Service Unavailable.
+        "504":
+          description: Gateway Timeout.
+      security:
+      - apikey: []
+      summary: SC PremiumX Flights
+      tags:
+      - premiumXFlights
+    post:
+      description: PremiumX airlines for given searched query parameters.
+      operationId: post-api-v1-scpx-flights
+      parameters:
+      - description: Origin airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: origin
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Destination airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: destination
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Date of departure
+        explode: true
+        in: query
+        name: departureDate
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: Date of return
+        explode: true
+        in: query
+        name: returnedDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+          \ for more details."
+        explode: true
+        in: query
+        name: searchClass
+        required: false
+        schema:
+          default:
+          - E
+          items:
+            type: string
+          type: array
+        style: form
+      - description: The results will be filtered for the provided minimum number
+          of stops.
+        explode: true
+        in: query
+        name: minStops
+        required: false
+        schema:
+          default: 0
+          maximum: 4
+          minimum: 0
+          type: integer
+        style: form
+      - description: The results will be filtered for the provided maximum number
+          of stops.
+        explode: true
+        in: query
+        name: maxStops
+        required: false
+        schema:
+          maximum: 4
+          minimum: 0
+          type: integer
+        style: form
+      - description: Set to the locale for which you want to filter the results. e.g.
+          "en-US" for USA.
+        explode: true
+        in: query
+        name: locale
+        required: false
+        schema:
+          default: en-US
+          type: string
+        style: form
+      - description: Number of travellers
+        explode: true
+        in: query
+        name: travellersCount
+        required: false
+        schema:
+          type: integer
+        style: form
+      - description: document id of a specific offer
+        explode: true
+        in: query
+        name: offerId
+        required: false
+        schema:
+          type: string
+        style: form
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/post_api_v1_scpx_flights_request'
+        description: ""
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example:
+                  value:
+                    origin: string
+                    destination: string
+                    returnedDate: 2019-08-24
+                    departureDate: 2019-08-24
+                    items:
+                    - amountSaved: 0
+                      departure:
+                        flightDep:
+                        - name: string
+                          number: string
+                        departureTimeDep: 14:15:22Z
+                        arrivalTimeDep: 14:15:22Z
+                        travelTimeDep: 14:15:22Z
+                        noOfStopsDep: 0
+                        nameOfStopsDep:
+                        - string
+                        airlineDep: string
+                        logoSymbolUrlDep: string
+                        logoLockupUrlDep: string
+                      returned:
+                        flightRet:
+                        - name: string
+                          number: string
+                        departureTimeRet: 14:15:22Z
+                        arrivalTimeRet: 14:15:22Z
+                        travelTimeRet: 14:15:22Z
+                        airlineRet: string
+                        noOfStopsRet: 0
+                        nameOfStopsRet:
+                        - string
+                        logoSymbolUrlRet: string
+                        logoLockupUrlRet: string
+                      totalCurrency: string
+                      totalAmount: 0
+                      id: string
+                      passengerIdentityDocumentsRequired: false
+                      expiresAt: 2023-03-30T09:18:12.199675Z
+                      createdAt: 2023-03-30T08:18:13.219841Z
+                      conditions:
+                        refundBeforeDeparture:
+                          penaltyCurrencyRef: string
+                          penaltyAmountRef: string
+                          allowedRef: false
+                        changeBeforeDeparture:
+                          penaltyCurrencyCh: string
+                          penaltyAmountCh: string
+                          allowedCh: false
+                    passengers:
+                    - givenName: string
+                      familyName: string
+                      age: 0
+                      type: string
+                      id: string
+                      loyaltyProgrammeAccounts:
+                      - airlineIataCode: string
+                        accountNumber: string
+              schema:
+                $ref: '#/components/schemas/FlightsResponse'
+          description: OK
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not Found
+        "405":
+          description: Method Not Allowed
+        "422":
+          description: Unprocessable Entity (WebDAV)
+        "429":
+          description: Too Many Requests
+        "500":
+          description: Internal Server Error
+        "502":
+          description: Bad Gateway
+        "503":
+          description: Service Unavailable
+        "504":
+          description: Gateway Timeout
+      summary: ""
+components:
+  headers: {}
+  parameters:
+    origin:
+      description: Origin airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: origin
+      required: true
+      schema:
+        type: string
+      style: form
+    destination:
+      description: Destination airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: destination
+      required: true
+      schema:
+        type: string
+      style: form
+    departureDate:
+      description: Date of departure
+      explode: true
+      in: query
+      name: departureDate
+      required: true
+      schema:
+        format: date
+        type: string
+      style: form
+    returnedDate:
+      description: Date of return
+      explode: true
+      in: query
+      name: returnedDate
+      required: false
+      schema:
+        format: date
+        type: string
+      style: form
+    searchClass:
+      description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+        \ for more details."
+      explode: true
+      in: query
+      name: searchClass
+      required: false
+      schema:
+        default:
+        - E
+        items:
+          type: string
+        type: array
+      style: form
+    minStops:
+      description: The results will be filtered for the provided minimum number of
+        stops.
+      explode: true
+      in: query
+      name: minStops
+      required: false
+      schema:
+        default: 0
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    maxStops:
+      description: The results will be filtered for the provided maximum number of
+        stops.
+      explode: true
+      in: query
+      name: maxStops
+      required: false
+      schema:
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    locale:
+      description: Set to the locale for which you want to filter the results. e.g.
+        "en-US" for USA.
+      explode: true
+      in: query
+      name: locale
+      required: false
+      schema:
+        default: en-US
+        type: string
+      style: form
+    travellersCount:
+      description: Number of travellers
+      explode: true
+      in: query
+      name: travellersCount
+      required: false
+      schema:
+        type: integer
+      style: form
+    offerId:
+      description: document id of a specific offer
+      explode: true
+      in: query
+      name: offerId
+      required: false
+      schema:
+        type: string
+      style: form
+  responses: {}
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+      x-stoplight:
+        id: 9b2dezg9fpeqd
+    SearchClassEnum:
+      description: |-
+        Search class enumeration, accepted values are:
+        "E" - Economy
+        "B" - Business
+        "F" - First
+        "P" - Premium Economy
+      enum:
+      - E
+      - B
+      - P
+      - F
+      title: SearchClassEnum
+      type: string
+      x-stoplight:
+        id: blchhwrtfb6cr
+      x-examples:
+        Example: E
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-stoplight:
+        id: f684yqyxub6et
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPAuthenticationError
+      type: object
+      x-stoplight:
+        id: pt6u3ne5yenwy
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "The Token has expired: policy(VerifyJWT-1)"
+            detail:
+              errorcode: steps.jwt.TokenExpired
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPTooManyRequestsError
+      type: object
+      x-stoplight:
+        id: sirefwbqfywf1
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    FlightsResponse:
+      example:
+        passengers:
+        - givenName: givenName
+          familyName: familyName
+          id: id
+          type: type
+          loyaltyProgrammeAccounts:
+          - airlineIataCode: airlineIataCode
+            accountNumber: accountNumber
+          - airlineIataCode: airlineIataCode
+            accountNumber: accountNumber
+          age: 5
+        - givenName: givenName
+          familyName: familyName
+          id: id
+          type: type
+          loyaltyProgrammeAccounts:
+          - airlineIataCode: airlineIataCode
+            accountNumber: accountNumber
+          - airlineIataCode: airlineIataCode
+            accountNumber: accountNumber
+          age: 5
+        origin: origin
+        destination: destination
+        departureDate: 2000-01-23
+        items:
+        - passengerIdentityDocumentsRequired: true
+          totalAmount: 5.962133916683182
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          totalCurrency: totalCurrency
+          departure:
+            arrivalTimeDep: arrivalTimeDep
+            departureTimeDep: departureTimeDep
+            airlineDep: airlineDep
+            logoLockupUrlDep: logoLockupUrlDep
+            travelTimeDep: travelTimeDep
+            logoSymbolUrlDep: logoSymbolUrlDep
+            flightDep:
+            - number: number
+              name: name
+            - number: number
+              name: name
+            noOfStopsDep: 6
+            nameOfStopsDep:
+            - nameOfStopsDep
+            - nameOfStopsDep
+          id: id
+          returned:
+            arrivalTimeRet: arrivalTimeRet
+            noOfStopsRet: 1
+            flightRet:
+            - number: number
+              name: name
+            - number: number
+              name: name
+            airlineRet: airlineRet
+            travelTimeRet: travelTimeRet
+            logoLockupUrlRet: logoLockupUrlRet
+            logoSymbolUrlRet: logoSymbolUrlRet
+            departureTimeRet: departureTimeRet
+            nameOfStopsRet:
+            - nameOfStopsRet
+            - nameOfStopsRet
+          conditions:
+            refundBeforeDeparture:
+              penaltyCurrencyRef: penaltyCurrencyRef
+              allowedRef: true
+              penaltyAmountRef: penaltyAmountRef
+            changeBeforeDeparture:
+              penaltyCurrencyCh: penaltyCurrencyCh
+              allowedCh: true
+              penaltyAmountCh: penaltyAmountCh
+          amountSaved: 0.8008281904610115
+          expiresAt: 2000-01-23T04:56:07.000+00:00
+        - passengerIdentityDocumentsRequired: true
+          totalAmount: 5.962133916683182
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          totalCurrency: totalCurrency
+          departure:
+            arrivalTimeDep: arrivalTimeDep
+            departureTimeDep: departureTimeDep
+            airlineDep: airlineDep
+            logoLockupUrlDep: logoLockupUrlDep
+            travelTimeDep: travelTimeDep
+            logoSymbolUrlDep: logoSymbolUrlDep
+            flightDep:
+            - number: number
+              name: name
+            - number: number
+              name: name
+            noOfStopsDep: 6
+            nameOfStopsDep:
+            - nameOfStopsDep
+            - nameOfStopsDep
+          id: id
+          returned:
+            arrivalTimeRet: arrivalTimeRet
+            noOfStopsRet: 1
+            flightRet:
+            - number: number
+              name: name
+            - number: number
+              name: name
+            airlineRet: airlineRet
+            travelTimeRet: travelTimeRet
+            logoLockupUrlRet: logoLockupUrlRet
+            logoSymbolUrlRet: logoSymbolUrlRet
+            departureTimeRet: departureTimeRet
+            nameOfStopsRet:
+            - nameOfStopsRet
+            - nameOfStopsRet
+          conditions:
+            refundBeforeDeparture:
+              penaltyCurrencyRef: penaltyCurrencyRef
+              allowedRef: true
+              penaltyAmountRef: penaltyAmountRef
+            changeBeforeDeparture:
+              penaltyCurrencyCh: penaltyCurrencyCh
+              allowedCh: true
+              penaltyAmountCh: penaltyAmountCh
+          amountSaved: 0.8008281904610115
+          expiresAt: 2000-01-23T04:56:07.000+00:00
+        returnedDate: 2000-01-23
+      properties:
+        origin:
+          title: origin
+          type: string
+          x-stoplight:
+            id: dlxvoj7xbvkvd
+        destination:
+          title: destination
+          type: string
+          x-stoplight:
+            id: 40ohg09hjyex0
+        returnedDate:
+          format: date
+          title: returnedDate
+          type: string
+          x-stoplight:
+            id: 7mlr9vx760ofq
+        departureDate:
+          format: date
+          title: departureDate
+          type: string
+          x-stoplight:
+            id: zt9sayxr7391r
+        items:
+          items:
+            $ref: '#/components/schemas/FlightDetails'
+          title: items
+          type: array
+          x-stoplight:
+            id: f1ebocyd36h0i
+        passengers:
+          items:
+            $ref: '#/components/schemas/PassengerDetailsResp'
+          title: passengers
+          type: array
+          x-stoplight:
+            id: rc8fygl2fa2e8
+      title: FlightsResponse
+      type: object
+      x-stoplight:
+        id: 0q23ft052915j
+    FlightDetails:
+      example:
+        passengerIdentityDocumentsRequired: true
+        totalAmount: 5.962133916683182
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        totalCurrency: totalCurrency
+        departure:
+          arrivalTimeDep: arrivalTimeDep
+          departureTimeDep: departureTimeDep
+          airlineDep: airlineDep
+          logoLockupUrlDep: logoLockupUrlDep
+          travelTimeDep: travelTimeDep
+          logoSymbolUrlDep: logoSymbolUrlDep
+          flightDep:
+          - number: number
+            name: name
+          - number: number
+            name: name
+          noOfStopsDep: 6
+          nameOfStopsDep:
+          - nameOfStopsDep
+          - nameOfStopsDep
+        id: id
+        returned:
+          arrivalTimeRet: arrivalTimeRet
+          noOfStopsRet: 1
+          flightRet:
+          - number: number
+            name: name
+          - number: number
+            name: name
+          airlineRet: airlineRet
+          travelTimeRet: travelTimeRet
+          logoLockupUrlRet: logoLockupUrlRet
+          logoSymbolUrlRet: logoSymbolUrlRet
+          departureTimeRet: departureTimeRet
+          nameOfStopsRet:
+          - nameOfStopsRet
+          - nameOfStopsRet
+        conditions:
+          refundBeforeDeparture:
+            penaltyCurrencyRef: penaltyCurrencyRef
+            allowedRef: true
+            penaltyAmountRef: penaltyAmountRef
+          changeBeforeDeparture:
+            penaltyCurrencyCh: penaltyCurrencyCh
+            allowedCh: true
+            penaltyAmountCh: penaltyAmountCh
+        amountSaved: 0.8008281904610115
+        expiresAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        amountSaved:
+          title: amountSaved
+          type: number
+          x-stoplight:
+            id: 75rn6nx1g2qlh
+        departure:
+          $ref: '#/components/schemas/DepartureDetails'
+        returned:
+          $ref: '#/components/schemas/ReturnDetails'
+        totalCurrency:
+          title: totalCurrency
+          type: string
+          x-stoplight:
+            id: 3qromkmcvljz3
+        totalAmount:
+          title: totalAmount
+          type: number
+          x-stoplight:
+            id: 5aj165wdlai9j
+        id:
+          title: id
+          type: string
+          x-stoplight:
+            id: i60yjqddhp3pw
+        expiresAt:
+          format: date-time
+          title: expiresAt
+          type: string
+          x-stoplight:
+            id: 2tz4nw0tcz33c
+        createdAt:
+          format: date-time
+          title: createdAt
+          type: string
+          x-stoplight:
+            id: ucbhdm8ee8sxw
+        conditions:
+          $ref: '#/components/schemas/conditionDetails'
+        passengerIdentityDocumentsRequired:
+          title: passengerIdentityDocumentsRequired
+          type: boolean
+          x-stoplight:
+            id: njlh5dmfigl5g
+      title: FlightDetails
+      type: object
+      x-stoplight:
+        id: 9mnwgwrb5n4oi
+    PassengerDetails:
+      properties:
+        givenName:
+          title: givenName
+          type: string
+          x-stoplight:
+            id: 9loxl2s2hu1fx
+        familyName:
+          title: familyName
+          type: string
+          x-stoplight:
+            id: qkkslv72yjg8r
+        age:
+          title: age
+          type: integer
+          x-stoplight:
+            id: o3dpvftqxmy1g
+      title: PassengerDetails
+      type: object
+      x-stoplight:
+        id: y51abvjqgp65u
+    DepartureDetails:
+      example:
+        arrivalTimeDep: arrivalTimeDep
+        departureTimeDep: departureTimeDep
+        airlineDep: airlineDep
+        logoLockupUrlDep: logoLockupUrlDep
+        travelTimeDep: travelTimeDep
+        logoSymbolUrlDep: logoSymbolUrlDep
+        flightDep:
+        - number: number
+          name: name
+        - number: number
+          name: name
+        noOfStopsDep: 6
+        nameOfStopsDep:
+        - nameOfStopsDep
+        - nameOfStopsDep
+      properties:
+        flightDep:
+          items:
+            $ref: '#/components/schemas/FlightDep'
+          title: flightDep
+          type: array
+          x-stoplight:
+            id: 7bx6e90ccvwvu
+        departureTimeDep:
+          format: time
+          title: departureTimeDep
+          type: string
+          x-stoplight:
+            id: axbltf8bbtu98
+        arrivalTimeDep:
+          format: time
+          title: arrivalTimeDep
+          type: string
+          x-stoplight:
+            id: nsu7iew8tgt6e
+        travelTimeDep:
+          format: time
+          title: travelTimeDep
+          type: string
+          x-stoplight:
+            id: q7om0nfgh6jr1
+        noOfStopsDep:
+          title: noOfStopsDep
+          type: integer
+          x-stoplight:
+            id: 1z5lpyql3lvmw
+        nameOfStopsDep:
+          items:
+            type: string
+            x-stoplight:
+              id: ubnatn7sivngf
+          title: nameOfStopsDep
+          type: array
+          x-stoplight:
+            id: 0tqakyls04luv
+        airlineDep:
+          title: airlineDep
+          type: string
+          x-stoplight:
+            id: vdbaqch0l2maw
+        logoSymbolUrlDep:
+          title: logoSymbolUrlDep
+          type: string
+          x-stoplight:
+            id: 8dshe18m4xufn
+        logoLockupUrlDep:
+          title: logoLockupUrlDep
+          type: string
+          x-stoplight:
+            id: ovtrw3hbq7rck
+      title: DepartureDetails
+      type: object
+      x-stoplight:
+        id: jpthgkewuluzs
+    ReturnDetails:
+      example:
+        arrivalTimeRet: arrivalTimeRet
+        noOfStopsRet: 1
+        flightRet:
+        - number: number
+          name: name
+        - number: number
+          name: name
+        airlineRet: airlineRet
+        travelTimeRet: travelTimeRet
+        logoLockupUrlRet: logoLockupUrlRet
+        logoSymbolUrlRet: logoSymbolUrlRet
+        departureTimeRet: departureTimeRet
+        nameOfStopsRet:
+        - nameOfStopsRet
+        - nameOfStopsRet
+      properties:
+        flightRet:
+          items:
+            $ref: '#/components/schemas/FlightRet'
+          title: flightRet
+          type: array
+          x-stoplight:
+            id: zi3z0rco7tnom
+        departureTimeRet:
+          format: time
+          title: departureTimeRet
+          type: string
+          x-stoplight:
+            id: r5twjy8068jeq
+        arrivalTimeRet:
+          format: time
+          title: arrivalTimeRet
+          type: string
+          x-stoplight:
+            id: 2tov10q3n1sha
+        travelTimeRet:
+          format: time
+          title: travelTimeRet
+          type: string
+          x-stoplight:
+            id: hb7k00e3gt2in
+        airlineRet:
+          title: airlineRet
+          type: string
+          x-stoplight:
+            id: fkc8duw9xvl5l
+        noOfStopsRet:
+          title: noOfStopsRet
+          type: integer
+          x-stoplight:
+            id: uq0nrpe56yx6o
+        nameOfStopsRet:
+          items:
+            type: string
+            x-stoplight:
+              id: u5ebng665wylj
+          title: nameOfStopsRet
+          type: array
+          x-stoplight:
+            id: dz43pzc7nsu1c
+        logoSymbolUrlRet:
+          title: logoSymbolUrlRet
+          type: string
+          x-stoplight:
+            id: b5hhsptv1o9eo
+        logoLockupUrlRet:
+          title: logoLockupUrlRet
+          type: string
+          x-stoplight:
+            id: 4b36xjadtemsz
+      title: ReturnDetails
+      type: object
+      x-stoplight:
+        id: rs2dfvkyvpqph
+    FlightRet:
+      example:
+        number: number
+        name: name
+      properties:
+        name:
+          title: name
+          type: string
+          x-stoplight:
+            id: 9g0ktz8ni4zqw
+        number:
+          title: number
+          type: string
+          x-stoplight:
+            id: voy6jmz1uxp2c
+      title: Flight
+      type: object
+      x-stoplight:
+        id: k01msy7apvyhb
+    FlightDep:
+      example:
+        number: number
+        name: name
+      properties:
+        name:
+          title: name
+          type: string
+          x-stoplight:
+            id: cx62z52jsvglx
+        number:
+          title: number
+          type: string
+          x-stoplight:
+            id: sou1ddywo87ed
+      title: FlightDep
+      type: object
+      x-stoplight:
+        id: 9s4sp8zolzzbk
+    FlightRequest:
+      properties:
+        origin:
+          type: string
+          x-stoplight:
+            id: y8w8j5yw8ni6k
+        destination:
+          type: string
+          x-stoplight:
+            id: ghru2w6ycra7x
+        departureDate:
+          format: date
+          type: string
+          x-stoplight:
+            id: nragke3p8ghpj
+        returnedDate:
+          format: date
+          type: string
+          x-stoplight:
+            id: k4rmf0aj34shu
+        searchClass:
+          items:
+            $ref: '#/components/schemas/SearchClassEnum'
+          type: array
+          x-stoplight:
+            id: oayf8th9g6so4
+        travellersCount:
+          type: integer
+          x-stoplight:
+            id: n0epzhzy04sq9
+        locale:
+          type: string
+          x-stoplight:
+            id: v583rcd2bm2sg
+        min_stops:
+          type: integer
+          x-stoplight:
+            id: tlc6sq8ris7v1
+        max_stops:
+          type: integer
+          x-stoplight:
+            id: pke6bjvh0preg
+      title: FlightRequest
+      type: object
+      x-stoplight:
+        id: cfy8cpgs6rfsc
+    conditionDetails:
+      example:
+        refundBeforeDeparture:
+          penaltyCurrencyRef: penaltyCurrencyRef
+          allowedRef: true
+          penaltyAmountRef: penaltyAmountRef
+        changeBeforeDeparture:
+          penaltyCurrencyCh: penaltyCurrencyCh
+          allowedCh: true
+          penaltyAmountCh: penaltyAmountCh
+      properties:
+        refundBeforeDeparture:
+          $ref: '#/components/schemas/refundBeforeDepartureDetails'
+        changeBeforeDeparture:
+          $ref: '#/components/schemas/changeBeforeDepartureDetails'
+      title: conditionDetails
+      type: object
+      x-stoplight:
+        id: plsgney8bx5wa
+    changeBeforeDepartureDetails:
+      example:
+        penaltyCurrencyCh: penaltyCurrencyCh
+        allowedCh: true
+        penaltyAmountCh: penaltyAmountCh
+      properties:
+        penaltyCurrencyCh:
+          title: penaltyCurrencyCh
+          type: string
+          x-stoplight:
+            id: pm98to4ty4707
+        penaltyAmountCh:
+          title: penaltyAmountCh
+          type: string
+          x-stoplight:
+            id: adj3krqsltwqq
+        allowedCh:
+          title: allowedCh
+          type: boolean
+          x-stoplight:
+            id: 30j7ic2ralpyk
+      title: changeBeforeDepartureDetails
+      type: object
+      x-stoplight:
+        id: gbuce1owbsk4c
+    refundBeforeDepartureDetails:
+      example:
+        penaltyCurrencyRef: penaltyCurrencyRef
+        allowedRef: true
+        penaltyAmountRef: penaltyAmountRef
+      properties:
+        penaltyCurrencyRef:
+          title: penaltyCurrencyRef
+          type: string
+          x-stoplight:
+            id: vaf2m7423c8kg
+        penaltyAmountRef:
+          title: penaltyAmountRef
+          type: string
+          x-stoplight:
+            id: oi4lbvy2lnbbq
+        allowedRef:
+          title: allowedRef
+          type: boolean
+          x-stoplight:
+            id: q9bn9pjrmn67u
+      title: refundBeforeDepartureDetails
+      type: object
+      x-stoplight:
+        id: q5vts9ypdqxjr
+    loyalityProgrammeAccounts:
+      example:
+        airlineIataCode: airlineIataCode
+        accountNumber: accountNumber
+      properties:
+        airlineIataCode:
+          title: airlineIataCode
+          type: string
+          x-stoplight:
+            id: 2ji8y9qinfa14
+        accountNumber:
+          title: accountNumber
+          type: string
+          x-stoplight:
+            id: jjbt78ftpdap8
+      title: loyalityProgrammeAccounts
+      type: object
+      x-stoplight:
+        id: fjvxs7o42wc59
+    AggregateLevelEnum:
+      title: AggregateLevelEnum
+      type: string
+      x-stoplight:
+        id: e581o3j8akatf
+      x-examples:
+        Example: market
+    PassengerDetailsResp:
+      example:
+        givenName: givenName
+        familyName: familyName
+        id: id
+        type: type
+        loyaltyProgrammeAccounts:
+        - airlineIataCode: airlineIataCode
+          accountNumber: accountNumber
+        - airlineIataCode: airlineIataCode
+          accountNumber: accountNumber
+        age: 5
+      properties:
+        givenName:
+          title: givenName
+          type: string
+          x-stoplight:
+            id: lwyfb1gq57n8a
+        familyName:
+          title: familyName
+          type: string
+          x-stoplight:
+            id: nf70v83ljvjr3
+        age:
+          title: age
+          type: integer
+          x-stoplight:
+            id: 2x4pmbq4eao2l
+        type:
+          title: type
+          type: string
+          x-stoplight:
+            id: 7ofkotz5gtjn7
+        id:
+          title: id
+          type: string
+          x-stoplight:
+            id: veyb25oa05h14
+        loyaltyProgrammeAccounts:
+          items:
+            $ref: '#/components/schemas/loyalityProgrammeAccounts'
+          title: loyaltyProgrammeAccounts
+          type: array
+          x-stoplight:
+            id: vcoce1up4cupz
+      title: PassengerDetailsResp
+      type: object
+      x-stoplight:
+        id: 5lgwa140vjy5l
+    post_api_v1_scpx_flights_request:
+      properties:
+        passengers:
+          items:
+            $ref: '#/components/schemas/PassengerDetails'
+          title: passengers
+          type: array
+          x-stoplight:
+            id: vgqy9ak9crs4z
+      title: post_api_v1_scpx_flights_request
+      type: object
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+  securitySchemes:
+    apikey:
+      in: header
+      name: x-apikey
+      type: apiKey
+x-stoplight:
+  id: 4g8tdwqc3meyu

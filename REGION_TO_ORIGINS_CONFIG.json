@@ -1,0 +1,273 @@
+{
+    "AFRICA": [
+        "ABJ",
+        "ABV",
+        "ACC",
+        "ADD",
+        "CPT",
+        "DKR",
+        "JNB",
+        "LOS",
+        "NRB"
+    ],
+    "ASIA": [
+        "BJS",
+        "BKK",
+        "CAN",
+        "CGK",
+        "CTU",
+        "DPS",
+        "HKG",
+        "HND",
+        "IXL",
+        "KIX",
+        "KUL",
+        "MNL",
+        "NRT",
+        "PUS",
+        "SEL",
+        "SGN",
+        "SHA",
+        "SIN",
+        "SZX",
+        "TPE",
+        "TSN"
+    ],
+    "CAM": [
+        "AUA",
+        "BGI",
+        "BJX",
+        "BZE",
+        "CUN",
+        "GCM",
+        "GDL",
+        "GUA",
+        "KIN",
+        "MBJ",
+        "MEX",
+        "MTY",
+        "NAS",
+        "PAP",
+        "POS",
+        "PUJ",
+        "PVR",
+        "SAL",
+        "SDQ",
+        "SJD",
+        "SJO",
+        "SXM"
+    ],
+    "CNT HUB": [
+        "DEN",
+        "MDW",
+        "MSP",
+        "ORD",
+        "YYC"
+    ],
+    "CNT SPK": [
+        "ASE",
+        "BOI",
+        "DSM",
+        "EGE",
+        "ICT",
+        "IND",
+        "LNK",
+        "MCI",
+        "OMA",
+        "SBS",
+        "SDF",
+        "STL",
+        "SUX"
+    ],
+    "CRB SPK": [
+        "SJU",
+        "STT"
+    ],
+    "EUROPE": [
+        "AMS",
+        "ARN",
+        "ATH",
+        "BBU",
+        "BCN",
+        "BHX",
+        "BRU",
+        "CDG",
+        "CPH",
+        "DME",
+        "DUB",
+        "EDI",
+        "FAO",
+        "FCO",
+        "FRA",
+        "GVA",
+        "HEL",
+        "LCY",
+        "LGW",
+        "LHR",
+        "LIS",
+        "LUX",
+        "MAD",
+        "MAN",
+        "MUC",
+        "MXP",
+        "NCE",
+        "OPO",
+        "ORY",
+        "OSL",
+        "PES",
+        "PRG",
+        "SKO",
+        "SOF",
+        "STN",
+        "VIE",
+        "VKO",
+        "WAW",
+        "ZAG",
+        "ZRH"
+    ],
+    "FL HUB": [
+        "FLL",
+        "MIA"
+    ],
+    "FL SPK": [
+        "JAX",
+        "PBI",
+        "RSW",
+        "TPA"
+    ],
+    "FLSPK": [
+        "MCO"
+    ],
+    "MEA": [
+        "ALG",
+        "AUH",
+        "BEY",
+        "BLR",
+        "BOM",
+        "CAI",
+        "CMN",
+        "DAC",
+        "DBV",
+        "DEL",
+        "DOH",
+        "DXB",
+        "HDD",
+        "IST",
+        "JED",
+        "MAA",
+        "RAK",
+        "RUH",
+        "THR"
+    ],
+    "MW HUB": [
+        "CLE",
+        "DTW"
+    ],
+    "MW SPK": [
+        "CMH",
+        "CVG"
+    ],
+    "NE HUB": [
+        "BOS",
+        "BWI",
+        "DCA",
+        "EWR",
+        "HPN",
+        "IAD",
+        "JFK",
+        "LGA",
+        "PHL",
+        "YTZ",
+        "YUL",
+        "YYZ"
+    ],
+    "NE SPK": [
+        "BDL",
+        "BGR",
+        "BUF",
+        "PIT",
+        "PVD"
+    ],
+    "NW HUB": [
+        "ANC",
+        "SEA",
+        "YVR"
+    ],
+    "NW SPK": [
+        "PDX",
+        "SPK"
+    ],
+    "PAC": [
+        "AKL",
+        "BNE",
+        "MEL",
+        "SYD"
+    ],
+    "PAC SPK": [
+        "HNL",
+        "OGG"
+    ],
+    "SAM": [
+        "BOG",
+        "CTG",
+        "EZE",
+        "GEO",
+        "GIG",
+        "GRU",
+        "LIM",
+        "MDE",
+        "PTY",
+        "SCL",
+        "UIO"
+    ],
+    "SE HUB": [
+        "ATL",
+        "BNA",
+        "CLT",
+        "RDU",
+        "TUL"
+    ],
+    "SE SPK": [
+        "BHM",
+        "CHS",
+        "GSO",
+        "JAN",
+        "LIT",
+        "MEM",
+        "MOB",
+        "OKC",
+        "RIC",
+        "TLH"
+    ],
+    "SW HUB": [
+        "PHX",
+        "SLC"
+    ],
+    "SW SPK": [
+        "ABQ"
+    ],
+    "TX HUB": [
+        "DAL",
+        "DFW",
+        "HOU",
+        "IAH"
+    ],
+    "TX SPK": [
+        "AUS",
+        "ELP",
+        "MSY",
+        "SAT"
+    ],
+    "WC SPK": [
+        "OAK"
+    ],
+    "WS HUB": [
+        "LAX",
+        "SFO"
+    ],
+    "WS SPK": [
+        "LAS",
+        "SAN",
+        "SNA"
+    ]
+}

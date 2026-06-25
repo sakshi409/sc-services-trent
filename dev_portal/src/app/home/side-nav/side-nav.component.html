@@ -1,0 +1,23 @@
+<mat-nav-list>
+    <a routerLinkActive="active-link" routerLink='api' mat-list-item>
+        <mat-icon mat-list-icon>api</mat-icon>
+        <div class="mat-subtitle" matLine>APIs</div>
+    </a>
+    <a routerLinkActive="active-link" routerLink='apps' mat-list-item>
+        <mat-icon mat-list-icon>apps</mat-icon>
+        <div class="mat-subtitle" matLine>Apps</div>
+    </a>
+    <span class="spacer"></span>
+    <a routerLinkActive="active-link" routerLink='settings' mat-list-item>
+        <mat-icon mat-list-icon>settings</mat-icon>
+        <div class="mat-subtitle" matLine>Settings</div>
+    </a>
+    <a routerLinkActive="active-link" routerLink='help' mat-list-item>
+        <mat-icon mat-list-icon>help</mat-icon>
+        <div class="mat-subtitle" matLine>Help</div>
+    </a>
+    <a routerLinkActive="active-link" routerLink='help' mat-list-item (click)="logout();">
+        <mat-icon mat-list-icon>logout</mat-icon>
+        <div class="mat-subtitle" matLine>Logout</div>
+    </a>
+ </mat-nav-list>

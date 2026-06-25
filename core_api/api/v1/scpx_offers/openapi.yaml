@@ -1,0 +1,549 @@
+openapi: 3.0.2
+info:
+  contact:
+    email: info@seatcash.com
+    name: SeatCash Admin
+    url: https://seatcash.com/contact
+  description: A PremiumX consist of offers to showcase trip details and payment plan.
+  license:
+    name: Proprietary
+    url: https://seatcash.com/terms
+  termsOfService: https://seatcash.com/terms
+  title: SC PremiumX Offers API
+  version: 0.1.0
+  x-logo:
+    url: ""
+servers:
+- url: https://34.110.187.157.nip.io
+tags:
+- description: premiumX offers for searched query parameters
+  name: premiumXOffers
+paths:
+  /api/v1/scpx/offers/:
+    get:
+      description: PremiumX Trip details and payment plans for searched query parameters.
+      operationId: PremiumXOffers
+      parameters:
+      - description: Origin airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: origin
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Destination airport short code for which you want to search for.
+        explode: true
+        in: query
+        name: destination
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Date of departure
+        explode: true
+        in: query
+        name: departureDate
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: Date of return
+        explode: true
+        in: query
+        name: returnedDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+          \ for more details."
+        explode: true
+        in: query
+        name: searchClass
+        required: false
+        schema:
+          default:
+          - E
+          items:
+            type: string
+          type: array
+        style: form
+      - description: The results will be filtered for the provided minimum number
+          of stops.
+        explode: true
+        in: query
+        name: minStops
+        required: false
+        schema:
+          default: 0
+          maximum: 4
+          minimum: 0
+          type: integer
+        style: form
+      - description: The results will be filtered for the provided maximum number
+          of stops.
+        explode: true
+        in: query
+        name: maxStops
+        required: false
+        schema:
+          maximum: 4
+          minimum: 0
+          type: integer
+        style: form
+      - description: Set to the locale for which you want to filter the results. e.g.
+          "en-US" for USA.
+        explode: true
+        in: query
+        name: locale
+        required: false
+        schema:
+          default: en-US
+          type: string
+        style: form
+      - description: Number of travellers
+        explode: true
+        in: query
+        name: travellersCount
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Example 1:
+                  value:
+                    instalmentOptions:
+                    - duration: 3
+                      amount: 1000
+                      buyDate: 1990-12-31
+                      buyDateRange:
+                        minDate: 1990-12-31
+                        maxDate: 1990-12-31
+                      daysFromBuyToDep: 40
+                      reminderDate: 1990-12-31
+                      quoteBase: 620.01
+                      quotePrice: 640.2
+                      additional: 0.21
+                    departureDate: 1990-12-31
+                    returnedDate: 1990-12-31
+                    currency: string
+                    surchargeFee: 0.4
+                    platformFee: 0.03
+                    dateOfRequest: 1990-12-31
+              schema:
+                $ref: '#/components/schemas/OffersResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPAuthenticationError'
+          description: Unauthorized.
+        "404":
+          description: Not found. Verify that the request URL is spelled correctly
+            and that the API you are trying to access exists.
+        "405":
+          description: Method Not Allowed.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Unprocessable Entity.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPTooManyRequestsError'
+          description: Too many requests.
+        "500":
+          description: Internal Server Error.
+        "502":
+          description: Bad Gateway.
+        "503":
+          description: Service Unavailable.
+        "504":
+          description: Gateway Timeout.
+      security:
+      - apikey: []
+      summary: SC PremiumX Offers
+      tags:
+      - PremiumXOffers
+components:
+  headers: {}
+  parameters:
+    origin:
+      description: Origin airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: origin
+      required: true
+      schema:
+        type: string
+      style: form
+    destination:
+      description: Destination airport short code for which you want to search for.
+      explode: true
+      in: query
+      name: destination
+      required: true
+      schema:
+        type: string
+      style: form
+    departureDate:
+      description: Date of departure
+      explode: true
+      in: query
+      name: departureDate
+      required: true
+      schema:
+        format: date
+        type: string
+      style: form
+    returnedDate:
+      description: Date of return
+      explode: true
+      in: query
+      name: returnedDate
+      required: false
+      schema:
+        format: date
+        type: string
+      style: form
+    searchClass:
+      description: "Cabin, e.g. E for Economy, B for Business. Refer SearchClassEnum\
+        \ for more details."
+      explode: true
+      in: query
+      name: searchClass
+      required: false
+      schema:
+        default:
+        - E
+        items:
+          type: string
+        type: array
+      style: form
+    minStops:
+      description: The results will be filtered for the provided minimum number of
+        stops.
+      explode: true
+      in: query
+      name: minStops
+      required: false
+      schema:
+        default: 0
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    maxStops:
+      description: The results will be filtered for the provided maximum number of
+        stops.
+      explode: true
+      in: query
+      name: maxStops
+      required: false
+      schema:
+        maximum: 4
+        minimum: 0
+        type: integer
+      style: form
+    locale:
+      description: Set to the locale for which you want to filter the results. e.g.
+        "en-US" for USA.
+      explode: true
+      in: query
+      name: locale
+      required: false
+      schema:
+        default: en-US
+        type: string
+      style: form
+    travellersCount:
+      description: Number of travellers
+      explode: true
+      in: query
+      name: travellersCount
+      required: false
+      schema:
+        type: integer
+      style: form
+  responses: {}
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+      x-examples:
+        Example:
+          detail:
+          - loc:
+            - string
+            msg: string
+            type: string
+    SearchClassEnum:
+      description: |-
+        Search class enumeration, accepted values are:
+        "E" - Economy
+        "B" - Business
+        "F" - First
+        "P" - Premium Economy
+      enum:
+      - E
+      - B
+      - P
+      - F
+      title: SearchClassEnum
+      type: string
+      x-examples:
+        Example: E
+    ValidationError:
+      properties:
+        loc:
+          items:
+            $ref: '#/components/schemas/Location_inner'
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+      x-examples:
+        Example:
+          loc:
+          - string
+          msg: string
+          type: string
+    HTTPAuthenticationError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPAuthenticationError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "The Token has expired: policy(VerifyJWT-1)"
+            detail:
+              errorcode: steps.jwt.TokenExpired
+    HTTPTooManyRequestsError:
+      properties:
+        fault:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault'
+      title: HTTPTooManyRequestsError
+      type: object
+      x-examples:
+        Example 1:
+          fault:
+            faultstring: "Rate limit quota violation. Quota limit  exceeded. Identifier\
+              \ : _default"
+            detail:
+              errorcode: policies.ratelimit.QuotaViolation
+    OffersResponse:
+      example:
+        surchargeFee: 7.061401241503109
+        instalmentOptions:
+        - duration: 0
+          quotePrice: 5.637376656633329
+          amount: 6.027456183070403
+          buyDateRange:
+            minDate: 2000-01-23
+            maxDate: 2000-01-23
+          buyDate: 2000-01-23
+          daysFromBuyToDep: 1
+          additional: 2.3021358869347655
+          reminderDate: 2000-01-23
+          quoteBase: 5.962133916683182
+        - duration: 0
+          quotePrice: 5.637376656633329
+          amount: 6.027456183070403
+          buyDateRange:
+            minDate: 2000-01-23
+            maxDate: 2000-01-23
+          buyDate: 2000-01-23
+          daysFromBuyToDep: 1
+          additional: 2.3021358869347655
+          reminderDate: 2000-01-23
+          quoteBase: 5.962133916683182
+        currency: currency
+        departureDate: 2000-01-23
+        dateOfRequest: 2000-01-23
+        platformFee: 9.301444243932576
+        returnedDate: 2000-01-23
+      properties:
+        instalmentOptions:
+          items:
+            $ref: '#/components/schemas/PaymentPlans'
+          title: instalmentOptions
+          type: array
+          x-stoplight:
+            id: o6essu2dq7t33
+        departureDate:
+          format: date
+          title: departureDate
+          type: string
+          x-stoplight:
+            id: 56zexm70uxe2i
+        returnedDate:
+          format: date
+          title: returnedDate
+          type: string
+          x-stoplight:
+            id: 4tfyjb6qi8u0x
+        currency:
+          title: currency
+          type: string
+          x-stoplight:
+            id: 6dc0z72dg574g
+        surchargeFee:
+          title: surchargeFee
+          type: number
+          x-stoplight:
+            id: 6kmtto6aaeqvz
+        platformFee:
+          title: platformFee
+          type: number
+          x-stoplight:
+            id: wfhw2qwuuxhiu
+        dateOfRequest:
+          format: date
+          title: dateOfRequest
+          type: string
+          x-stoplight:
+            id: gjayq9rkrp2hm
+      title: OffersResponse
+      type: object
+      x-stoplight:
+        id: 87wuvfe8mb8vs
+    PaymentPlans:
+      example:
+        duration: 0
+        quotePrice: 5.637376656633329
+        amount: 6.027456183070403
+        buyDateRange:
+          minDate: 2000-01-23
+          maxDate: 2000-01-23
+        buyDate: 2000-01-23
+        daysFromBuyToDep: 1
+        additional: 2.3021358869347655
+        reminderDate: 2000-01-23
+        quoteBase: 5.962133916683182
+      properties:
+        duration:
+          title: duration
+          type: integer
+          x-stoplight:
+            id: 6ui6lizkxilqt
+        amount:
+          title: amount
+          type: number
+          x-stoplight:
+            id: t7cghvqd101a9
+        buyDate:
+          format: date
+          title: buyDate
+          type: string
+          x-stoplight:
+            id: q3326hwe0ghkv
+        buyDateRange:
+          $ref: '#/components/schemas/buyDateRangePlan'
+        daysFromBuyToDep:
+          title: daysFromBuyToDep
+          type: integer
+          x-stoplight:
+            id: xt2lt1to0cvwn
+        reminderDate:
+          format: date
+          title: reminderDate
+          type: string
+          x-stoplight:
+            id: 08i2bonnsjtdw
+        quoteBase:
+          title: quoteBase
+          type: number
+          x-stoplight:
+            id: 7ug8heja9qjmo
+        quotePrice:
+          title: quotePrice
+          type: number
+          x-stoplight:
+            id: jsvmhqi2d9sfw
+        additional:
+          title: additional
+          type: number
+          x-stoplight:
+            id: nw7ebnpyf43fg
+      title: PaymentPlans
+      type: object
+      x-stoplight:
+        id: fa0cb03025e58
+    buyDateRangePlan:
+      example:
+        minDate: 2000-01-23
+        maxDate: 2000-01-23
+      properties:
+        minDate:
+          format: date
+          title: minDate
+          type: string
+          x-stoplight:
+            id: 284i3ck8wt77d
+        maxDate:
+          format: date
+          title: maxDate
+          type: string
+          x-stoplight:
+            id: sqgr5ubl6afd5
+      title: buyDateRangePlan
+      type: object
+      x-stoplight:
+        id: zqnj0yzifd34a
+    Location_inner:
+      anyOf:
+      - type: string
+      - type: integer
+      title: Location_inner
+    HTTPAuthenticationError_fault_detail:
+      properties:
+        errorcode:
+          title: errorcode
+          type: string
+      title: HTTPAuthenticationError_fault_detail
+      type: object
+    HTTPAuthenticationError_fault:
+      properties:
+        faultstring:
+          title: faultstring
+          type: string
+        detail:
+          $ref: '#/components/schemas/HTTPAuthenticationError_fault_detail'
+      title: HTTPAuthenticationError_fault
+      type: object
+  securitySchemes:
+    apikey:
+      in: header
+      name: x-apikey
+      type: apiKey
+x-stoplight:
+  id: sl3p6629ad02e

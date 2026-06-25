@@ -1,0 +1,144 @@
+@use "@angular/material" as mat;
+@import "./theme/sc-theme";
+@import "./theme/sc-fonts";
+
+// @include mat.core();
+
+@include mat-core($sc-typography);
+
+// Theme Init
+// @include angular-material-theme($my-app-theme);
+// @include mat-core-theme($my-app-theme);
+// @include mat-card-theme($my-app-theme);
+@include mat.core-theme($my-app-theme);
+@include mat.all-component-themes($my-app-theme);
+
+
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; }
+
+
+// Element Overrides
+button {
+    height: 48px;
+}
+
+.btn-lg {
+    width: 432px;
+}
+
+.input-lg {
+    width: 432px;
+}
+
+
+// Flex Utilities
+.flex-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.content-end {
+    justify-content: end;
+}
+
+.content-space-between {
+    justify-content: space-between;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.align-self-end {
+    align-self: end;
+}
+
+.align-self-center {
+    align-self: center;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+// Misc Utilities
+.width-100pc {
+    width: 100%;
+}
+
+.display-md {
+    display: none;
+}
+
+.display-lg {
+    display: block;
+}
+
+.spacer {
+    flex: 1 1 auto;
+  }
+
+.page-main-container{
+    width: 1024px;
+}
+
+mat-tab-body{
+    padding-top: 24px;
+}
+// Breakpoints
+
+// 1. Large tablets and below, 8 columns
+@media screen and (max-width: 840px) {
+
+    // Element Overrides
+    .btn-lg {
+        width: 368px;
+    }
+
+    .input-lg {
+        width: 368px;
+    }
+
+    // Misc Utilities
+    .display-md {
+        display: block;
+    }
+    
+    .display-lg {
+        display: none;
+    }
+    
+}
+
+// 2. Small tablets and below, 8 columns
+@media screen and (max-width: 600px) {
+    
+}
+
+// 3. Large handsets and below, 4 columns
+@media screen and (max-width: 480px) {
+    
+}
+
+// 4. Small handsets and below, 4 columns
+@media screen and (max-width: 360px) {
+    
+}
+
+.outline {
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(113, 121, 118, 12%);//#717976, 12%;
+}

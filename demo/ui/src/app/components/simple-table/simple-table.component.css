@@ -1,0 +1,82 @@
+.full-width-table {
+  width: 100%;
+}
+.activity-container {
+  margin: 20px;
+}
+tr.mat-footer-row,
+tr.mat-row {
+  height: 24px;
+}
+.mat-cell,
+.mat-footer-cell {
+  font-size: 11px;
+}
+.mat-header-cell {
+  font-size: 10px;
+}
+.mat-icon {
+  height: 16px;
+  width: 16px;
+  margin-right: 10px;
+  font-size: 16px;
+  vertical-align: middle;
+}
+.mat-icon {
+  font-size: 24px;
+  height: 24px;
+  width: 24px;
+}
+.mat-column-tags {
+  flex: 0 0 15%;
+}
+.mat-column-action {
+  flex: 0 0 3%;
+}
+.mat-column-status {
+  flex: 0 0 3%;
+}
+.mat-column-dataset_type {
+  flex: 0 0 3%;
+}
+.example-container {
+  overflow: auto;
+}
+.mat-cell {
+  display: table-cell;
+  max-width: 300px;
+  max-height: 100px;
+  overflow: auto;
+  text-overflow: clip;
+  line-height: 40px;
+  padding-left: 0px;
+}
+.mat-header-cell {
+  max-width: 300px;
+  text-overflow: ellipsis;
+  padding-left: 0px;
+}
+.mat-table {
+  display: table;
+}
+.mat-toolbar {
+  background-color: transparent;
+}
+.mat-toolbar-row,
+.mat-toolbar-single-row {
+  padding: 0;
+}
+.mat-chip-list-wrapper {
+  max-height: -webkit-fill-available;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 4px;
+}
+.mat-table {
+  background: transparent;
+}
+.mat-paginator {
+  background: transparent;
+}

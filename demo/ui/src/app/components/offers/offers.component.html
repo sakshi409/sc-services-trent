@@ -1,0 +1,78 @@
+<div class="main-container">
+	<div class="box">
+		<div class="header-container">
+			<img src='../../../assets/img/logo.svg'  width="150px">
+		</div>
+		
+		<div class="container" >
+			<div class="offer-container">
+				<h2 >
+					Congratulations!! Your application has been approved.
+				</h2>
+				<h4>
+					Select from following offers to complete the process.
+				</h4>
+				<div class="card-gap" *ngFor="let offer of offers"> 
+					<mat-card class="mat-elevation-z0">
+						<mat-card-content >
+							<div class="flex-container">
+								<div class="fixed">
+									<h3>
+										Loan offer
+									</h3>	
+									<div class="card-content padding-left">
+										Loan Amount - ${{offer?.loan_amount | mask: 'separator':','}}
+									</div>
+									<div class="card-content padding-left">
+										APR - {{offer.apr}}%
+									</div>
+									<div class="padding-left">
+										Term - {{offer.term}} Months 
+									</div>
+									
+								</div>
+								<div class="fixed">
+									<h3>
+										Payment Details
+									</h3>
+									<div class="card-content padding-left">
+										Monthly Payment - ${{offer.monthly_payment | mask: 'separator':','}} 
+									</div>
+									<div class="card-content padding-left">
+										Total Payment - ${{offer.total_payment | mask: 'separator':','}} 
+									</div>
+									<div class="padding-left">
+										Total Interest - ${{offer.total_interest | mask: 'separator':','}} 
+									</div>
+								</div>
+								<div class="flex-item">
+									<button  mat-flat-button class="primary-button btn-submit" (click)="navigate()">
+										SELECT 
+									</button>
+								</div>
+						      </div>
+							
+						</mat-card-content>
+						
+					</mat-card>
+				</div>
+			</div>
+
+
+		</div>
+		<div class="footer-container body-15-black-left">
+			<div class="left-container">
+			
+			</div>
+			<div  class="right-container bold">
+				<div>
+					Demo application for testing purposes.
+				</div>
+				<div>
+					Hudson Data Version: 4.1.2
+				</div>
+			</div>
+		</div>
+	</div>
+	
+</div>	

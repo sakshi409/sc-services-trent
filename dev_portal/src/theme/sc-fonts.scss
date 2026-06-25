@@ -1,0 +1,1152 @@
+@import "sc-theme";
+
+@font-face {
+  font-family: Montserrat;
+  src: local(Montserrat-Regular),
+    url('/assets/fonts/Montserrat/static/Montserrat-Regular.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: local(Montserrat-Bold),
+    url('/assets/fonts/Montserrat/static/Montserrat-Bold.ttf') format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: local(Montserrat-ExtraBold),
+    url('/assets/fonts/Montserrat/static/Montserrat-ExtraBold.ttf') format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: Source Sans Pro;
+  src: local(SourceSansPro-Regular),
+    url('/assets/fonts/Source_Sans_Pro/static/SourceSansPro-Regular.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: Source Sans Pro;
+  src: local(SourceSansPro-Bold),
+    url('/assets/fonts/Source_Sans_Pro/static/SourceSansPro-Bold.ttf') format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: Source Sans Pro;
+  src: local(SourceSansPro-SemiBold),
+    url('/assets/fonts/Source_Sans_Pro/static/SourceSansPro-SemiBold.ttf') format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+
+.h1-white-left {
+  font-family: $font-family-accent;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  color: $light-text;
+}
+
+.h1-white-center {
+  font-family: $font-family-accent;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.h1-primary-left {
+  font-family: $font-family-accent;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  color: mat-color($my-app-primary);
+}
+
+.h1-primary-center {
+  font-family: $font-family-accent;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-primary);
+}
+
+.h1-black-left {
+  font-family: $font-family-accent;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  color: var(--black);
+}
+
+.h1-black-center {
+  font-family: $font-family-accent;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--black);
+}
+
+.h1-medium-left {
+  font-family: $font-family-accent;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-gray);
+}
+
+.h2-primary-left {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  color: var(--primary);
+}
+
+.h2-primary-right {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  text-align: right;
+  letter-spacing: normal;
+  color: mat-color($my-app-primary);
+}
+
+.h2-medium-left {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-gray);
+}
+.h2-medium-center {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-text-gray);
+}
+
+.h2-primary-center {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-primary);
+}
+
+.h2-white-left {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  color: $light-text;
+}
+
+.h2-white-center {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.h2-black-left {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-black);
+}
+
+.h2-black-center {
+  font-family: $font-family-accent;
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--black);
+}
+
+.navhead-white-center {
+  font-family: $font-family-primary;
+  font-size: 17px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.navhead-black-center {
+  font-family: $font-family-primary;
+  font-size: 17px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--black);
+}
+
+.button-main-white-center {
+  font-family: $font-family-primary;
+  font-size: 17px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-white);
+}
+
+.button-main-primary-center {
+  font-family: $font-family-primary;
+  font-size: 17px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--primary);
+}
+
+.button-main-gray-center {
+  font-family: $font-family-primary;
+  font-size: 17px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--medium);
+}
+
+.button-main-disabled-center {
+  font-family: $font-family-primary;
+  font-size: 17px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--disabled);
+}
+
+.h3-white-right {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: right;
+  color: $light-text;
+}
+
+.h3-white-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: $light-text;
+}
+
+.h3-white-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.h3-primary-right {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: right;
+  color: var(--primary);
+}
+
+.h3-primary-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: mat-color($my-app-primary);//var(--primary);
+  
+}
+
+.h3-accent-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: mat-color($my-app-accent);//var(--primary);
+  
+}
+
+.h3-error-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: mat-color($my-app-error);//var(--primary);
+}
+
+.h3-primary-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-primary);
+}
+
+.h3-medium-right {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: right;
+  color: var(--medium);
+}
+
+.h3-medium-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-gray);//var(--medium);
+  
+}
+
+.h3-medium-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-text-gray);
+}
+
+.h3-black-right {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: right;
+  color: mat-color($my-app-text-black);
+}
+
+.h3-black-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-text-black);//var(--black);
+}
+
+.h3-black-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-text-black);
+}
+
+.button-small-white-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.button-small-white-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: $light-text;
+}
+
+.button-small-primary-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--primary);
+}
+
+.button-small-primary-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--primary);
+}
+
+.button-small-medium-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-gray);
+}
+
+.button-small-medium-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-text-gray);
+}
+
+.button-small-disabled-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--disabled);
+}
+
+.button-small-disabled-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--disabled);
+}
+
+.body-15-white-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-white);//$light-text;
+}
+
+.body-15-white-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.body-15-primary-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-primary);
+}
+
+.body-15-error-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: mat-color($my-app-error);
+}
+
+.body-15-primary-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--primary);
+}
+
+.body-15-medium-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-text-gray);//var(--medium);
+}
+
+.body-15-medium-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--medium);
+}
+
+.body-15-black-left {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-black);
+}
+
+.body-15-black-center {
+  font-family: $font-family-primary;
+  font-size: 15px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--black);
+}
+
+.body-13-bold-white-left {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  color: $light-text;
+}
+
+.body-13-bold-white-center {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.body-13-bold-primary-left {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  color: var(--primary);
+}
+
+.body-13-bold-primary-center {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--primary);
+}
+
+.body-13-bold-medium-left {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  color: var(--medium);
+}
+
+.body-13-bold-medium-center {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--medium);
+}
+
+.body-13-bold-black-left {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  color: var(--black);
+}
+
+.body-13-bold-black-center {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--black);
+}
+
+.nav-right-bold-white {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: right;
+  color: $light-text;
+}
+
+.nav-right-bold-primary {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: right;
+  color: var(--primary);
+}
+
+.nav-right-bold-medium {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: right;
+  color: var(--medium);
+}
+
+.nav-left-bold-white {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: $light-text;
+}
+
+.nav-left-bold-primary {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--primary);
+}
+
+.nav-left-bold-medium {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--medium);
+}
+
+.body-13-white-left {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  color: $light-text;
+}
+
+.body-13-white-center {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.body-13-primary-left {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  color: var(--primary);
+}
+
+.body-13-primary-center {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--primary);
+}
+
+.body-13-medium-left {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-text-gray);
+}
+
+.body-13-medium-right {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: right;
+  color: mat-color($my-app-text-gray);
+}
+
+.body-13-medium-center {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-text-gray);
+}
+
+.body-13-black-left {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  color: var(--black);
+  text-align: left;
+}
+
+.body-13-black-center {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--black);
+}
+.body-13-black-right {
+  font-family: $font-family-primary;
+  font-size: 13px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.46;
+  letter-spacing: normal;
+  text-align: right;
+  color: var(--black);
+}
+
+.h4-primary-left {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-primary);
+}
+
+.h4-white-right {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: right;
+  color: $light-text;
+}
+
+.h4-white-left {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  color: $light-text;
+}
+
+.h4-white-center {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: center;
+  color: $light-text;
+}
+
+.h4-medium-right {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: right;
+  color: var(--medium);
+}
+
+.h4-medium-left {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  color: mat-color($my-app-text-gray);
+}
+
+.h4-medium-center {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--medium);
+}
+
+.h4-disabled-right {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: right;
+  color: var(--disabled);
+}
+
+.h4-disabled-left {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  color: var(--disabled);
+}
+
+.h4-black-right {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: right;
+  color: mat-color($my-app-text-black);
+}
+
+.h4-black-left{
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: left;
+  color: mat-color($my-app-text-black); //
+}
+
+.h4-black-center {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-text-black); //
+}
+
+.h4-disabled-center {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--disabled);
+}
+
+.nav-tab-inactive {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: mat-color($my-app-text-gray);
+}
+
+.nav-tab-active {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--primary);
+}
+
+.form-error {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--error);
+}
+
+.form-assistive-text {
+  font-family: $font-family-primary;
+  font-size: 11px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--medium);
+}

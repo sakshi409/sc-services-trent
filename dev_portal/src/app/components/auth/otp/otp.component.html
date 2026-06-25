@@ -1,0 +1,25 @@
+<form class="flex-col items-center signin-form">
+    <p class="mat-display-2 form-title display-lg">{{form_title}}</p>
+    <p class="mat-display-1 form-title display-md">{{form_title}}</p>
+    <div class="flex-row otp-container">
+        <ng-otp-input #ngOtpInput (onInputChange)="onOtpChange($event)" [config]="config"></ng-otp-input>
+    </div>
+    <div *ngIf="submitted" class="error-color">
+        <div *ngIf="invalidOTP">Incorrect OTP, please try again</div>
+    </div>
+    <!-- <mat-icon>info</mat-icon> -->
+    <button mat-flat-button color="primary" type="button" class="btn-lg" (click)="submit()">Continue</button>
+    <div class="flex-col items-center body-13-medium-center declaration">
+        <div class="flex-row items-center">
+            <mat-icon color="primary" svgIcon="check_circle"></mat-icon>
+            <p class="mat-caption">OTP sent to {{auth_provider}}</p>
+        </div>
+        <div class="flex-row items-center">
+            <p class="mat-caption">Did not receive any code?</p>
+            <button mat-button color="primary" class="align-self-center">
+                Resend OTP
+                <mat-icon svgIcon="autorenew"></mat-icon>
+            </button>
+        </div>
+    </div>
+</form>
